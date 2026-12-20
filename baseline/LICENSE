@@ -1,0 +1,33 @@
+SiClink Non-Commercial Research License for Baseline Code
+
+Copyright (c) 2026 SiClink
+
+These terms cover only the baseline source code owned by SiClink in this
+repository.
+
+You may download and run the code, make local copies, and modify those
+copies for non-commercial research. You may publish your research findings.
+You do not need to enter the Kaggle competition to do so. Please cite this
+repository and the version you used when publishing your work.
+
+Commercial use or redistribution of any part of the code, with or without
+modifications, requires separate permission from SiClink. To share the
+baseline with readers, link to this repository rather than including copies
+of the code in another project or in a paper's supplementary materials.
+For permission, contact algorithms@siclink.com. These terms do not limit
+rights provided by GitHub's Terms of Service, such as forking a public
+repository on GitHub.
+
+Competition use of the participant package distributed on Kaggle, code
+sharing between entrants, and licensing of submissions are governed by the
+official competition rules:
+https://www.kaggle.com/competitions/siclink-mouse-visual-reconstruction-bci-challenge/rules
+This research license does not change those rules or grant permission to
+relicense SiClink code under another license.
+
+This license does not cover research data. Data obtained from Kaggle is
+subject to the competition rules above. For data obtained from Hugging Face,
+including spike recordings and stimulus images, see the separate data terms:
+https://huggingface.co/datasets/SiClink/mouse-visual-cortex-spiking-responses-to-chinese-characters/blob/main/LICENSE
+
+Third-party dependencies remain subject to their own licenses.

@@ -1,0 +1,32 @@
+# Competition datasets, caches, and run outputs
+Kaggle data/
+exp_cache/
+external_cache*/
+v5_out/
+sec24_runs/
+submission_out*/
+v5_gray_submission*/
+
+# Large binary / model / archive / font files
+*.npz
+*.npy
+*.pt
+*.pth
+*.ckpt
+*.zip
+*.otf
+*.ttf
+
+# Python / Jupyter / OS artifacts
+__pycache__/
+*.pyc
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+.DS_Store
+
+# Potential secrets
+.env
+*.key
+*.pem
+credentials*.json
