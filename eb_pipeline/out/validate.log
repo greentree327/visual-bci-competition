@@ -1,0 +1,9 @@
+[setup] dictionary 340 candidates, features (2748, 2168) (151s)
+[validate] T3 proxy mice1 session1: top1(hungarian) 0.0295  official OCF (250 samples) 18.80
+[validate] T2 proxy mice1 leave-session1-out: top1(hungarian) 0.0793  official OCF (250 samples) 22.11
+[validate] T3 proxy mice1 session4: top1(hungarian) 0.0426  official OCF (250 samples) 20.02
+[validate] T2 proxy mice1 leave-session4-out: top1(hungarian) 0.1921  official OCF (250 samples) 36.90
+[validate] T3 proxy mice2 session1: top1(hungarian) 0.0189  official OCF (250 samples) 17.29
+[validate] T2 proxy mice2 leave-session1-out: top1(hungarian) 0.0757  official OCF (250 samples) 23.39
+[validate] T3 proxy mice2 session4: top1(hungarian) 0.0207  official OCF (250 samples) 17.26
+[validate] T2 proxy mice2 leave-session4-out: top1(hungarian) 0.0902  official OCF (250 samples) 26.73
