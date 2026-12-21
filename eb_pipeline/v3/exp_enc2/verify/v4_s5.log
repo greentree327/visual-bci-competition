@@ -1,0 +1,20 @@
+mice1 b5 s5 grid (7, 7, 5, 2748, 670) finite True delta_fit [0.25 1.5  0.02] fit==? zero-shift grid centre vs s5_zero (scale differs) 0.004087792243808508
+  mice1 b5 fullcov readout shared: session-5 (dy,dx) = (+1.59,+0.07) bootstrap sd (0.05,0.09); ML gain vs 0: 0.285; at edge: False
+  mice1 b5 fullcov readout 0: session-5 (dy,dx) = (+1.66,+0.24) bootstrap sd (0.05,0.08); ML gain vs 0: 0.302; at edge: False
+  mice1 b5 fullcov readout 1: session-5 (dy,dx) = (+1.64,+0.10) bootstrap sd (0.05,0.08); ML gain vs 0: 0.383; at edge: False
+  mice1 b5 fullcov readout 2: session-5 (dy,dx) = (+1.57,-0.03) bootstrap sd (0.06,0.10); ML gain vs 0: 0.245; at edge: False
+  mice1 b5 fullcov readout 3: session-5 (dy,dx) = (+1.57,+0.02) bootstrap sd (0.06,0.08); ML gain vs 0: 0.277; at edge: False
+  mice1 b5 diag readout shared: session-5 (dy,dx) = (+1.60,+0.18) bootstrap sd (0.07,0.11); ML gain vs 0: 0.270; at edge: False
+mice1 w4 s5 grid (7, 7, 5, 2748, 536) finite True delta_fit [0.25 1.5  0.02] fit==? zero-shift grid centre vs s5_zero (scale differs) 0.004429892636835575
+  mice1 w4 fullcov readout shared: session-5 (dy,dx) = (+1.58,+0.05) bootstrap sd (0.06,0.09); ML gain vs 0: 0.251; at edge: False
+  mice1 w4 diag readout shared: session-5 (dy,dx) = (+1.55,+0.17) bootstrap sd (0.07,0.10); ML gain vs 0: 0.223; at edge: False
+mice2 b5 s5 grid (7, 7, 5, 2748, 390) finite True delta_fit [-0.5   1.75  0.02] fit==? zero-shift grid centre vs s5_zero (scale differs) 0.0039274017326533794
+  mice2 b5 fullcov readout shared: session-5 (dy,dx) = (+1.74,-0.50) bootstrap sd (0.14,0.09); ML gain vs 0: 0.049; at edge: False
+  mice2 b5 fullcov readout 0: session-5 (dy,dx) = (+2.24,-1.08) bootstrap sd (0.21,0.10); ML gain vs 0: 0.118; at edge: False
+  mice2 b5 fullcov readout 1: session-5 (dy,dx) = (+1.46,-0.53) bootstrap sd (0.13,0.09); ML gain vs 0: 0.033; at edge: False
+  mice2 b5 fullcov readout 2: session-5 (dy,dx) = (+2.03,-0.46) bootstrap sd (0.12,0.13); ML gain vs 0: 0.079; at edge: False
+  mice2 b5 fullcov readout 3: session-5 (dy,dx) = (+1.14,-0.28) bootstrap sd (0.15,0.06); ML gain vs 0: 0.019; at edge: False
+  mice2 b5 diag readout shared: session-5 (dy,dx) = (+0.01,-0.06) bootstrap sd (0.07,0.03); ML gain vs 0: 0.000; at edge: False
+mice2 w4 s5 grid (7, 7, 5, 2748, 312) finite True delta_fit [-0.5   1.75  0.02] fit==? zero-shift grid centre vs s5_zero (scale differs) 0.004213588312268257
+  mice2 w4 fullcov readout shared: session-5 (dy,dx) = (+1.67,-0.48) bootstrap sd (0.14,0.09); ML gain vs 0: 0.037; at edge: False
+  mice2 w4 diag readout shared: session-5 (dy,dx) = (-0.18,-0.10) bootstrap sd (0.07,0.04); ML gain vs 0: 0.000; at edge: False

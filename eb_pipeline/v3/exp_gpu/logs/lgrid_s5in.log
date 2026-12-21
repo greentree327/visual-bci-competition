@@ -1,0 +1,29 @@
+s5in mice1+mice2 model 1/20 all_a48_f-1_s0 172s
+s5in mice1+mice2 model 2/20 all_a48_f-1_s1 342s
+s5in mice1+mice2 model 3/20 all_a48_f-1_s2 517s
+s5in mice1+mice2 model 4/20 all_a48_f-1_s3 676s
+s5in mice1+mice2 model 5/20 all_a48_f-1_s4 866s
+s5in mice1+mice2 model 6/20 all_a48_f-1_s5 1033s
+s5in mice1+mice2 model 7/20 all_a48_f-1_s6 1214s
+s5in mice1+mice2 model 8/20 all_a48_f-1_s7 1386s
+s5in mice1+mice2 model 9/20 all_a48_f-1_s8 1562s
+s5in mice1+mice2 model 10/20 all_a48_f-1_s9 1722s
+s5in mice1+mice2 model 11/20 all_b64_f-1_s0 1935s
+s5in mice1+mice2 model 12/20 all_b64_f-1_s1 2136s
+s5in mice1+mice2 model 13/20 all_b64_f-1_s2 2347s
+s5in mice1+mice2 model 14/20 all_b64_f-1_s3 2568s
+s5in mice1+mice2 model 15/20 all_b64_f-1_s4 2782s
+s5in mice1+mice2 model 16/20 all_b64_f-1_s5 2999s
+s5in mice1+mice2 model 17/20 all_b64_f-1_s6 3194s
+s5in mice1+mice2 model 18/20 all_b64_f-1_s7 3369s
+s5in mice1+mice2 model 19/20 all_b64_f-1_s8 3558s
+s5in mice1+mice2 model 20/20 all_b64_f-1_s9 3736s
+CHECK s5in mice1 w4: centre vs kernel zero max|diff| 0.0020; [dy=+2,dx=-1] vs kernel max|diff| 0.0010
+CHECK s5in mice1 b5: centre vs kernel zero max|diff| 0.0020; [dy=+2,dx=-1] vs kernel max|diff| 0.0020
+CHECK s5in mice2 w4: centre vs kernel zero max|diff| 0.0010; [dy=+2,dx=-1] vs kernel max|diff| 0.0010
+CHECK s5in mice2 b5: centre vs kernel zero max|diff| 0.0020; [dy=+2,dx=-1] vs kernel max|diff| 0.0020
+CHECK per-seed mean vs kernel own mice1 w4: max|diff| 0.0022
+CHECK per-seed mean vs kernel own mice1 b5: max|diff| 0.0022
+CHECK per-seed mean vs kernel own mice2 w4: max|diff| 0.0012
+CHECK per-seed mean vs kernel own mice2 b5: max|diff| 0.0016
+done s5in 3752s

@@ -1,0 +1,42 @@
+mice1 models ['nos4_a48_s0'] delta_fit [2.5, -0.25, 0.029999999329447746] active [0, 1, 2]
+  mice1 shared readout at delta_fit, full-cov, stream h (cf residual var, s1-3): top1 0.333 sinkhorn-argmax 0.364 wrong-truth 0.0007
+  mice1 shared readout at delta_fit, full-cov, h=0.05: top1 0.330 sinkhorn-argmax 0.362 wrong-truth 0.0007
+  mice1 shared readout at delta_fit, full-cov, h=0.2: top1 0.325 sinkhorn-argmax 0.357 wrong-truth 0.0007
+  mice1 shared readout at delta_fit, full-cov, h=0.5: top1 0.311 sinkhorn-argmax 0.339 wrong-truth 0.0007
+  mice1 shared readout at delta_fit, DIAGONAL noise h=0.2: top1 0.255 sinkhorn-argmax 0.276
+  mice1 readout of session 1 at delta_fit: top1 0.314 sinkhorn-argmax 0.346 wrong-truth 0.0011
+  mice1 readout of session 2 at delta_fit: top1 0.330 sinkhorn-argmax 0.361 wrong-truth 0.0007
+  mice1 readout of session 3 at delta_fit: top1 0.320 sinkhorn-argmax 0.356 wrong-truth 0.0007
+  mice1 readout of session 4 at delta_fit (UNTRAINED): top1 0.324 sinkhorn-argmax 0.360 wrong-truth 0.0007
+  mice1 shared readout at mean transform (grid centre): top1 0.266 sinkhorn-argmax 0.289 wrong-truth 0.0004
+  mice1 integer grid: label-free ML argmax (dy,dx)=(-1,3) top1 there 0.314; halves argmax [(-1, 3), (0, 3)] ; oracle best-top1 grid point (0,3) 0.328
+   top1 grid rows dy=-3..3, cols dx=-3..3:
+    0.045 0.063 0.087 0.127 0.161 0.179 0.185
+    0.069 0.098 0.139 0.190 0.239 0.259 0.262
+    0.092 0.129 0.183 0.241 0.282 0.303 0.314
+    0.110 0.158 0.214 0.266 0.300 0.324 0.328
+    0.112 0.158 0.202 0.245 0.280 0.296 0.285
+    0.098 0.134 0.166 0.199 0.218 0.227 0.220
+    0.078 0.100 0.119 0.140 0.158 0.164 0.149
+  mice1 PAIRED, integer-grid ML shift, shared readout: enc3 nos4 (45 ep) top1 0.314 sink 0.341 at (-1,3) | exp_enc2 nos4 (30 ep) top1 0.279 sink 0.306 at (-1,3) | discordant enc3-only 224 enc2-only 129 z=5.06
+mice2 models ['nos4_a48_s0'] delta_fit [0.0, 1.25, -0.05000000074505806] active [0, 1, 2]
+  mice2 shared readout at delta_fit, full-cov, stream h (cf residual var, s1-3): top1 0.105 sinkhorn-argmax 0.124 wrong-truth 0.0004
+  mice2 shared readout at delta_fit, full-cov, h=0.05: top1 0.107 sinkhorn-argmax 0.123 wrong-truth 0.0004
+  mice2 shared readout at delta_fit, full-cov, h=0.2: top1 0.105 sinkhorn-argmax 0.122 wrong-truth 0.0000
+  mice2 shared readout at delta_fit, full-cov, h=0.5: top1 0.100 sinkhorn-argmax 0.112 wrong-truth 0.0000
+  mice2 shared readout at delta_fit, DIAGONAL noise h=0.2: top1 0.059 sinkhorn-argmax 0.081
+  mice2 readout of session 1 at delta_fit: top1 0.096 sinkhorn-argmax 0.116 wrong-truth 0.0000
+  mice2 readout of session 2 at delta_fit: top1 0.112 sinkhorn-argmax 0.124 wrong-truth 0.0000
+  mice2 readout of session 3 at delta_fit: top1 0.098 sinkhorn-argmax 0.115 wrong-truth 0.0007
+  mice2 readout of session 4 at delta_fit (UNTRAINED): top1 0.100 sinkhorn-argmax 0.118 wrong-truth 0.0004
+  mice2 shared readout at mean transform (grid centre): top1 0.108 sinkhorn-argmax 0.134 wrong-truth 0.0000
+  mice2 integer grid: label-free ML argmax (dy,dx)=(1,-1) top1 there 0.107; halves argmax [(1, 0), (1, -1)] ; oracle best-top1 grid point (1,0) 0.110
+   top1 grid rows dy=-3..3, cols dx=-3..3:
+    0.051 0.056 0.061 0.060 0.059 0.054 0.047
+    0.066 0.073 0.076 0.077 0.073 0.068 0.059
+    0.077 0.084 0.087 0.090 0.090 0.082 0.073
+    0.090 0.098 0.103 0.108 0.102 0.092 0.077
+    0.087 0.098 0.107 0.110 0.101 0.087 0.075
+    0.080 0.089 0.098 0.100 0.090 0.079 0.068
+    0.062 0.075 0.081 0.077 0.076 0.064 0.055
+  mice2 PAIRED, integer-grid ML shift, shared readout: enc3 nos4 (45 ep) top1 0.107 sink 0.124 at (1,-1) | exp_enc2 nos4 (30 ep) top1 0.097 sink 0.116 at (1,0) | discordant enc3-only 101 enc2-only 73 z=2.12

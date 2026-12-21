@@ -1,0 +1,61 @@
+MODEL all_a48_s0: cfg SKIP -1 REPX -1 ep 45 seed 0 fold -1 | s4 params: |dW[3]| 2.79e-02 |b[3]| 1.13e-01 |g[3]-1| 9.51e-01 |b1[3]| 5.72e-01 |th[:,3]| 2.12e+00 |th1[:,3]| 1.81e+00 ; for comparison s3: |dW[2]| 2.00e-02 |b[2]| 1.26e-01
+MODEL all_a48_s100: cfg SKIP None REPX None ep 30 seed 0 fold -1 | s4 params: |dW[3]| 3.49e-02 |b[3]| 9.44e-02 |g[3]-1| 7.59e-01 |b1[3]| 5.02e-01 |th[:,3]| 1.58e+00 |th1[:,3]| 1.75e+00 ; for comparison s3: |dW[2]| 2.31e-02 |b[2]| 1.17e-01
+MODEL all_a48_s2: cfg SKIP -1 REPX -1 ep 45 seed 2 fold -1 | s4 params: |dW[3]| 3.08e-02 |b[3]| 1.06e-01 |g[3]-1| 1.16e+00 |b1[3]| 6.06e-01 |th[:,3]| 1.90e+00 |th1[:,3]| 2.00e+00 ; for comparison s3: |dW[2]| 2.19e-02 |b[2]| 1.34e-01
+MODEL all_b64_s0: cfg SKIP -1 REPX -1 ep 45 seed 0 fold -1 | s4 params: |dW[3]| 2.42e-02 |b[3]| 8.40e-02 |g[3]-1| 7.70e-01 |b1[3]| 5.95e-01 |th[:,3]| 1.59e+00 |th1[:,3]| 1.80e+00 ; for comparison s3: |dW[2]| 2.32e-02 |b[2]| 1.17e-01
+MODEL all_b64_s1: cfg SKIP -1 REPX -1 ep 45 seed 1 fold -1 | s4 params: |dW[3]| 3.93e-02 |b[3]| 9.78e-02 |g[3]-1| 8.46e-01 |b1[3]| 6.31e-01 |th[:,3]| 1.48e+00 |th1[:,3]| 1.92e+00 ; for comparison s3: |dW[2]| 2.20e-02 |b[2]| 1.17e-01
+MODEL nos4_a48_s0: cfg SKIP 3 REPX -1 ep 45 seed 0 fold -1 | s4 params: |dW[3]| 0.00e+00 |b[3]| 0.00e+00 |g[3]-1| 3.34e-04 |b1[3]| 0.00e+00 |th[:,3]| 0.00e+00 |th1[:,3]| 0.00e+00 ; for comparison s3: |dW[2]| 2.16e-02 |b[2]| 1.11e-01
+MODEL rep3_a48_s0: cfg SKIP -1 REPX 3 ep 45 seed 0 fold -1 | s4 params: |dW[3]| 3.13e-02 |b[3]| 1.18e-01 |g[3]-1| 9.55e-01 |b1[3]| 5.65e-01 |th[:,3]| 2.16e+00 |th1[:,3]| 1.86e+00 ; for comparison s3: |dW[2]| 1.97e-02 |b[2]| 1.16e-01
+MODEL rep3_b64_s0: cfg SKIP -1 REPX 3 ep 45 seed 0 fold -1 | s4 params: |dW[3]| 2.51e-02 |b[3]| 7.88e-02 |g[3]-1| 7.85e-01 |b1[3]| 6.19e-01 |th[:,3]| 1.65e+00 |th1[:,3]| 1.76e+00 ; for comparison s3: |dW[2]| 1.83e-02 |b[2]| 1.10e-01
+RAW all_a48_s0: max|raw - regenerated| mice1/w4 0.0e+00 mice1/b5 0.0e+00 mice2/w4 0.0e+00 mice2/b5 0.0e+00
+RAW all_a48_s100: max|raw - regenerated| mice1/w4 0.0e+00 mice1/b5 0.0e+00 mice2/w4 0.0e+00 mice2/b5 0.0e+00
+RAW all_b64_s1: max|raw - regenerated| mice1/w4 0.0e+00 mice1/b5 0.0e+00 mice2/w4 0.0e+00 mice2/b5 0.0e+00
+RAW rep3_a48_s0: max|raw - regenerated| mice1/w4 0.0e+00 mice1/b5 0.0e+00 mice2/w4 0.0e+00 mice2/b5 0.0e+00
+RAW rep3_b64_s0: max|raw - regenerated| mice1/w4 0.0e+00 mice1/b5 0.0e+00 mice2/w4 0.0e+00 mice2/b5 0.0e+00
+RAW nos4_a48_s0: max|raw - regenerated| mice1/w4 0.0e+00 mice1/b5 0.0e+00 mice2/w4 0.0e+00 mice2/b5 0.0e+00
+mice1 in_ models ['all_a48_s0', 'all_a48_s100', 'all_a48_s2', 'all_b64_s0', 'all_b64_s1']
+ in_mice1 w4_in shape (4, 2748, 536) finite True max|in - mean raw| 0.0e+00 absmean 0.082
+ in_mice1 b5_in shape (4, 2748, 670) finite True max|in - mean raw| 0.0e+00 absmean 0.076
+ rep3blind_mice1 w4_in (4, 2748, 536) finite True models ['rep3_a48_s0', 'rep3_b64_s0'] heldout 3 max|file - mean raw| 0.0e+00
+ rep3blind_mice1 b5_in (4, 2748, 670) finite True models ['rep3_a48_s0', 'rep3_b64_s0'] heldout 3 max|file - mean raw| 0.0e+00
+ s5in_mice1: models ['all_a48_s0', 'all_a48_s100', 'all_a48_s2', 'all_b64_s0', 'all_b64_s1'] active [0, 1, 2, 3] delta_fit [0.0, 1.625, 0.029999999329447746] th_sessions-mean [[-3.5399999618530273, 0.4300000071525574, -0.09000000357627869], [-1.100000023841858, 1.7899999618530273, -0.0], [3.059999942779541, -2.2699999809265137, 0.05000000074505806], [1.5800000429153442, 0.03999999910593033, 0.03999999910593033]]
+   th_sessions vs models 0.0e+00
+   w4: fit (5, 2748, 536) finite True max|fit - regenerated| 0.0e+00; shift (7, 7, 5, 2748, 536) float16 finite True | grid[0,0] vs regen 1.8e-03 | grid[2,-1] vs regen 1.9e-03 | grid[-3,3] vs regen 1.5e-03 | own finite True own==in_ 0.0e+00
+   b5: fit (5, 2748, 670) finite True max|fit - regenerated| 0.0e+00; shift (7, 7, 5, 2748, 670) float16 finite True | grid[0,0] vs regen 1.7e-03 | grid[2,-1] vs regen 1.8e-03 | grid[-3,3] vs regen 1.9e-03 | own finite True own==in_ 0.0e+00
+   s5slot_models: ['all_a48_s0' 'all_a48_s100' 'all_a48_s2' 'all_b64_s0' 'all_b64_s1'] | s5in: ['all_a48_s0' 'all_a48_s100' 'all_a48_s2' 'all_b64_s0' 'all_b64_s1']
+   s5slot_w4 (2748, 536) finite True s5in==s5slot file 0.0e+00
+   s5slot_w4_init (2748, 536) finite True s5in==s5slot file 0.0e+00
+   s5slot_w4_loto (4, 2748, 536) finite True s5in==s5slot file 0.0e+00
+   s5slot_b5 (2748, 670) finite True s5in==s5slot file 0.0e+00
+   s5slot_b5_init (2748, 670) finite True s5in==s5slot file 0.0e+00
+   s5slot_b5_loto (4, 2748, 670) finite True s5in==s5slot file 0.0e+00
+   s5slot_doc: LAM 1.0 TEMP 1.0 ROUNDS 1; _loto[j] = slot trained without trial j of every session-5 row | s5in: LAM 1.0 TEMP 1.0 ROUNDS 1; _loto[j] = slot trained without trial j of every session-5 row
+   s5slot_w4_init vs regenerated 0.0e+00; |slot - init| rms 0.031
+   s5slot_b5_init vs regenerated 0.0e+00; |slot - init| rms 0.030
+ s4blind_mice1: models ['nos4_a48_s0'] active [0, 1, 2] delta_fit [2.5, -0.25, 0.029999999329447746] th_sessions-mean [[-3.369999885559082, 0.5600000023841858, -0.05999999865889549], [-0.4699999988079071, 1.7899999618530273, 0.019999999552965164], [3.8399999141693115, -2.3399999141693115, 0.05000000074505806], [-0.38999998569488525, 0.25, 0.18000000715255737]]
+   th_sessions vs models 0.0e+00
+   w4: fit (5, 2748, 536) finite True max|fit - regenerated| 0.0e+00; shift (7, 7, 5, 2748, 536) float16 finite True | grid[0,0] vs regen 1.4e-03 | grid[2,-1] vs regen 9.7e-04 | grid[-3,3] vs regen 1.9e-03 | own finite True
+   b5: fit (5, 2748, 670) finite True max|fit - regenerated| 0.0e+00; shift (7, 7, 5, 2748, 670) float16 finite True | grid[0,0] vs regen 1.8e-03 | grid[2,-1] vs regen 9.8e-04 | grid[-3,3] vs regen 1.7e-03 | own finite True
+mice2 in_ models ['all_a48_s0', 'all_a48_s100', 'all_a48_s2', 'all_b64_s0', 'all_b64_s1']
+ in_mice2 w4_in shape (4, 2748, 312) finite True max|in - mean raw| 0.0e+00 absmean 0.088
+ in_mice2 b5_in shape (4, 2748, 390) finite True max|in - mean raw| 0.0e+00 absmean 0.082
+ rep3blind_mice2 w4_in (4, 2748, 312) finite True models ['rep3_a48_s0', 'rep3_b64_s0'] heldout 3 max|file - mean raw| 0.0e+00
+ rep3blind_mice2 b5_in (4, 2748, 390) finite True models ['rep3_a48_s0', 'rep3_b64_s0'] heldout 3 max|file - mean raw| 0.0e+00
+ s5in_mice2: models ['all_a48_s0', 'all_a48_s100', 'all_a48_s2', 'all_b64_s0', 'all_b64_s1'] active [0, 1, 2, 3] delta_fit [-1.0, 1.875, 0.03999999910593033] th_sessions-mean [[0.9700000286102295, -2.3299999237060547, -0.019999999552965164], [-1.2999999523162842, 2.5799999237060547, 0.019999999552965164], [0.3799999952316284, -0.4099999964237213, -0.009999999776482582], [-0.05999999865889549, 0.17000000178813934, 0.009999999776482582]]
+   th_sessions vs models 0.0e+00
+   w4: fit (5, 2748, 312) finite True max|fit - regenerated| 0.0e+00; shift (7, 7, 5, 2748, 312) float16 finite True | grid[0,0] vs regen 9.7e-04 | grid[2,-1] vs regen 9.7e-04 | grid[-3,3] vs regen 9.7e-04 | own finite True own==in_ 0.0e+00
+   b5: fit (5, 2748, 390) finite True max|fit - regenerated| 0.0e+00; shift (7, 7, 5, 2748, 390) float16 finite True | grid[0,0] vs regen 1.7e-03 | grid[2,-1] vs regen 1.4e-03 | grid[-3,3] vs regen 9.8e-04 | own finite True own==in_ 0.0e+00
+   s5slot_models: ['all_a48_s0' 'all_a48_s100' 'all_a48_s2' 'all_b64_s0' 'all_b64_s1'] | s5in: ['all_a48_s0' 'all_a48_s100' 'all_a48_s2' 'all_b64_s0' 'all_b64_s1']
+   s5slot_w4 (2748, 312) finite True s5in==s5slot file 0.0e+00
+   s5slot_w4_init (2748, 312) finite True s5in==s5slot file 0.0e+00
+   s5slot_w4_loto (4, 2748, 312) finite True s5in==s5slot file 0.0e+00
+   s5slot_b5 (2748, 390) finite True s5in==s5slot file 0.0e+00
+   s5slot_b5_init (2748, 390) finite True s5in==s5slot file 0.0e+00
+   s5slot_b5_loto (4, 2748, 390) finite True s5in==s5slot file 0.0e+00
+   s5slot_doc: LAM 1.0 TEMP 1.0 ROUNDS 1; _loto[j] = slot trained without trial j of every session-5 row | s5in: LAM 1.0 TEMP 1.0 ROUNDS 1; _loto[j] = slot trained without trial j of every session-5 row
+   s5slot_w4_init vs regenerated 0.0e+00; |slot - init| rms 0.033
+   s5slot_b5_init vs regenerated 0.0e+00; |slot - init| rms 0.033
+ s4blind_mice2: models ['nos4_a48_s0'] active [0, 1, 2] delta_fit [0.0, 1.25, -0.05000000074505806] th_sessions-mean [[0.9100000262260437, -2.2799999713897705, -0.019999999552965164], [-1.3600000143051147, 2.740000009536743, 0.019999999552965164], [0.44999998807907104, -0.46000000834465027, 0.0], [0.20000000298023224, -0.11999999731779099, 0.1599999964237213]]
+   th_sessions vs models 0.0e+00
+   w4: fit (5, 2748, 312) finite True max|fit - regenerated| 0.0e+00; shift (7, 7, 5, 2748, 312) float16 finite True | grid[0,0] vs regen 9.7e-04 | grid[2,-1] vs regen 9.6e-04 | grid[-3,3] vs regen 9.6e-04 | own finite True
+   b5: fit (5, 2748, 390) finite True max|fit - regenerated| 0.0e+00; shift (7, 7, 5, 2748, 390) float16 finite True | grid[0,0] vs regen 1.7e-03 | grid[2,-1] vs regen 9.8e-04 | grid[-3,3] vs regen 9.8e-04 | own finite True
+done

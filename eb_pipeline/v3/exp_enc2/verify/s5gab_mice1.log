@@ -1,0 +1,13 @@
+dy -4
+dy -3
+dy -2
+dy -1
+dy 0
+dy 1
+dy 2
+dy 3
+dy 4
+mice1 train s4 (unlabeled) shift relative to the position of session r (dx,dy): r=s1 (+1.44,-0.38) gain 0.034 r=s2 (+0.97,-0.99) gain 0.055 r=s3 (-0.18,+0.62) gain 0.008 r=s4 (+0.12,-0.17) gain 0.000
+mice1 session 5 rows a shift relative to the position of session r (dx,dy): r=s1 (+0.87,+0.57) gain 0.012 r=s2 (+0.38,-0.43) gain 0.000 r=s3 (-1.09,+1.13) gain 0.035 r=s4 (-0.42,+0.70) gain 0.021
+mice1 session 5 rows b shift relative to the position of session r (dx,dy): r=s1 (+0.89,+0.23) gain 0.018 r=s2 (+0.28,-0.29) gain 0.000 r=s3 (-1.18,+0.53) gain 0.033 r=s4 (-0.59,+0.57) gain 0.012
+mice1 session 5 rows c shift relative to the position of session r (dx,dy): r=s1 (+1.46,+0.46) gain 0.057 r=s2 (+0.65,-0.45) gain 0.011 r=s3 (-0.77,+0.16) gain 0.012 r=s4 (-0.36,+0.51) gain 0.001

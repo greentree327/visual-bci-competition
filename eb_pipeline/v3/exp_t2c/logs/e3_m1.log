@@ -1,0 +1,18 @@
+   fit_delta: best delta [2.25, -0.25, 0.04] mixLL -305.7890 (vs zero -306.4752), 103 evals
+[e3 mice1] label-free delta: in-sample [2.25, -0.25, 0.04] cross-fitted [2.25, -0.25, 0.04]
+[e3 mice1] h: non-blind cf scale 0.0122, blind cf (honest) 0.0125
+[e3 mice1 s4] in-sample CNN, encoder only: top1 0.2962 sk1.5 0.3261 nll1.5 3.0317
+[e3 mice1 s4] cross-fitted CNN, encoder only: top1 0.2456 sk1.5 0.2787 nll1.5 3.3504
+[e3 mice1 s4] cross-fitted CNN, encoder only, honest h: top1 0.2460 sk1.5 0.2791 nll1.5 3.3495
+[e3 mice1 s4] in-sample CNN + EB residual (mean G 0.047): top1 0.3402 sk1.5 0.3777 nll1.5 2.7916
+[e3 mice1 s4] cross-fitted CNN + EB residual (mean G 0.055): top1 0.3046 sk1.5 0.3355 nll1.5 3.0176
+[e3 mice1 s4] cross-fitted CNN + EB residual, honest h: top1 0.3046 sk1.5 0.3359 nll1.5 3.0171
+[e3 mice1 s4] mean(in-sample, cf) + EB (mean G 0.050): top1 0.3304 sk1.5 0.3697 nll1.5 2.8255
+[e3 mice1] re-stack [cf CNN, shift-aware ridge] weights: median [0.473, 0.34] 10-90% CNN -0.06-0.78
+[e3 mice1 s4] re-stack [cfCNN, ridge], encoder only: top1 0.2824 sk1.5 0.3082 nll1.5 3.1515
+[e3 mice1 s4] re-stack [cfCNN, ridge] + EB (mean G 0.050): top1 0.3253 sk1.5 0.3584 nll1.5 2.8680
+[e3 mice1] slope-only calibration of cf CNN: median slope 0.810
+[e3 mice1 s4] slope-calibrated cfCNN + EB (mean G 0.056): top1 0.3042 sk1.5 0.3388 nll1.5 3.0381
+[e3 mice1 s4] 0.8 in-sample CNN + 0.2 ridge + EB: top1 0.3577 sk1.5 0.3843 nll1.5 2.7080
+[e3 mice1 s4] mean of (0.8 in + 0.2 ridge + EB) and (re-stack cf + EB): top1 0.3537 sk1.5 0.3854 nll1.5 2.7268
+[e3 mice1 s4] 0.4 in + 0.4 cf + 0.2 ridge + EB (mean G 0.048): top1 0.3435 sk1.5 0.3832 nll1.5 2.7437

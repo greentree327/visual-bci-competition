@@ -1,0 +1,26 @@
+pLL_mice2_3_k_v6.npy T1.0: mean true posterior 0.0092 mean maxp 0.0388 acc(argmax) 0.0306 rowNLL 6.497
+pLL_mice2_3_k_v6.npy T1.5: mean true posterior 0.0055 mean maxp 0.0165 acc(argmax) 0.0295 rowNLL 6.525
+pLL_mice2_3_k_v6.npy T2.0: mean true posterior 0.0038 mean maxp 0.0094 acc(argmax) 0.0280 rowNLL 6.659
+pLL_mice2_3_k_v6.npy hung             acc 0.0277 Uproxy 18.25 distinct 2748 | official(400) 18.95 se 0.87 vs hung +0.00+-0.00
+pLL_mice2_3_k_v6.npy argmax T1.0      acc 0.0306 Uproxy 18.50 distinct 1678 | official(400) 19.17 se 0.87 vs hung +0.22+-0.78
+pLL_mice2_3_k_v6.npy mbr T1.0         acc 0.0244 Uproxy 20.59 distinct 745 | official(400) 19.14 se 0.78 vs hung +0.19+-0.67
+pLL_mice2_3_k_v6.npy mbr_hung T1.0    acc 0.0280 Uproxy 18.92 distinct 2748 | official(400) 18.00 se 0.74 vs hung -0.95+-0.63
+pLL_mice2_3_k_v6.npy argmax T1.5      acc 0.0295 Uproxy 18.31 distinct 1529 | official(400) 19.32 se 0.89 vs hung +0.37+-0.84
+pLL_mice2_3_k_v6.npy mbr T1.5         acc 0.0146 Uproxy 20.13 distinct 293 | official(400) 17.08 se 0.65 vs hung -1.87+-0.87
+pLL_mice2_3_k_v6.npy mbr_hung T1.5    acc 0.0262 Uproxy 18.73 distinct 2748 | official(400) 18.14 se 0.77 vs hung -0.81+-0.66
+pLL_mice2_3_k_v6.npy argmax T2.0      acc 0.0280 Uproxy 18.11 distinct 1436 | official(400) 18.81 se 0.85 vs hung -0.14+-0.84
+pLL_mice2_3_k_v6.npy mbr T2.0         acc 0.0087 Uproxy 19.69 distinct 137 | official(400) 15.82 se 0.57 vs hung -3.13+-0.88
+pLL_mice2_3_k_v6.npy mbr_hung T2.0    acc 0.0251 Uproxy 18.65 distinct 2748 | official(400) 18.09 se 0.74 vs hung -0.87+-0.70
+pLL_mice2_3_i-r3_0-r3e60_1-r3_2-enc3-rep3_a48_0-enc3-rep3_b64_0_v6.npy T1.0: mean true posterior 0.0104 mean maxp 0.0405 acc(argmax) 0.0349 rowNLL 6.378
+pLL_mice2_3_i-r3_0-r3e60_1-r3_2-enc3-rep3_a48_0-enc3-rep3_b64_0_v6.npy T1.5: mean true posterior 0.0064 mean maxp 0.0184 acc(argmax) 0.0342 rowNLL 6.424
+pLL_mice2_3_i-r3_0-r3e60_1-r3_2-enc3-rep3_a48_0-enc3-rep3_b64_0_v6.npy T2.0: mean true posterior 0.0044 mean maxp 0.0108 acc(argmax) 0.0331 rowNLL 6.567
+pLL_mice2_3_i-r3_0-r3e60_1-r3_2-enc3-rep3_a48_0-enc3-rep3_b64_0_v6.npy hung             acc 0.0328 Uproxy 18.85 distinct 2748 | official(400) 18.34 se 0.81 vs hung +0.00+-0.00
+pLL_mice2_3_i-r3_0-r3e60_1-r3_2-enc3-rep3_a48_0-enc3-rep3_b64_0_v6.npy argmax T1.0      acc 0.0349 Uproxy 18.85 distinct 1646 | official(400) 18.97 se 0.87 vs hung +0.64+-0.80
+pLL_mice2_3_i-r3_0-r3e60_1-r3_2-enc3-rep3_a48_0-enc3-rep3_b64_0_v6.npy mbr T1.0         acc 0.0269 Uproxy 20.83 distinct 774 | official(400) 19.01 se 0.75 vs hung +0.67+-0.67
+pLL_mice2_3_i-r3_0-r3e60_1-r3_2-enc3-rep3_a48_0-enc3-rep3_b64_0_v6.npy mbr_hung T1.0    acc 0.0295 Uproxy 19.05 distinct 2748 | official(400) 17.90 se 0.69 vs hung -0.43+-0.61
+pLL_mice2_3_i-r3_0-r3e60_1-r3_2-enc3-rep3_a48_0-enc3-rep3_b64_0_v6.npy argmax T1.5      acc 0.0342 Uproxy 18.66 distinct 1530 | official(400) 18.73 se 0.82 vs hung +0.40+-0.78
+pLL_mice2_3_i-r3_0-r3e60_1-r3_2-enc3-rep3_a48_0-enc3-rep3_b64_0_v6.npy mbr T1.5         acc 0.0182 Uproxy 20.35 distinct 341 | official(400) 17.55 se 0.70 vs hung -0.79+-0.81
+pLL_mice2_3_i-r3_0-r3e60_1-r3_2-enc3-rep3_a48_0-enc3-rep3_b64_0_v6.npy mbr_hung T1.5    acc 0.0262 Uproxy 18.75 distinct 2748 | official(400) 18.47 se 0.72 vs hung +0.14+-0.65
+pLL_mice2_3_i-r3_0-r3e60_1-r3_2-enc3-rep3_a48_0-enc3-rep3_b64_0_v6.npy argmax T2.0      acc 0.0331 Uproxy 18.49 distinct 1438 | official(400) 18.43 se 0.79 vs hung +0.09+-0.82
+pLL_mice2_3_i-r3_0-r3e60_1-r3_2-enc3-rep3_a48_0-enc3-rep3_b64_0_v6.npy mbr T2.0         acc 0.0116 Uproxy 19.93 distinct 178 | official(400) 16.31 se 0.60 vs hung -2.02+-0.77
+pLL_mice2_3_i-r3_0-r3e60_1-r3_2-enc3-rep3_a48_0-enc3-rep3_b64_0_v6.npy mbr_hung T2.0    acc 0.0269 Uproxy 18.84 distinct 2748 | official(400) 18.90 se 0.79 vs hung +0.56+-0.74

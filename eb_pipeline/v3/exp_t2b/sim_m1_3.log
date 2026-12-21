@@ -1,0 +1,6 @@
+[sim mice1 s4] real data top1 0.2162
+   perfect templates + Gaussian noise Sw/4: top1 true-cov LL 0.6081, shrunk-cov LL 0.5546
+   + model error = sqrt(0.05) x (another char's centred template): top1 0.5222
+   + model error = sqrt(0.12) x (another char's centred template): top1 0.4749
+   + model error = sqrt(0.25) x (another char's centred template): top1 0.4068
+   perfect templates + REAL noise sample (trial half-difference, cov Sw/4): top1 0.5247

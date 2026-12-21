@@ -1,0 +1,11 @@
+[e2 mice1 s4 in1] delta [2.25, -0.25, 0.04] mean G 0.047
+   oracleG round 0: top1 0.3402
+   oracleG round 1: top1 0.7828
+[e2 mice1 in1 st] oracleG: hist [0.3402, 0.7828] | top1 0.7828 sk1.0 0.8996 nll1.0 0.4576 sk1.5 0.8821 nll1.5 0.6704 sk2.0 0.8664 nll2.0 0.9623 sk3.0 0.8304 nll3.0 1.6360 (134s)
+   C round 0: top1 0.3402
+   C round 1: top1 0.3624
+   C round 2: top1 0.3672
+   C round 3: top1 0.3690
+   C round 4: top1 0.3690
+   C round 5: top1 0.3690
+   C round 6: top1 0.3690

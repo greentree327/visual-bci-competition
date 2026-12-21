@@ -1,0 +1,2 @@
+mice1 SESSION 5: ML-best shift (dy,dx)=(+2,+0) | top-1 R raw source means: 0.084 | A0 encoder shared, no shift: 0.278 | A  encoder shared, ML shift: 0.377 | B0 residual transfer, no shift: 0.360 | B  residual transfer, ML shift: 0.433 (n=2748 yardstick rows)
+mice2 SESSION 5: ML-best shift (dy,dx)=(+2,+0) | top-1 R raw source means: 0.070 | A0 encoder shared, no shift: 0.207 | A  encoder shared, ML shift: 0.249 | B0 residual transfer, no shift: 0.299 | B  residual transfer, ML shift: 0.340 (n=1422 yardstick rows)

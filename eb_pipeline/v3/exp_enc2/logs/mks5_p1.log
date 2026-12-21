@@ -1,0 +1,34 @@
+core feats fold 0
+core feats fold 1
+core feats fold 2
+core feats fold 3
+core feats fold 4
+models per fold {0: 1, 1: 1, 2: 1, 3: 1, 4: 1}
+
+=== mice1: slope mean 0.98 median 1.00 min 0.58 max 1.41; model-error var 0.013
+ learned session transforms (dx,dy,logscale) relative to their mean: [[-2.890000104904175, 0.2199999988079071, -0.11999999731779099], [-1.0700000524520874, 1.7300000190734863, -0.0], [2.690000057220459, -2.2100000381469727, 0.05999999865889549], [1.2699999809265137, 0.25999999046325684, 0.05999999865889549]]
+ train s1 as unlabeled (true rel. transform [-2.890000104904175, 0.2199999988079071, -0.11999999731779099]): delta (dx,dy,logscale) = (-3.50,+0.50,-0.080)  ML gain over delta=0: 2.072 nats/row; top1 2748-way encoder-only at fit 0.231 at 0 0.122; evals 41
+ train s2 as unlabeled (true rel. transform [-1.0700000524520874, 1.7300000190734863, -0.0]): delta (dx,dy,logscale) = (-1.50,+2.00,+0.020)  ML gain over delta=0: 0.791 nats/row; top1 2748-way encoder-only at fit 0.317 at 0 0.217; evals 29
+ train s3 as unlabeled (true rel. transform [2.690000057220459, -2.2100000381469727, 0.05999999865889549]): delta (dx,dy,logscale) = (+3.25,-2.50,+0.020)  ML gain over delta=0: 1.178 nats/row; top1 2748-way encoder-only at fit 0.204 at 0 0.104; evals 31
+ train s4 as unlabeled (true rel. transform [1.2699999809265137, 0.25999999046325684, 0.05999999865889549]): delta (dx,dy,logscale) = (+1.50,+0.00,+0.040)  ML gain over delta=0: 0.508 nats/row; top1 2748-way encoder-only at fit 0.267 at 0 0.238; evals 25
+ SESSION 5: delta (dx,dy,logscale) = (+0.00,+1.75,+0.020)  ML gain over delta=0: 0.353 nats/row; top1 2748-way encoder-only at fit nan at 0 nan; evals 32
+   half 0 (started at the full fit): delta (dx,dy,logscale) = (+0.00,+1.50,+0.020)  ML gain over delta=0: 0.311 nats/row; top1 2748-way encoder-only at fit nan at 0 nan; evals 16
+   half 1 (started at the full fit): delta (dx,dy,logscale) = (+0.00,+1.75,+0.020)  ML gain over delta=0: 0.396 nats/row; top1 2748-way encoder-only at fit nan at 0 nan; evals 14
+
+=== mice2: slope mean 0.99 median 0.99 min 0.68 max 1.47; model-error var 0.012
+ learned session transforms (dx,dy,logscale) relative to their mean: [[0.7400000095367432, -2.180000066757202, -0.019999999552965164], [-1.0399999618530273, 2.430000066757202, 0.019999999552965164], [0.27000001072883606, -0.4399999976158142, -0.009999999776482582], [0.029999999329447746, 0.1899999976158142, 0.009999999776482582]]
+ train s1 as unlabeled (true rel. transform [0.7400000095367432, -2.180000066757202, -0.019999999552965164]): delta (dx,dy,logscale) = (+0.50,-3.00,+0.020)  ML gain over delta=0: 0.266 nats/row; top1 2748-way encoder-only at fit 0.116 at 0 0.091; evals 30
+ train s2 as unlabeled (true rel. transform [-1.0399999618530273, 2.430000066757202, 0.019999999552965164]): delta (dx,dy,logscale) = (-0.75,+2.25,+0.020)  ML gain over delta=0: 0.105 nats/row; top1 2748-way encoder-only at fit 0.091 at 0 0.070; evals 32
+ train s3 as unlabeled (true rel. transform [0.27000001072883606, -0.4399999976158142, -0.009999999776482582]): delta (dx,dy,logscale) = (-0.25,-0.50,+0.000)  ML gain over delta=0: 0.008 nats/row; top1 2748-way encoder-only at fit 0.152 at 0 0.147; evals 23
+ train s4 as unlabeled (true rel. transform [0.029999999329447746, 0.1899999976158142, 0.009999999776482582]): delta (dx,dy,logscale) = (+0.25,+0.75,-0.020)  ML gain over delta=0: 0.010 nats/row; top1 2748-way encoder-only at fit 0.093 at 0 0.093; evals 28
+ SESSION 5: delta (dx,dy,logscale) = (-0.75,+1.75,+0.020)  ML gain over delta=0: 0.079 nats/row; top1 2748-way encoder-only at fit nan at 0 nan; evals 35
+   half 0 (started at the full fit): delta (dx,dy,logscale) = (-0.75,+1.75,+0.020)  ML gain over delta=0: 0.079 nats/row; top1 2748-way encoder-only at fit nan at 0 nan; evals 14
+   half 1 (started at the full fit): delta (dx,dy,logscale) = (-0.75,+1.75,+0.020)  ML gain over delta=0: 0.078 nats/row; top1 2748-way encoder-only at fit nan at 0 nan; evals 14
+grid dy -3 15s
+grid dy -2 28s
+grid dy -1 43s
+grid dy 0 60s
+grid dy 1 77s
+grid dy 2 93s
+grid dy 3 107s
+saved

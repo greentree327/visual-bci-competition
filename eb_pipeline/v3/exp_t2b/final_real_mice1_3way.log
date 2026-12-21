@@ -1,0 +1,4 @@
+[final mice1 s5] label-free target position (dx,dy) = (+0.53,+0.83); source positions [[-4.09, 1.04], [-1.09, 1.55], [3.35, -2.13], [1.83, -0.46]]
+      session-deviation weights (median over units): [-0.08   0.044 -0.083  0.008], mean |c| [0.116 0.125 0.12  0.126]
+[final real mice1 s5 wcnn2=0.5 wcnn=0.25] saved t2_mice1.npz | mean maxP 0.391 | unique glyphs in assign 2208 | agreement between argmax and mbr_hung 0.759 (1237s)
+   yardstick agreement with public-release crisp rows: init argmax 0.4432 | final argmax 0.4687 sinkhorn-argmax 0.5000 mbr_hung 0.4803 hungarian 0.4738 (n=2748)

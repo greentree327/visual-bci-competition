@@ -1,0 +1,6 @@
+[comb mice2 s4 gpu] b5: top1 0.1889 sk1.5 0.1925 nll1.5 4.1135 sk2.0 0.1991 nll2.0 4.1043 sk3.0 0.1940 nll3.0 4.4167
+[comb mice2 s4 gpu] w4: top1 0.1703 sk1.5 0.1812 nll1.5 4.1835 sk2.0 0.1812 nll2.0 4.2411 sk3.0 0.1787 nll3.0 4.6067
+[comb mice2 s4 gpu] mean(b5,w4): top1 0.2012 sk1.5 0.2103 nll1.5 3.9746 sk2.0 0.2096 nll2.0 4.0549 sk3.0 0.2067 nll3.0 4.4467
+[comb mice2 s4 gpu] b5 init: top1 0.1674 sk1.5 0.1983 nll1.5 4.1960 sk2.0 0.1947 nll2.0 4.3656 sk3.0 0.1834 nll3.0 4.8146
+[comb mice2 s4 gpu] w4 init: top1 0.1481 sk1.5 0.1732 nll1.5 4.3268 sk2.0 0.1707 nll2.0 4.5035 sk3.0 0.1627 nll3.0 4.9516
+[comb mice2 s4 gpu] mean init: top1 0.1696 sk1.5 0.1991 nll1.5 4.1699 sk2.0 0.1951 nll2.0 4.3740 sk3.0 0.1900 nll3.0 4.8503

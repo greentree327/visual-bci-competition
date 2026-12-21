@@ -1,0 +1,2 @@
+      session-deviation weights (median over units): [-0.132  0.036  0.093], mean |c| [0.169 0.096 0.114]
+[st mice1 s4 enc=cnn {}] top1/round [0.2715, 0.2929, 0.3151, 0.317, 0.3202, 0.3195, 0.3191, 0.3195, 0.3199, 0.3199, 0.3199] | hungarian 0.3319 sinkhorn-argmax 0.3421 meanmaxP 0.358 (958s)

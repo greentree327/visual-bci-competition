@@ -1,0 +1,5 @@
+   fit_delta: best delta [0.5, 1.5, 0.0] mixLL -304.1265 (vs zero -304.6578), 94 evals
+   prep_big mice1 t4 gpu_real: 4/12 models (449s)
+   prep_big mice1 t4 gpu_real: 8/12 models (651s)
+   prep_big mice1 t4 gpu_real: 12/12 models (847s)
+[final real mice1 s5 gpu view b5] delta (dx,dy,logscale) [0.5, 1.5, 0.0] | init argmax == final argmax 0.674 (1080s)

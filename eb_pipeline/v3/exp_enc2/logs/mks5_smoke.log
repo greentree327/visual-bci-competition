@@ -1,0 +1,10 @@
+core feats fold 0
+core feats fold 1
+core feats fold 2
+core feats fold 3
+core feats fold 4
+models per fold {0: 1, 1: 1, 2: 1, 3: 1, 4: 1}
+
+=== mice1: slope 1.47 model-error var 0.012
+ learned session transforms (dx,dy,logscale) relative to their mean: [[-2.7200000286102295, 0.15000000596046448, -0.10999999940395355], [-0.9700000286102295, 1.6399999856948853, -0.009999999776482582], [2.4800000190734863, -2.0999999046325684, 0.07000000029802322], [1.2100000381469727, 0.3100000023841858, 0.05000000074505806]]
+ train s1 as unlabeled (true rel. transform [-2.7200000286102295, 0.15000000596046448, -0.10999999940395355]): delta (dx,dy,logscale) = (-2.75,+0.25,-0.100)  ML gain over delta=0: 2.286 nats/row; top1 2748-way encoder-only at fit 0.330 at 0 0.164; evals 40

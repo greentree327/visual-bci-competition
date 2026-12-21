@@ -1,0 +1,2 @@
+   fit_delta: best delta [-1.0, 1.75, 0.04] mixLL -134.8607 (vs zero -134.9464), 102 evals
+[final real mice2 s5 ens3 view w4] delta (dx,dy,logscale) [-1.0, 1.75, 0.04] | init argmax == final argmax 0.457 (433s)

@@ -1,0 +1,2 @@
+real mice2 models ['all_a48_s0.pt', 'all_a48_s100.pt', 'all_a48_s2.pt', 'all_b64_s0.pt', 'all_b64_s1.pt'] LAM 1.0 TEMP 1.0
+saved slot keys

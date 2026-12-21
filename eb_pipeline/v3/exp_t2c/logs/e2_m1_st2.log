@@ -1,0 +1,17 @@
+[e2 mice1 s4 in1] delta [2.25, -0.25, 0.04] mean G 0.047
+   B round 0: top1 0.3402
+   B round 1: top1 0.3504
+   B round 2: top1 0.3526
+   B round 3: top1 0.3537
+   B round 4: top1 0.3533
+   B round 5: top1 0.3533
+   B round 6: top1 0.3533
+[e2 mice1 in1 st] B: hist [0.3402, 0.3504, 0.3526, 0.3537, 0.3533, 0.3533, 0.3533] | top1 0.3533 sk1.0 0.3901 nll1.0 2.9498 sk1.5 0.3916 nll1.5 2.6757 sk2.0 0.3897 nll2.0 2.7366 sk3.0 0.3821 nll3.0 3.1231 (427s)
+   devs round 0: top1 0.3402
+   devs round 1: top1 0.3413
+   devs round 2: top1 0.3428
+   devs round 3: top1 0.3424
+   devs round 4: top1 0.3428
+   devs round 5: top1 0.3424
+      devs A-weights median over units [-0.011, 0.001, 0.009] mean|c| [0.064, 0.044, 0.056]
+   devs round 6: top1 0.3424

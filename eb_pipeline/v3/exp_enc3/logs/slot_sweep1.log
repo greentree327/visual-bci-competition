@@ -1,0 +1,18 @@
+fake mice1 models ['nos4_f-1_s0.pt'] LAM 1.0 TEMP 4.0
+ mice1 fake-s5 label-free fit: delta (dx,dy,logscale)=(+2.375,-0.375,+0.040) ML gain over 0: 0.761 nats/row; top1 at fit 0.293 at 0 0.236; evals 35
+ shared readout at fit: top1 0.293 sinkhorn-argmax 0.325
+  [full-4 LAM 1.0 T 1.0] round 0: 4-trial top1 0.291 sink 0.324 (round 0 = gap-weighted init; later rounds are SELF-CONFIRMING: rows trained on)
+  [full-4 LAM 1.0 T 1.0] round 1: 4-trial top1 0.318 sink 0.336 (round 0 = gap-weighted init; later rounds are SELF-CONFIRMING: rows trained on)
+  [full-4 LAM 1.0 T 1.0] round 2: 4-trial top1 0.318 sink 0.337 (round 0 = gap-weighted init; later rounds are SELF-CONFIRMING: rows trained on)
+  [full-4 LAM 10.0 T 1.0] round 0: 4-trial top1 0.291 sink 0.324 (round 0 = gap-weighted init; later rounds are SELF-CONFIRMING: rows trained on)
+  [full-4 LAM 10.0 T 1.0] round 1: 4-trial top1 0.302 sink 0.332 (round 0 = gap-weighted init; later rounds are SELF-CONFIRMING: rows trained on)
+  [full-4 LAM 10.0 T 1.0] round 2: 4-trial top1 0.303 sink 0.335 (round 0 = gap-weighted init; later rounds are SELF-CONFIRMING: rows trained on)
+  [full-4 LAM 10.0 T 4.0] round 0: 4-trial top1 0.291 sink 0.324 (round 0 = gap-weighted init; later rounds are SELF-CONFIRMING: rows trained on)
+  [full-4 LAM 10.0 T 4.0] round 1: 4-trial top1 0.288 sink 0.326 (round 0 = gap-weighted init; later rounds are SELF-CONFIRMING: rows trained on)
+  [full-4 LAM 10.0 T 4.0] round 2: 4-trial top1 0.288 sink 0.325 (round 0 = gap-weighted init; later rounds are SELF-CONFIRMING: rows trained on)
+  [full-4 LAM 100.0 T 1.0] round 0: 4-trial top1 0.291 sink 0.324 (round 0 = gap-weighted init; later rounds are SELF-CONFIRMING: rows trained on)
+  [full-4 LAM 100.0 T 1.0] round 1: 4-trial top1 0.294 sink 0.326 (round 0 = gap-weighted init; later rounds are SELF-CONFIRMING: rows trained on)
+  [full-4 LAM 100.0 T 1.0] round 2: 4-trial top1 0.294 sink 0.325 (round 0 = gap-weighted init; later rounds are SELF-CONFIRMING: rows trained on)
+  [full-4 LAM 1.0 T 0.5] round 0: 4-trial top1 0.291 sink 0.324 (round 0 = gap-weighted init; later rounds are SELF-CONFIRMING: rows trained on)
+  [full-4 LAM 1.0 T 0.5] round 1: 4-trial top1 0.320 sink 0.333 (round 0 = gap-weighted init; later rounds are SELF-CONFIRMING: rows trained on)
+  [full-4 LAM 1.0 T 0.5] round 2: 4-trial top1 0.320 sink 0.330 (round 0 = gap-weighted init; later rounds are SELF-CONFIRMING: rows trained on)

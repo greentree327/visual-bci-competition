@@ -1,0 +1,9 @@
+mice1 4 b5 krr4                       gamma 1.00 (g* 0.977) EB-h top1 0.0593 top5 0.1605 top20 0.3377 nll 5.9342 @1.5 psk 0.0180
+mice1 4 b5 in native raw              gamma 1.00 (g* 1.019) EB-h top1 0.0651 top5 0.2038 top20 0.3843 nll 5.7946 @1.5 psk 0.0221
+mice1 4 b5 in native raw              gamma 0.90 (g* 1.019) EB-h top1 0.0655 top5 0.1918 top20 0.3814 nll 5.8125 @1.5 psk 0.0199
+mice1 4 b5 in native calib            gamma 1.00 (g* 0.968) EB-h top1 0.0651 top5 0.2023 top20 0.3795 nll 5.8044 @1.5 psk 0.0230
+mice1 4 b5 in native calib            gamma 0.90 (g* 0.968) EB-h top1 0.0655 top5 0.1961 top20 0.3712 nll 5.8099 @1.5 psk 0.0207
+mice1 4 b5 in native + krr4           gamma 1.00 (g* 0.956) EB-h top1 0.0724 top5 0.2060 top20 0.3923 nll 5.7646 @1.5 psk 0.0247
+mice1 4 b5 in native + krr4           gamma 0.95 (g* 0.956) EB-h top1 0.0710 top5 0.2034 top20 0.3919 nll 5.7610 @1.5 psk 0.0235
+mice1 4 b5 in native + krr4           gamma 0.90 (g* 0.956) EB-h top1 0.0724 top5 0.2041 top20 0.3923 nll 5.7643 @1.5 psk 0.0222
+mice1 4 b5 in native + krr4           gamma 0.85 (g* 0.956) EB-h top1 0.0695 top5 0.2016 top20 0.3890 nll 5.7747 @1.5 psk 0.0210

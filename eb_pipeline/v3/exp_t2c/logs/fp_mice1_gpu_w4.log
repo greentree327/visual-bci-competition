@@ -1,0 +1,8 @@
+   mice1 t3 gpu_blind round 0: top1 0.4320
+   mice1 t3 gpu_blind round 1: top1 0.4501
+   mice1 t3 gpu_blind round 2: top1 0.4607
+   mice1 t3 gpu_blind round 3: top1 0.4629
+   mice1 t3 gpu_blind round 4: top1 0.4662
+   mice1 t3 gpu_blind round 5: top1 0.4640
+   mice1 t3 gpu_blind round 6: top1 0.4632
+[final proxy mice1 s4 gpu] delta [2.5, -0.25, 0.04] | init top1 0.4320 sk1.5 0.4778 nll1.5 2.2756 | final top1 0.4632 sk1.0 0.4913 nll1.0 2.5517 sk1.5 0.4971 nll1.5 2.2187 sk2.0 0.4956 nll2.0 2.2145 hung 0.4745 | hist [0.432, 0.4501, 0.4607, 0.4629, 0.4662, 0.464, 0.4632] (271s)

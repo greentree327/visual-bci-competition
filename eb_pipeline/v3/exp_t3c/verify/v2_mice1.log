@@ -1,0 +1,17 @@
+mice1 gcf vs exp_gpu/pred cnn2_cf max abs diff  w4 0.0000 b5 0.0000 ; folds equal True
+mice1 w4 fresh KRR vs stream cache max abs diff 0.00e+00
+mice1 view w4 19s
+mice1 b5 fresh KRR vs stream cache max abs diff 0.00e+00
+mice1 view b5 47s
+mice1 c6 fresh KRR vs stream cache max abs diff 0.00e+00
+mice1 view c6 81s
+mice1 c3 fresh KRR vs stream cache max abs diff 0.00e+00
+mice1 view c3 102s
+mice1 s5 fresh KRR vs stream cache max abs diff 0.00e+00
+mice1 view s5 134s
+mice1 e4 fresh KRR vs stream cache max abs diff 0.00e+00
+mice1 view e4 155s
+mice1 1 max abs LL diff vs delivered 0.000e+00 ; argmax agree 1.0000
+mice1 2 max abs LL diff vs delivered 0.000e+00 ; argmax agree 1.0000
+mice1 3 max abs LL diff vs delivered 0.000e+00 ; argmax agree 1.0000
+mice1 4 max abs LL diff vs delivered 0.000e+00 ; argmax agree 1.0000

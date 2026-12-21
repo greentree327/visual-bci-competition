@@ -1,0 +1,18 @@
+LEAK TEST b5: max|LL - LL_garbage| = 0.0  LL scale 5.3846896486266385
+SHUFFLE TEST b5: max|LL[p]-LL_shuf| = 0.0
+mice1 2 1 t3b_k done 229s
+mice1 2 1 r1 done 270s
+mice1 2 1 base   top1 0.0502 top5 0.1645 top20 0.3231 nll 5.9669 @1.5 psk 0.0169
+mice1 2 1 t3r1   top1 0.0644 top5 0.1860 top20 0.3537 nll 5.8577 @1.5 psk 0.0226
+mice1 2 1 t3b_k  top1 0.0862 top5 0.2271 top20 0.4119 nll 5.5906 @1.5 psk 0.0276
+mice1 2 1 base+hung       acc(all rows) 0.0542  official OCF 22.28  paired vs base +0.00 +- 0.00
+mice1 2 1 t3r1+hung       acc(all rows) 0.0724  official OCF 24.79  paired vs base +2.51 +- 1.20
+mice1 2 1 t3r1+mbr_hung   acc(all rows) 0.0761  official OCF 25.29  paired vs base +3.00 +- 1.23
+mice1 2 1 t3b_k+hung      acc(all rows) 0.0873  official OCF 24.03  paired vs base +1.75 +- 1.36
+mice1 2 1 t3b_k+mbr_hung  acc(all rows) 0.0953  official OCF 24.04  paired vs base +1.76 +- 1.34
+mice1 2 1    t3b_k+mbr_hung vs t3r1+mbr_hung: -1.24 +- 1.27
+mice1 2 1    t3b_k+hung vs t3r1+hung: -0.76 +- 1.47
+mice1 2 1    t3b_k+mbr_hung vs t3b_k+hung: +0.01 +- 1.04
+mice2 3 0 t3b_k done 51s
+mice2 3 0 r1 done 65s
+mice2 3 0 base   top1 0.0244 top5 0.0841 top20 0.2009 nll 6.4799 @1.5 psk 0.0052

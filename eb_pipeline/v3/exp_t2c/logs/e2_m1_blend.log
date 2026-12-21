@@ -1,0 +1,6 @@
+[e2 mice1 s4 in1] delta [2.25, -0.25, 0.04] mean G 0.047
+[e2 mice1 in1 blend] (1-0.0)*CNN + 0.0*shift-aware ridge, + G*rbar (mean G 0.047): top1 0.3402 sk1.5 0.3777 nll1.5 2.7916
+[e2 mice1 in1 blend] (1-0.15)*CNN + 0.15*shift-aware ridge, + G*rbar (mean G 0.046): top1 0.3479 sk1.5 0.3879 nll1.5 2.7196
+[e2 mice1 in1 blend] (1-0.3)*CNN + 0.3*shift-aware ridge, + G*rbar (mean G 0.046): top1 0.3577 sk1.5 0.3861 nll1.5 2.7046
+[e2 mice1 in1 blend] (1-0.5)*CNN + 0.5*shift-aware ridge, + G*rbar (mean G 0.047): top1 0.3392 sk1.5 0.3785 nll1.5 2.7798
+[e2 mice1 in1 blend] (1-1.0)*CNN + 1.0*shift-aware ridge, + G*rbar (mean G 0.056): top1 0.2438 sk1.5 0.2729 nll1.5 3.4965

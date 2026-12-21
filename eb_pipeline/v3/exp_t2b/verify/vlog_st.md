@@ -1,0 +1,11 @@
+      session-deviation weights (median over units): [-0.054  0.008 -0.038], mean |c| [0.104 0.079 0.073]
+      session-deviation weights (median over units): [-0.061 -0.    -0.053], mean |c| [0.111 0.076 0.084]
+      session-deviation weights (median over units): [-0.087  0.109 -0.09   0.069], mean |c| [0.124 0.172 0.147 0.12 ]
+[final real mice1 session5] agreement with public reference crisp rows per round (argmax) [0.3319, 0.3679, 0.3865, 0.3919, 0.3937, 0.397, 0.3977, 0.3985, 0.3977, 0.3985, 0.3985] | final hungarian 0.3963 sinkhorn-argmax 0.4269 (n crisp ref rows 2748) | mean maxP 0.400 (919s)
+      session-deviation weights (median over units): [-0.087 -0.012 -0.066 -0.023], mean |c| [0.113 0.041 0.087 0.052]
+      session-deviation weights (median over units): [-0.087 -0.012 -0.066 -0.023], mean |c| [0.113 0.041 0.087 0.052]
+      session-deviation weights (median over units): [-0.088  0.031  0.047], mean |c| [0.134 0.127 0.11 ]
+      session-deviation weights (median over units): [-0.087 -0.012 -0.066 -0.023], mean |c| [0.113 0.041 0.087 0.052]
+      session-deviation weights (median over units): [-0.079  0.048 -0.085  0.022], mean |c| [0.112 0.129 0.119 0.128]
+      session-deviation weights (median over units): [-0.063  0.048  0.05 ], mean |c| [0.128 0.133 0.12 ]
+      session-deviation weights (median over units): [-0.04   0.009 -0.034], mean |c| [0.095 0.07  0.081]

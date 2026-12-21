@@ -1,0 +1,6 @@
+[comb mice2 s4 ens3] b5: top1 0.1641 sk1.5 0.1685 nll1.5 4.3350 sk2.0 0.1696 nll2.0 4.2976 sk3.0 0.1630 nll3.0 4.5762
+[comb mice2 s4 ens3] w4: top1 0.1470 sk1.5 0.1467 nll1.5 4.4441 sk2.0 0.1496 nll2.0 4.4615 sk3.0 0.1459 nll3.0 4.7808
+[comb mice2 s4 ens3] mean(b5,w4): top1 0.1714 sk1.5 0.1790 nll1.5 4.2007 sk2.0 0.1776 nll2.0 4.2535 sk3.0 0.1703 nll3.0 4.6102
+[comb mice2 s4 ens3] b5 init: top1 0.1390 sk1.5 0.1608 nll1.5 4.4342 sk2.0 0.1572 nll2.0 4.6002 sk3.0 0.1499 nll3.0 5.0276
+[comb mice2 s4 ens3] w4 init: top1 0.1219 sk1.5 0.1386 nll1.5 4.5873 sk2.0 0.1412 nll2.0 4.7606 sk3.0 0.1288 nll3.0 5.1836
+[comb mice2 s4 ens3] mean init: top1 0.1405 sk1.5 0.1627 nll1.5 4.4099 sk2.0 0.1630 nll2.0 4.6153 sk3.0 0.1568 nll3.0 5.0713

@@ -1,0 +1,11 @@
+mice2 all models ['all_a48_s0', 'all_a48_s100', 'all_a48_s2', 'all_b64_s0', 'all_b64_s1']
+ mice2 learned session transforms rel. to mean of active: [[0.9700000286102295, -2.3299999237060547, -0.019999999552965164], [-1.2999999523162842, 2.5799999237060547, 0.019999999552965164], [0.3799999952316284, -0.4099999964237213, -0.009999999776482582], [-0.05999999865889549, 0.17000000178813934, 0.009999999776482582]]
+ mice2 SESSION 5 label-free fit (start [-1.0, 1.75, 0.03999999910593033]): delta (dx,dy,logscale)=(-1.000,+1.875,+0.040) ML gain over 0: 0.155 nats/row; top1 at fit nan at 0 nan; evals 23
+ mice2 grid dy -3 27s
+ mice2 grid dy -2 56s
+ mice2 grid dy -1 87s
+ mice2 grid dy 0 139s
+ mice2 grid dy 1 194s
+ mice2 grid dy 2 252s
+ mice2 grid dy 3 309s
+done

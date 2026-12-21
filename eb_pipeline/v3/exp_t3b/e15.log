@@ -1,0 +1,10 @@
+mice1 1 cnn1 top1 0.1492 top5 0.3446 top20 0.5906 nll 4.3045 @1.5 psk 0.0581 33s
+mice1 1 cnn2 top1 0.1583 top5 0.3632 top20 0.6139 nll 4.2226 @1.5 psk 0.0631 48s
+mice1 4 cnn1 top1 0.1750 top5 0.4057 top20 0.6375 nll 4.1681 @1.5 psk 0.0691 36s
+mice1 4 cnn2 top1 0.1896 top5 0.4225 top20 0.6466 nll 4.1289 @1.5 psk 0.0740 58s
+mice2 1 cnn1 top1 0.0968 top5 0.2507 top20 0.4865 nll 4.6611 @1.5 psk 0.0286 25s
+mice2 1 cnn2 top1 0.1103 top5 0.2704 top20 0.5000 nll 4.6003 @1.5 psk 0.0306 37s
+mice2 4 cnn1 top1 0.0866 top5 0.2427 top20 0.4451 nll 4.8743 @1.1 psk 0.0219 22s
+mice2 4 cnn2 top1 0.0903 top5 0.2467 top20 0.4454 nll 4.8570 @1.1 psk 0.0226 31s
+MEAN cnn1 top1 0.1269 top5 0.3109 top20 0.5399 nll 4.5020 @1.4 psk 0.0444
+MEAN cnn2 top1 0.1371 top5 0.3257 top20 0.5515 nll 4.4522 @1.4 psk 0.0476

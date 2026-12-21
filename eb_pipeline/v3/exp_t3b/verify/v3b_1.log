@@ -1,0 +1,8 @@
+mice2 3 rep 0 r1equiv_stack_w4b5               top1 0.1044 top5 0.2831 top20 0.5196 nll 4.6253 @1.1 psk 0.0281 164s
+mice2 3 rep 0 new_cnn1_w4b5                    top1 0.1081 top5 0.2813 top20 0.5127 nll 4.6117 @1.2 psk 0.0298 166s
+mice2 3 rep 0 new_cnn2_w4b5                    top1 0.1052 top5 0.2762 top20 0.5247 nll 4.5977 @1.2 psk 0.0304 168s
+mice2 3 rep 0 new_cnn2_6views(delivered cfg)   top1 0.1110 top5 0.2875 top20 0.5258 nll 4.5578 @1.0 psk 0.0313 170s
+MEAN r1equiv_stack_w4b5               top1 0.1044 top5 0.2831 top20 0.5196 nll 4.6253 @1.1 psk 0.0281
+MEAN new_cnn1_w4b5                    top1 0.1081 top5 0.2813 top20 0.5127 nll 4.6117 @1.2 psk 0.0298
+MEAN new_cnn2_w4b5                    top1 0.1052 top5 0.2762 top20 0.5247 nll 4.5977 @1.2 psk 0.0304
+MEAN new_cnn2_6views(delivered cfg)   top1 0.1110 top5 0.2875 top20 0.5258 nll 4.5578 @1.0 psk 0.0313

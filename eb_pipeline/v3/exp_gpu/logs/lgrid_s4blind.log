@@ -1,0 +1,21 @@
+s4blind mice1 model 1/8 nos4_a48_f-1_s0 92s
+s4blind mice1 model 2/8 nos4_a48_f-1_s1 174s
+s4blind mice1 model 3/8 nos4_a48_f-1_s2 254s
+s4blind mice1 model 4/8 nos4_a48_f-1_s3 341s
+s4blind mice1 model 5/8 nos4_b64_f-1_s0 469s
+s4blind mice1 model 6/8 nos4_b64_f-1_s1 591s
+s4blind mice1 model 7/8 nos4_b64_f-1_s2 728s
+s4blind mice1 model 8/8 nos4_b64_f-1_s3 876s
+CHECK s4blind mice1 w4: centre vs kernel zero max|diff| 0.0010
+CHECK s4blind mice1 b5: centre vs kernel zero max|diff| 0.0010
+s4blind mice2 model 1/8 nos4_a48_f-1_s0 996s
+s4blind mice2 model 2/8 nos4_a48_f-1_s1 1053s
+s4blind mice2 model 3/8 nos4_a48_f-1_s2 1109s
+s4blind mice2 model 4/8 nos4_a48_f-1_s3 1167s
+s4blind mice2 model 5/8 nos4_b64_f-1_s0 1293s
+s4blind mice2 model 6/8 nos4_b64_f-1_s1 1416s
+s4blind mice2 model 7/8 nos4_b64_f-1_s2 1520s
+s4blind mice2 model 8/8 nos4_b64_f-1_s3 1616s
+CHECK s4blind mice2 w4: centre vs kernel zero max|diff| 0.0010
+CHECK s4blind mice2 b5: centre vs kernel zero max|diff| 0.0010
+done s4blind 1651s

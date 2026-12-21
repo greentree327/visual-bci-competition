@@ -1,0 +1,48 @@
+{'CH': 48, 'K': 4, 'WHITE': 0.4, 'DW': 0.3, 'STN': 1, 'MD': 0.0, 'T1X': 2, 'T1W': 2.0, 'AUG': 1, 'ARCH': 'a', 'L1': 0.001, 'TLR': 10.0, 'SKIP': -1, 'REPX': -1} seed 2 EP 45
+ep 0 loss 0.2343 trainchar 0.2672 55s th [[-0.01,-0.01,-0.04], [-0.01,-0.01,-0.04], [-0.01,-0.01,-0.04], [-0.01,-0.01,-0.04], [-0.01,-0.01,-0.04], [-0.01,-0.01,-0.04], [-0.01,-0.01,-0.04], [-0.01,-0.01,-0.04]]
+ep 1 loss 0.2205 trainchar 0.2535 112s
+ep 2 loss 0.2190 trainchar 0.2524 169s
+ep 3 loss 0.2178 trainchar 0.2515 239s
+ep 4 loss 0.2161 trainchar 0.2499 318s
+ep 5 loss 0.2133 trainchar 0.2478 391s
+ep 6 loss 0.2106 trainchar 0.2453 465s
+ep 7 loss 0.2090 trainchar 0.2439 539s
+ep 8 loss 0.2075 trainchar 0.2426 595s
+ep 9 loss 0.2067 trainchar 0.2419 666s
+ep 10 loss 0.2061 trainchar 0.2414 744s th [[-1.31,-0.04,-0.11], [-0.44, 1.09,-0.04], [ 0.84,-1.54,-0.1 ], [ 0.64,-0.21,-0.07], [ 0.16,-1.24,-0.16], [-0.41, 1.35,-0.08], [ 0.03,-0.23,-0.11], [-0.01, 0.34,-0.11]]
+ep 11 loss 0.2057 trainchar 0.2409 808s
+ep 12 loss 0.2050 trainchar 0.2402 858s
+ep 13 loss 0.2046 trainchar 0.2399 913s
+ep 14 loss 0.2042 trainchar 0.2395 966s
+ep 15 loss 0.2039 trainchar 0.2392 1016s
+ep 16 loss 0.2035 trainchar 0.2389 1073s
+ep 17 loss 0.2032 trainchar 0.2385 1128s
+ep 18 loss 0.2029 trainchar 0.2383 1167s
+ep 19 loss 0.2028 trainchar 0.2382 1212s
+ep 20 loss 0.2025 trainchar 0.2379 1261s th [[-4.12, 0.32,-0.2 ], [-1.59, 1.6 ,-0.12], [ 3.31,-2.79,-0.12], [ 1.68,-0.74,-0.1 ], [ 0.61,-1.56,-0.19], [-1.43, 2.74,-0.12], [ 0.12,-0.07,-0.15], [-0.26, 0.37,-0.13]]
+ep 21 loss 0.2022 trainchar 0.2377 1317s
+ep 22 loss 0.2022 trainchar 0.2377 1369s
+ep 23 loss 0.2019 trainchar 0.2374 1422s
+ep 24 loss 0.2021 trainchar 0.2373 1479s
+ep 25 loss 0.2016 trainchar 0.2371 1543s
+ep 26 loss 0.2016 trainchar 0.2370 1611s
+ep 27 loss 0.2015 trainchar 0.2369 1674s
+ep 28 loss 0.2013 trainchar 0.2367 1726s
+ep 29 loss 0.2010 trainchar 0.2365 1783s
+ep 30 loss 0.2010 trainchar 0.2364 1840s th [[-4.62, 0.46,-0.21], [-1.51, 1.54,-0.13], [ 3.64,-2.9 ,-0.13], [ 1.83,-0.76,-0.11], [ 0.69,-1.57,-0.19], [-1.65, 2.92,-0.12], [ 0.1 , 0.04,-0.15], [-0.36, 0.41,-0.13]]
+ep 31 loss 0.2008 trainchar 0.2363 1900s
+ep 32 loss 0.2006 trainchar 0.2361 1955s
+ep 33 loss 0.2005 trainchar 0.2360 1980s
+ep 34 loss 0.2004 trainchar 0.2358 2011s
+ep 35 loss 0.2002 trainchar 0.2357 2041s
+ep 36 loss 0.2000 trainchar 0.2356 2070s
+ep 37 loss 0.2000 trainchar 0.2355 2102s
+ep 38 loss 0.1998 trainchar 0.2354 2131s
+ep 39 loss 0.1998 trainchar 0.2352 2159s
+ep 40 loss 0.1996 trainchar 0.2352 2186s th [[-4.69, 0.5 ,-0.2 ], [-1.5 , 1.57,-0.12], [ 3.67,-2.89,-0.13], [ 1.89,-0.76,-0.12], [ 0.74,-1.62,-0.19], [-1.69, 2.87,-0.12], [ 0.1 , 0.03,-0.16], [-0.37, 0.39,-0.13]]
+ep 41 loss 0.1997 trainchar 0.2351 2205s
+ep 42 loss 0.1996 trainchar 0.2350 2225s
+ep 43 loss 0.1995 trainchar 0.2351 2244s
+ep 44 loss 0.1994 trainchar 0.2350 2263s th [[-4.69, 0.5 ,-0.2 ], [-1.5 , 1.57,-0.12], [ 3.67,-2.89,-0.13], [ 1.9 ,-0.75,-0.11], [ 0.75,-1.63,-0.19], [-1.69, 2.87,-0.11], [ 0.1 , 0.03,-0.16], [-0.37, 0.39,-0.13]]
+FEV all_a48 s2 mice1 b5: s1 fit 0.841 | s2 fit 0.856 | s3 fit 0.884 | s4 fit 0.928
+FEV all_a48 s2 mice2 b5: s1 fit 0.932 | s2 fit 0.880 | s3 fit 0.947 | s4 fit 0.846

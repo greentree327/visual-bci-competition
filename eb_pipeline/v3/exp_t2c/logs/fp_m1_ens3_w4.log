@@ -1,0 +1,8 @@
+   mice1 t3 ens3_blind round 0: top1 0.3635
+   mice1 t3 ens3_blind round 1: top1 0.3905
+   mice1 t3 ens3_blind round 2: top1 0.3981
+   mice1 t3 ens3_blind round 3: top1 0.3967
+   mice1 t3 ens3_blind round 4: top1 0.3981
+   mice1 t3 ens3_blind round 5: top1 0.3967
+   mice1 t3 ens3_blind round 6: top1 0.3963
+[final proxy mice1 s4 ens3] delta [2.5, -0.25, 0.04] | init top1 0.3635 sk1.5 0.4098 nll1.5 2.6616 | final top1 0.3963 sk1.0 0.4199 nll1.0 3.0199 sk1.5 0.4250 nll1.5 2.5803 sk2.0 0.4221 nll2.0 2.5314 hung 0.4057 | hist [0.3635, 0.3905, 0.3981, 0.3967, 0.3981, 0.3967, 0.3963] (371s)

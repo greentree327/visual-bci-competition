@@ -1,0 +1,14 @@
+[e4 mice2 ens3] delta offset [0, 0, 0]: label-free mixLL -167.4199 | labelled top1 (shared readout, encoder only) 0.1059
+[e4 mice2 ens3] delta offset [0.5, 0, 0]: label-free mixLL -167.4280 | labelled top1 (shared readout, encoder only) 0.1077
+[e4 mice2 ens3] delta offset [-0.5, 0, 0]: label-free mixLL -167.4231 | labelled top1 (shared readout, encoder only) 0.1066
+[e4 mice2 ens3] delta offset [0, 0.5, 0]: label-free mixLL -167.4252 | labelled top1 (shared readout, encoder only) 0.1015
+[e4 mice2 ens3] delta offset [0, -0.5, 0]: label-free mixLL -167.4212 | labelled top1 (shared readout, encoder only) 0.1063
+[e4 mice2 ens3] delta offset [1, 0, 0]: label-free mixLL -167.4448 | labelled top1 (shared readout, encoder only) 0.1077
+[e4 mice2 ens3] delta offset [-1, 0, 0]: label-free mixLL -167.4369 | labelled top1 (shared readout, encoder only) 0.1004
+[e4 mice2 ens3] delta offset [0, 1, 0]: label-free mixLL -167.4379 | labelled top1 (shared readout, encoder only) 0.0983
+[e4 mice2 ens3] delta offset [0, -1, 0]: label-free mixLL -167.4302 | labelled top1 (shared readout, encoder only) 0.1052
+[e4 mice2 ens3] delta offset [0, 0, 0.04]: label-free mixLL -167.4331 | labelled top1 (shared readout, encoder only) 0.1095
+[e4 mice2 ens3] delta offset [0, 0, -0.04]: label-free mixLL -167.4401 | labelled top1 (shared readout, encoder only) 0.0993
+[e4 mice2 ens3] delta offset [0, 0, 0.08]: label-free mixLL -167.4746 | labelled top1 (shared readout, encoder only) 0.1084
+[e4 mice2 ens3] delta offset [0, 0, -0.08]: label-free mixLL -167.4973 | labelled top1 (shared readout, encoder only) 0.0950
+[e4 mice2 ens3] label-free optimum offset [0, 0, 0] (top1 0.1059); labelled optimum offset [0, 0, 0.04] (top1 0.1095)

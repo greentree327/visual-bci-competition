@@ -1,0 +1,7 @@
+[kap mice1 s4] a_sw=0.5 kappa=0: top1 0.2162  mixLL 8.501
+[kap mice1 s4] a_sw=0.5 kappa=0.03: top1 0.2143  mixLL 7.367
+[kap mice1 s4] a_sw=0.5 kappa=0.06: top1 0.2147  mixLL 6.501
+[kap mice1 s4] a_sw=0.5 kappa=0.1: top1 0.2151  mixLL 5.612
+[kap mice1 s4] a_sw=0.5 kappa=0.15: top1 0.2078  mixLL 4.776
+[kap mice1 s4] a_sw=0.5 kappa=0.25: top1 0.1976  mixLL 3.624
+[kap mice1 s4] a_sw=0.5 kappa=0.4: top1 0.1932  mixLL 2.554

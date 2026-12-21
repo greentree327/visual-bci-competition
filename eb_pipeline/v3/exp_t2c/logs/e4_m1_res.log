@@ -1,0 +1,19 @@
+[e4 mice1 ens3] source residual cross-products (mean over chars, dims), sessions 1-3:
+[[0.2477 0.0048 0.0021]
+ [0.0048 0.2475 0.003 ]
+ [0.0021 0.003  0.2474]]
+   noise/4 per session [0.2441, 0.2429, 0.2441]
+[e4 mice1 ens3] positions (dx,dy) sessions 1-3 + target(label-free): [[-3.12, 0.46], [-0.46, 1.82], [3.58, -2.28], [2.5, -0.25]]; pairwise px distances 12 3.0 13 7.2 23 5.8 | to target [5.7, 3.6, 2.3]
+[e4 mice1 ens3] ORACLE DIAGNOSTIC cross-product of the labelled target residual with source residual k: [0.0035, 0.0064, 0.0065]
+[e4 mice1 ens3] exchangeable (current recipe): top1 0.3792 sk1.5 0.4181 nll1.5 2.5511
+[e4 mice1 ens3] time kernel rho=0.8 (target-nearest session weight 1): top1 0.3741 sk1.5 0.4229 nll1.5 2.5607
+[e4 mice1 ens3] time kernel rho=0.6 (target-nearest session weight 1): top1 0.3723 sk1.5 0.4174 nll1.5 2.5823
+[e4 mice1 ens3] time kernel rho=0.4 (target-nearest session weight 1): top1 0.3664 sk1.5 0.4123 nll1.5 2.6102
+[e4 mice1 ens3] position kernel ell=3.0px: top1 0.3690 sk1.5 0.4167 nll1.5 2.6079  (kt [0.17, 0.48, 0.74])
+[e4 mice1 ens3] position kernel ell=6.0px: top1 0.3752 sk1.5 0.4225 nll1.5 2.5597  (kt [0.64, 0.83, 0.93])
+[e4 mice1 ens3] position kernel ell=12.0px: top1 0.3774 sk1.5 0.4210 nll1.5 2.5519  (kt [0.89, 0.96, 0.98])
+[e4 mice1 ens3] learned per-unit leave-one-source-out slope: median 0.023 (10-90% -0.004-0.065); per held-out session medians [0.023, 0.026, 0.016]
+[e4 mice1 ens3] per-unit learned slope (extrapolated to 3 sources) * rbar: top1 0.3803 sk1.5 0.4247 nll1.5 2.5540
+[e4 mice1 ens3]    held-out source 1: median per-unit weights of sources [2, 3] = [0.016, 0.005]
+[e4 mice1 ens3]    held-out source 2: median per-unit weights of sources [1, 3] = [0.016, 0.011]
+[e4 mice1 ens3]    held-out source 3: median per-unit weights of sources [1, 2] = [0.005, 0.011]

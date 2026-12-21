@@ -1,0 +1,4 @@
+regen mice2 1 max abs diff 0.0 argmax agree 1.0
+regen mice2 2 max abs diff 0.0 argmax agree 1.0
+regen mice2 3 max abs diff 0.0 argmax agree 1.0
+regen mice2 4 max abs diff 0.0 argmax agree 1.0

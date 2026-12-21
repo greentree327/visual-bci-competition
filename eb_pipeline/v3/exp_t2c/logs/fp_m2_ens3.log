@@ -1,0 +1,9 @@
+   fit_delta: best delta [0.25, 1.25, -0.06] mixLL -167.4199 (vs zero -167.4634), 105 evals
+   mice2 t3 ens3_blind round 0: top1 0.1390
+   mice2 t3 ens3_blind round 1: top1 0.1565
+   mice2 t3 ens3_blind round 2: top1 0.1670
+   mice2 t3 ens3_blind round 3: top1 0.1638
+   mice2 t3 ens3_blind round 4: top1 0.1634
+   mice2 t3 ens3_blind round 5: top1 0.1630
+   mice2 t3 ens3_blind round 6: top1 0.1641
+[final proxy mice2 s4 ens3] delta [0.25, 1.25, -0.06] | init top1 0.1390 sk1.5 0.1608 nll1.5 4.4342 | final top1 0.1641 sk1.0 0.1674 nll1.0 4.8828 sk1.5 0.1685 nll1.5 4.3350 sk2.0 0.1696 nll2.0 4.2976 hung 0.1623 | hist [0.139, 0.1565, 0.167, 0.1638, 0.1634, 0.163, 0.1641] (751s)

@@ -1,0 +1,32 @@
+mice1 w4 r3_0                         c_r: +0.25 +0.21 +0.30 -0.76 | c_3 per session -0.88 -0.66 -0.48 -1.01
+mice1 w4 r3e60_1                      c_r: +0.46 +0.43 +0.51 -1.39 | c_3 per session -1.53 -1.24 -1.10 -1.70
+mice1 w4 r3_2                         c_r: +0.23 +0.20 +0.31 -0.74 | c_3 per session -0.87 -0.63 -0.48 -0.98
+mice1 w4 enc3:rep3_a48_0              c_r: +0.32 +0.31 +0.40 -1.03 | c_3 per session -1.15 -0.93 -0.78 -1.28
+mice1 w4 enc3:rep3_b64_0              c_r: +0.47 +0.49 +0.57 -1.53 | c_3 per session -1.59 -1.37 -1.27 -1.90
+mice1 w4 gpu rep3blind                c_r: +0.75 +0.74 +0.78 -2.27 | c_3 per session -2.35 -2.10 -2.04 -2.59
+mice1 w4 gpu in_ (all reps; control)  c_r: +0.04 +0.01 +0.09 -0.13 | c_3 per session -0.31 +0.05 +0.18 -0.46
+mice1 w4 gcf (delivered cf prior)     c_r: +0.02 -0.01 +0.10 -0.12 | c_3 per session -0.25 +0.04 +0.17 -0.42
+mice1 b5 r3_0                         c_r: +0.26 +0.14 +0.29 -0.69 | c_3 per session -0.72 -0.59 -0.49 -0.96
+mice1 b5 r3e60_1                      c_r: +0.44 +0.31 +0.49 -1.25 | c_3 per session -1.31 -1.12 -1.01 -1.55
+mice1 b5 r3_2                         c_r: +0.25 +0.12 +0.31 -0.67 | c_3 per session -0.74 -0.57 -0.45 -0.91
+mice1 b5 enc3:rep3_a48_0              c_r: +0.33 +0.22 +0.39 -0.94 | c_3 per session -0.95 -0.86 -0.75 -1.19
+mice1 b5 enc3:rep3_b64_0              c_r: +0.46 +0.38 +0.52 -1.36 | c_3 per session -1.36 -1.23 -1.17 -1.70
+mice1 b5 gpu rep3blind                c_r: +0.71 +0.58 +0.73 -2.02 | c_3 per session -2.02 -1.88 -1.84 -2.35
+mice1 b5 gpu in_ (all reps; control)  c_r: +0.08 -0.06 +0.11 -0.13 | c_3 per session -0.24 +0.02 +0.13 -0.45
+mice1 b5 gcf (delivered cf prior)     c_r: +0.06 -0.07 +0.12 -0.11 | c_3 per session -0.19 +0.02 +0.14 -0.41
+mice2 w4 r3_0                         c_r: -0.01 +0.37 +0.35 -0.71 | c_3 per session -1.35 -0.42 -0.66 -0.42
+mice2 w4 r3e60_1                      c_r: +0.18 +0.68 +0.56 -1.41 | c_3 per session -2.03 -1.04 -1.57 -1.02
+mice2 w4 r3_2                         c_r: +0.03 +0.38 +0.32 -0.73 | c_3 per session -1.35 -0.43 -0.64 -0.49
+mice2 w4 enc3:rep3_a48_0              c_r: +0.07 +0.50 +0.44 -1.02 | c_3 per session -1.78 -0.68 -1.03 -0.58
+mice2 w4 enc3:rep3_b64_0              c_r: +0.29 +0.69 +0.59 -1.58 | c_3 per session -2.46 -1.21 -1.60 -1.05
+mice2 w4 gpu rep3blind                c_r: +0.60 +1.06 +0.91 -2.56 | c_3 per session -3.54 -2.26 -2.69 -1.76
+mice2 w4 gpu in_ (all reps; control)  c_r: -0.25 +0.19 +0.09 -0.03 | c_3 per session -0.68 +0.29 -0.00 +0.26
+mice2 w4 gcf (delivered cf prior)     c_r: -0.23 +0.15 +0.11 -0.03 | c_3 per session -0.72 +0.27 +0.07 +0.26
+mice2 b5 r3_0                         c_r: -0.03 +0.34 +0.33 -0.63 | c_3 per session -1.11 -0.40 -0.60 -0.42
+mice2 b5 r3e60_1                      c_r: +0.13 +0.62 +0.50 -1.25 | c_3 per session -1.76 -0.90 -1.36 -0.97
+mice2 b5 r3_2                         c_r: -0.03 +0.37 +0.32 -0.65 | c_3 per session -1.15 -0.35 -0.57 -0.54
+mice2 b5 enc3:rep3_a48_0              c_r: +0.03 +0.45 +0.42 -0.91 | c_3 per session -1.51 -0.62 -0.91 -0.59
+mice2 b5 enc3:rep3_b64_0              c_r: +0.22 +0.63 +0.54 -1.39 | c_3 per session -2.12 -1.08 -1.37 -1.00
+mice2 b5 gpu rep3blind                c_r: +0.48 +0.95 +0.83 -2.26 | c_3 per session -3.07 -1.99 -2.35 -1.63
+mice2 b5 gpu in_ (all reps; control)  c_r: -0.27 +0.19 +0.11 -0.03 | c_3 per session -0.56 +0.28 +0.01 +0.15
+mice2 b5 gcf (delivered cf prior)     c_r: -0.25 +0.16 +0.11 -0.02 | c_3 per session -0.60 +0.26 +0.08 +0.18

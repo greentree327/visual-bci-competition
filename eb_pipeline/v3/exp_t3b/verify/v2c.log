@@ -1,0 +1,5 @@
+LEAK TEST b5: max|LL - LL_garbage| = 0.0  LL scale 3.840625481590872
+SHUFFLE TEST b5: max|LL[p]-LL_shuf| = 0.0
+mice2 2 2 t3b_k done 66s
+mice2 2 2 r1 done 76s
+mice2 2 2 base   top1 0.0204 top5 0.0684 top20 0.1507 nll 6.7552 @1.5 psk 0.0043

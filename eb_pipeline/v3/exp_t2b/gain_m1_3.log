@@ -1,0 +1,6 @@
+[gain mice1 s4 t2s_mice1_3_lf3.npz] baseline top1 0.3788
+   (a) scale prior sd 0.05: profile top1 0.3774 | marginal top1 0.3781
+   (a) scale prior sd 0.1: profile top1 0.3770 | marginal top1 0.3774
+   (a) scale prior sd 0.2: profile top1 0.3770 | marginal top1 0.3785
+   (a) scale prior sd 0.4: profile top1 0.3715 | marginal top1 0.3745
+   target rows: ML gain vs own true template: mean 0.899 sd 0.256 (sd expected from noise alone 0.171)

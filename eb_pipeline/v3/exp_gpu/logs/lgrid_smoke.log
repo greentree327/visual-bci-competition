@@ -1,0 +1,6 @@
+smokegrid model 1/1 smoke_a48_f0_s0 43s
+CHECK smokegrid mice1 w4: centre vs kernel zero max|diff| 0.0002; [dy=+2,dx=-1] vs kernel max|diff| 0.0002
+CHECK smokegrid mice1 b5: centre vs kernel zero max|diff| 0.0010; [dy=+2,dx=-1] vs kernel max|diff| 0.0010
+CHECK smokegrid mice2 w4: centre vs kernel zero max|diff| 0.0005; [dy=+2,dx=-1] vs kernel max|diff| 0.0010
+CHECK smokegrid mice2 b5: centre vs kernel zero max|diff| 0.0010; [dy=+2,dx=-1] vs kernel max|diff| 0.0010
+done smokegrid 497s

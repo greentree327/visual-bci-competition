@@ -1,0 +1,6 @@
+[e2 mice1 s4 in1] delta [2.25, -0.25, 0.04] mean G 0.047
+Traceback (most recent call last):
+  File "/home/user/work/exp_t2c/e2.py", line 35, in <module>
+    kw = VAR[nm]
+         ~~~^^^^
+KeyError: 'horacleG'

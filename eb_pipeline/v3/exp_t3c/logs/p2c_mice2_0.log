@@ -1,0 +1,9 @@
+mice2 1 w4 i:r3_0,r3e60_1,r3_2,enc3:rep3_a48_0,enc3:rep3_b64_0 top1 0.0349 top5 0.1077 top20 0.2475 nll 6.2198 @1.5 psk 0.0081 22s
+mice2 1 b5 i:r3_0,r3e60_1,r3_2,enc3:rep3_a48_0,enc3:rep3_b64_0 top1 0.0404 top5 0.1146 top20 0.2485 nll 6.1554 @1.5 psk 0.0097 22s
+mice2 1 SET w4b5 i:r3_0,r3e60_1,r3_2,enc3:rep3_a48_0,enc3:rep3_b64_0 top1 0.0375 top5 0.1179 top20 0.2642 nll 6.1446 @1.5 psk 0.0091
+mice2 1 SET b5 i:r3_0,r3e60_1,r3_2,enc3:rep3_a48_0,enc3:rep3_b64_0 top1 0.0404 top5 0.1146 top20 0.2485 nll 6.1554 @1.5 psk 0.0097
+mice2 1 c6 i:r3_0,r3e60_1,r3_2,enc3:rep3_a48_0,enc3:rep3_b64_0 top1 0.0335 top5 0.1114 top20 0.2445 nll 6.1677 @1.5 psk 0.0097 16s
+mice2 1 c3 i:r3_0,r3e60_1,r3_2,enc3:rep3_a48_0,enc3:rep3_b64_0 top1 0.0368 top5 0.1030 top20 0.2380 nll 6.2336 @1.5 psk 0.0081 17s
+mice2 1 s5 i:r3_0,r3e60_1,r3_2,enc3:rep3_a48_0,enc3:rep3_b64_0 top1 0.0353 top5 0.1066 top20 0.2467 nll 6.1948 @1.5 psk 0.0087 14s
+mice2 1 e4 i:r3_0,r3e60_1,r3_2,enc3:rep3_a48_0,enc3:rep3_b64_0 top1 0.0382 top5 0.1074 top20 0.2416 nll 6.2009 @1.5 psk 0.0085 23s
+mice2 1 SET v6 i:r3_0,r3e60_1,r3_2,enc3:rep3_a48_0,enc3:rep3_b64_0 top1 0.0429 top5 0.1139 top20 0.2631 nll 6.1353 @1.5 psk 0.0091

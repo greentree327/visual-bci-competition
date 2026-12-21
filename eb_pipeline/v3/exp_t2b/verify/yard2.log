@@ -1,0 +1,2 @@
+mice1 crisp ref rows 2748 | delivered sk-argmax 0.5004 (saved key 0.5000) | rerun sk-argmax 0.5058 | delivered==rerun 0.8879 | 3-way all agree 0.4778
+mice2 crisp ref rows 1422 | delivered sk-argmax 0.3783 (saved key 0.3783) | rerun sk-argmax 0.3861 | delivered==rerun 0.8501 | 3-way all agree 0.3586

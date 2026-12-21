@@ -1,0 +1,8 @@
+mice2 b5 1 cf: mse-1 -0.0319 top1 0.0891 top5 0.2309 nll 4.713 | in: mse-1 -0.0326 top1 0.1000 top5 0.2636 nll 4.652
+mice2 b5 2 cf: mse-1 +0.0017 top1 0.0545 top5 0.1982 nll 4.973 | in: mse-1 +0.0011 top1 0.0691 top5 0.2145 nll 4.928
+mice2 b5 3 cf: mse-1 -0.0069 top1 0.0745 top5 0.2145 nll 4.775 | in: mse-1 -0.0081 top1 0.0800 top5 0.2455 nll 4.712
+mice2 b5 4 cf: mse-1 -0.0108 top1 0.0818 top5 0.2091 nll 4.995 | in: mse-1 -0.0119 top1 0.0818 top5 0.2273 nll 4.931
+mice2 w4 1 cf: mse-1 -0.0270 top1 0.0855 top5 0.2273 nll 4.768 | in: mse-1 -0.0278 top1 0.0855 top5 0.2400 nll 4.706
+mice2 w4 2 cf: mse-1 -0.0001 top1 0.0600 top5 0.1964 nll 4.951 | in: mse-1 -0.0007 top1 0.0691 top5 0.2073 nll 4.925
+mice2 w4 3 cf: mse-1 -0.0069 top1 0.0655 top5 0.2127 nll 4.838 | in: mse-1 -0.0083 top1 0.0764 top5 0.2218 nll 4.749
+mice2 w4 4 cf: mse-1 -0.0190 top1 0.0818 top5 0.1927 nll 5.014 | in: mse-1 -0.0202 top1 0.0836 top5 0.2036 nll 4.948

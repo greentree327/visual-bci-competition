@@ -1,0 +1,25 @@
+seed model 1/20 all_a48_f-1_s0 53s
+seed model 2/20 all_a48_f-1_s1 101s
+seed model 3/20 all_a48_f-1_s2 141s
+seed model 4/20 all_a48_f-1_s3 175s
+seed model 5/20 all_a48_f-1_s4 211s
+seed model 6/20 all_a48_f-1_s5 245s
+seed model 7/20 all_a48_f-1_s6 282s
+seed model 8/20 all_a48_f-1_s7 317s
+seed model 9/20 all_a48_f-1_s8 353s
+seed model 10/20 all_a48_f-1_s9 394s
+seed model 11/20 all_b64_f-1_s0 459s
+seed model 12/20 all_b64_f-1_s1 521s
+seed model 13/20 all_b64_f-1_s2 584s
+seed model 14/20 all_b64_f-1_s3 646s
+seed model 15/20 all_b64_f-1_s4 710s
+seed model 16/20 all_b64_f-1_s5 771s
+seed model 17/20 all_b64_f-1_s6 830s
+seed model 18/20 all_b64_f-1_s7 891s
+seed model 19/20 all_b64_f-1_s8 953s
+seed model 20/20 all_b64_f-1_s9 1016s
+CHECK per-seed mean vs in_mice1 w4_in: max|diff| 0.0022
+CHECK per-seed mean vs in_mice1 b5_in: max|diff| 0.0022
+CHECK per-seed mean vs in_mice2 w4_in: max|diff| 0.0012
+CHECK per-seed mean vs in_mice2 b5_in: max|diff| 0.0016
+done 1019s

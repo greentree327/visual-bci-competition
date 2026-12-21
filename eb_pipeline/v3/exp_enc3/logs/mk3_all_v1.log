@@ -1,0 +1,25 @@
+mice1 all models ['all_a48_s100']
+ mice1 learned session transforms rel. to mean of active: [[-3.4200000762939453, 0.36000001430511475, -0.09000000357627869], [-1.0700000524520874, 1.7100000381469727, -0.0], [2.9800000190734863, -2.200000047683716, 0.05999999865889549], [1.5199999809265137, 0.12999999523162842, 0.03999999910593033]]
+ mice1 SESSION 5 label-free fit (start = exp_enc2 fit [0.25, 1.5, 0.019999999552965164]): delta (dx,dy,logscale)=(-0.125,+1.625,+0.030) ML gain over 0: 0.365 nats/row; top1 at fit nan at 0 nan; evals 28
+   half 0: delta (dx,dy,logscale)=(+0.000,+1.500,+0.030) ML gain over 0: 0.332 nats/row; top1 at fit nan at 0 nan; evals 25
+   half 1: delta (dx,dy,logscale)=(-0.125,+1.625,+0.030) ML gain over 0: 0.400 nats/row; top1 at fit nan at 0 nan; evals 20
+ mice1 grid dy -3 13s
+ mice1 grid dy -2 26s
+ mice1 grid dy -1 38s
+ mice1 grid dy 0 51s
+ mice1 grid dy 1 65s
+ mice1 grid dy 2 78s
+ mice1 grid dy 3 92s
+mice2 all models ['all_a48_s100']
+ mice2 learned session transforms rel. to mean of active: [[0.8199999928474426, -2.309999942779541, -0.009999999776482582], [-1.090000033378601, 2.619999885559082, 0.0], [0.33000001311302185, -0.47999998927116394, -0.0], [-0.05000000074505806, 0.17000000178813934, 0.009999999776482582]]
+ mice2 SESSION 5 label-free fit (start = exp_enc2 fit [-0.5, 1.75, 0.019999999552965164]): delta (dx,dy,logscale)=(-0.625,+1.750,+0.010) ML gain over 0: 0.077 nats/row; top1 at fit nan at 0 nan; evals 25
+   half 0: delta (dx,dy,logscale)=(-0.750,+1.750,+0.010) ML gain over 0: 0.065 nats/row; top1 at fit nan at 0 nan; evals 20
+   half 1: delta (dx,dy,logscale)=(-0.625,+1.875,+0.010) ML gain over 0: 0.089 nats/row; top1 at fit nan at 0 nan; evals 23
+ mice2 grid dy -3 9s
+ mice2 grid dy -2 17s
+ mice2 grid dy -1 26s
+ mice2 grid dy 0 34s
+ mice2 grid dy 1 42s
+ mice2 grid dy 2 49s
+ mice2 grid dy 3 57s
+done

@@ -1,0 +1,11 @@
+[mveb2 mice1 s4 enc=mt] enc-only 0.1638 | scalar EB 0.2147
+   per-direction EB c=1.0 K=None: top1 0.2001 (full-cov LL 0.1841) | gains top-10 dirs [0.34, 0.23, 0.0, 0.26, 0.32, 0.18, 0.07, 0.27, 0.0, 0.21] #g>.3 18 #g>.05 304
+   per-direction EB c=1.0 K=200: top1 0.1940 (full-cov LL 0.1889) | gains top-10 dirs [0.34, 0.23, 0.0, 0.26, 0.32, 0.18, 0.07, 0.27, 0.0, 0.21] #g>.3 18 #g>.05 198
+   per-direction EB c=1.0 K=60: top1 0.1987 (full-cov LL 0.1954) | gains top-10 dirs [0.34, 0.23, 0.0, 0.26, 0.32, 0.18, 0.07, 0.27, 0.0, 0.21] #g>.3 5 #g>.05 58
+   per-direction EB c=1.0 K=20: top1 0.1896 (full-cov LL 0.1903) | gains top-10 dirs [0.34, 0.23, 0.0, 0.26, 0.32, 0.18, 0.07, 0.27, 0.0, 0.21] #g>.3 3 #g>.05 18
+   per-direction EB c=2.0 K=None: top1 0.2096 (full-cov LL 0.2129) | gains top-10 dirs [0.2, 0.13, 0.0, 0.15, 0.19, 0.1, 0.04, 0.16, 0.0, 0.11] #g>.3 0 #g>.05 262
+   per-direction EB c=2.0 K=200: top1 0.2009 (full-cov LL 0.2063) | gains top-10 dirs [0.2, 0.13, 0.0, 0.15, 0.19, 0.1, 0.04, 0.16, 0.0, 0.11] #g>.3 0 #g>.05 197
+   per-direction EB c=2.0 K=60: top1 0.1954 (full-cov LL 0.1892) | gains top-10 dirs [0.2, 0.13, 0.0, 0.15, 0.19, 0.1, 0.04, 0.16, 0.0, 0.11] #g>.3 0 #g>.05 57
+   per-direction EB c=2.0 K=20: top1 0.1805 (full-cov LL 0.1838) | gains top-10 dirs [0.2, 0.13, 0.0, 0.15, 0.19, 0.1, 0.04, 0.16, 0.0, 0.11] #g>.3 0 #g>.05 17
+[mveb2 mice1 s4 enc=cnn] enc-only 0.2267 | scalar EB 0.2718
+   per-direction EB c=1.0 K=None: top1 0.2726 (full-cov LL 0.2787) | gains top-10 dirs [0.08, 0.1, 0.02, 0.0, 0.09, 0.02, 0.09, 0.02, 0.02, 0.07] #g>.3 0 #g>.05 159

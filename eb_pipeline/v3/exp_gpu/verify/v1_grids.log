@@ -1,0 +1,111 @@
+== s5 mice1 ['delta_doc', 'delta_fit', 'folds', 'grid_scale', 'herr_b5', 'models', 's5_b5_fit', 's5_b5_shift', 's5_b5_zero', 's5_w4_fit', 's5_w4_shift', 's5_w4_zero', 'slope_b5', 'th_sessions']
+OK  delta_fit float32 (3,) finite=True [0.5, 1.5, 0.0]
+OK  delta_doc <U89 () finite=True dx right px, dy down px, log-scale; relative to the mean transform of the active sessions
+OK  folds int64 (2748,) finite=True 
+OK  models <U12 (40,) finite=True 
+OK  th_sessions float32 (4, 3) finite=True [[-3.5139012336730957, 0.4094810485839844, -0.2241174280643463], [-0.9657870531082153, 1.906343698501587, -0.12292780727148056], [3.587141752243042, -2.334629774093628, -0.07955910265445709], [1.9165599346160889, 0.1179751604795456, -0.08220118284225464]]
+OK  slope_b5 float32 (670,) finite=True absmax=1.283 sd=0.104
+OK  herr_b5 float32 (670,) finite=True absmax=0.026 sd=0.002
+OK  s5_w4_fit float32 (5, 2748, 536) finite=True absmax=5.617 sd=0.148
+OK  s5_w4_zero float32 (5, 2748, 536) finite=True absmax=5.113 sd=0.150
+OK  s5_b5_fit float32 (5, 2748, 670) finite=True absmax=5.523 sd=0.140
+OK  s5_b5_zero float32 (5, 2748, 670) finite=True absmax=5.020 sd=0.143
+OK  grid_scale <U41 () finite=True logscale offset of the grid: delta_fit[2]
+OK  s5_w4_shift float16 (7, 7, 5, 2748, 536) finite=True absmax=6.250 sd=0.149
+OK  s5_b5_shift float16 (7, 7, 5, 2748, 670) finite=True absmax=6.129 sd=0.141
+== s5 mice2 ['delta_doc', 'delta_fit', 'folds', 'grid_scale', 'herr_b5', 'models', 's5_b5_fit', 's5_b5_shift', 's5_b5_zero', 's5_w4_fit', 's5_w4_shift', 's5_w4_zero', 'slope_b5', 'th_sessions']
+OK  delta_fit float32 (3,) finite=True [-1.5, 2.0, 0.019999999552965164]
+OK  delta_doc <U89 () finite=True dx right px, dy down px, log-scale; relative to the mean transform of the active sessions
+OK  folds int64 (2748,) finite=True 
+OK  models <U12 (40,) finite=True 
+OK  th_sessions float32 (4, 3) finite=True [[0.9975805282592773, -2.1757400035858154, -0.11564193665981293], [-1.4716575145721436, 2.934957504272461, -0.062933050096035], [0.3590697646141052, -0.10312341153621674, -0.10413622856140137], [-0.3370082974433899, 0.4130994379520416, -0.06733108311891556]]
+OK  slope_b5 float32 (390,) finite=True absmax=1.246 sd=0.078
+OK  herr_b5 float32 (390,) finite=True absmax=0.021 sd=0.002
+OK  s5_w4_fit float32 (5, 2748, 312) finite=True absmax=3.773 sd=0.145
+OK  s5_w4_zero float32 (5, 2748, 312) finite=True absmax=3.705 sd=0.153
+OK  s5_b5_fit float32 (5, 2748, 390) finite=True absmax=4.688 sd=0.138
+OK  s5_b5_zero float32 (5, 2748, 390) finite=True absmax=4.617 sd=0.146
+OK  grid_scale <U41 () finite=True logscale offset of the grid: delta_fit[2]
+OK  s5_w4_shift float16 (7, 7, 5, 2748, 312) finite=True absmax=3.785 sd=0.150
+OK  s5_b5_shift float16 (7, 7, 5, 2748, 390) finite=True absmax=4.688 sd=0.143
+== s5in mice1 ['active_sessions', 'b5_fit', 'b5_own', 'b5_shift', 'b5_zero', 'delta_doc', 'delta_fit', 'grid_scale', 'models', 'nmodels', 'th_mean_active', 'th_sessions', 'w4_fit', 'w4_own', 'w4_shift', 'w4_zero']
+OK  models <U14 (20,) finite=True 
+OK  nmodels int64 () finite=True 20
+OK  active_sessions int64 (4,) finite=True [0, 1, 2, 3]
+OK  th_sessions float32 (4, 3) finite=True [[-3.586894989013672, 0.28299111127853394, -0.21890342235565186], [-0.7345108389854431, 1.772160530090332, -0.1268700510263443], [3.979468822479248, -2.513972520828247, -0.08671049028635025], [2.2564804553985596, -0.07706042379140854, -0.09110614657402039]]
+OK  th_mean_active float32 (3,) finite=True [0.47863584756851196, -0.13397030532360077, -0.13089752197265625]
+OK  delta_doc <U89 () finite=True dx right px, dy down px, log-scale; relative to the mean transform of the active sessions
+OK  delta_fit float32 (3,) finite=True [0.25, 1.625, 0.019999999552965164]
+OK  w4_own float32 (4, 2748, 536) finite=True absmax=6.219 sd=0.151
+OK  w4_zero float32 (5, 2748, 536) finite=True absmax=5.641 sd=0.152
+OK  w4_fit float32 (5, 2748, 536) finite=True absmax=5.703 sd=0.151
+OK  b5_own float32 (4, 2748, 670) finite=True absmax=6.094 sd=0.143
+OK  b5_zero float32 (5, 2748, 670) finite=True absmax=5.527 sd=0.144
+OK  b5_fit float32 (5, 2748, 670) finite=True absmax=5.566 sd=0.143
+OK  grid_scale <U30 () finite=True logscale offset of the grid: 0
+OK  w4_shift float16 (7, 7, 5, 2748, 536) finite=True absmax=6.344 sd=0.150
+OK  b5_shift float16 (7, 7, 5, 2748, 670) finite=True absmax=6.207 sd=0.143
+== s5in mice2 ['active_sessions', 'b5_fit', 'b5_own', 'b5_shift', 'b5_zero', 'delta_doc', 'delta_fit', 'grid_scale', 'models', 'nmodels', 'th_mean_active', 'th_sessions', 'w4_fit', 'w4_own', 'w4_shift', 'w4_zero']
+OK  models <U14 (20,) finite=True 
+OK  nmodels int64 () finite=True 20
+OK  active_sessions int64 (4,) finite=True [0, 1, 2, 3]
+OK  th_sessions float32 (4, 3) finite=True [[1.1265857219696045, -2.0857315063476562, -0.1573847532272339], [-1.6952178478240967, 2.9880309104919434, -0.09492801129817963], [0.35589301586151123, 0.05288878083229065, -0.14435863494873047], [-0.4194786548614502, 0.46772223711013794, -0.09872384369373322]]
+OK  th_mean_active float32 (3,) finite=True [-0.1580544412136078, 0.3557276129722595, -0.1238488107919693]
+OK  delta_doc <U89 () finite=True dx right px, dy down px, log-scale; relative to the mean transform of the active sessions
+OK  delta_fit float32 (3,) finite=True [-1.25, 1.75, 0.05999999865889549]
+OK  w4_own float32 (4, 2748, 312) finite=True absmax=3.664 sd=0.153
+OK  w4_zero float32 (5, 2748, 312) finite=True absmax=3.639 sd=0.154
+OK  w4_fit float32 (5, 2748, 312) finite=True absmax=3.758 sd=0.151
+OK  b5_own float32 (4, 2748, 390) finite=True absmax=4.641 sd=0.146
+OK  b5_zero float32 (5, 2748, 390) finite=True absmax=4.613 sd=0.147
+OK  b5_fit float32 (5, 2748, 390) finite=True absmax=4.707 sd=0.144
+OK  grid_scale <U30 () finite=True logscale offset of the grid: 0
+OK  w4_shift float16 (7, 7, 5, 2748, 312) finite=True absmax=3.773 sd=0.151
+OK  b5_shift float16 (7, 7, 5, 2748, 390) finite=True absmax=4.691 sd=0.144
+== s4blind mice1 ['active_sessions', 'b5_own', 'b5_shift', 'b5_zero', 'delta_doc', 'grid_scale', 'models', 'nmodels', 'note', 'th_mean_active', 'th_sessions', 'w4_own', 'w4_shift', 'w4_zero']
+OK  models <U15 (8,) finite=True ['nos4_a48_f-1_s0', 'nos4_a48_f-1_s1', 'nos4_a48_f-1_s2', 'nos4_a48_f-1_s3', 'nos4_b64_f-1_s0', 'nos4_b64_f-1_s1', 'nos4_b64_f-1_s2', 'nos4_b64_f-1_s3']
+OK  nmodels int64 () finite=True 8
+OK  active_sessions int64 (3,) finite=True [0, 1, 2]
+OK  th_sessions float32 (4, 3) finite=True [[-2.904660701751709, 0.10946942865848541, -0.24295136332511902], [-0.17622067034244537, 1.602303385734558, -0.1489311307668686], [4.149240493774414, -2.5897419452667236, -0.09562256187200546], [0.0, 0.0, 0.0]]
+OK  th_mean_active float32 (3,) finite=True [0.35611972212791443, -0.29265639185905457, -0.16250167787075043]
+OK  delta_doc <U89 () finite=True dx right px, dy down px, log-scale; relative to the mean transform of the active sessions
+OK  w4_own float32 (4, 2748, 536) finite=True absmax=6.383 sd=0.130
+   readout3 absmax 0.0
+   |shared - mean(readouts 1-3)| max 0.005208253860473633
+OK  w4_zero float32 (5, 2748, 536) finite=True absmax=5.832 sd=0.136
+OK  b5_own float32 (4, 2748, 670) finite=True absmax=6.281 sd=0.124
+   readout3 absmax 0.0
+   |shared - mean(readouts 1-3)| max 0.004557132720947266
+OK  b5_zero float32 (5, 2748, 670) finite=True absmax=5.699 sd=0.129
+OK  grid_scale <U30 () finite=True logscale offset of the grid: 0
+OK  note <U115 () finite=True readouts of inactive (never trained) sessions are stored as zeros; shared (index 4) = mean over the active sessions
+   readout3 absmax 0.0
+   |shared - mean(readouts 1-3)| max 0.006510257720947266
+OK  w4_shift float16 (7, 7, 5, 2748, 536) finite=True absmax=6.668 sd=0.134
+   readout3 absmax 0.0
+   |shared - mean(readouts 1-3)| max 0.006510257720947266
+OK  b5_shift float16 (7, 7, 5, 2748, 670) finite=True absmax=6.512 sd=0.127
+== s4blind mice2 ['active_sessions', 'b5_own', 'b5_shift', 'b5_zero', 'delta_doc', 'grid_scale', 'models', 'nmodels', 'note', 'th_mean_active', 'th_sessions', 'w4_own', 'w4_shift', 'w4_zero']
+OK  models <U15 (8,) finite=True ['nos4_a48_f-1_s0', 'nos4_a48_f-1_s1', 'nos4_a48_f-1_s2', 'nos4_a48_f-1_s3', 'nos4_b64_f-1_s0', 'nos4_b64_f-1_s1', 'nos4_b64_f-1_s2', 'nos4_b64_f-1_s3']
+OK  nmodels int64 () finite=True 8
+OK  active_sessions int64 (3,) finite=True [0, 1, 2]
+OK  th_sessions float32 (4, 3) finite=True [[1.1388254165649414, -2.1587233543395996, -0.1451394408941269], [-1.6081037521362305, 3.024303674697876, -0.09560590237379074], [0.39393216371536255, -0.05850711837410927, -0.12527136504650116], [0.0, 0.0, 0.0]]
+OK  th_mean_active float32 (3,) finite=True [-0.025115391239523888, 0.26902440190315247, -0.12200555950403214]
+OK  delta_doc <U89 () finite=True dx right px, dy down px, log-scale; relative to the mean transform of the active sessions
+OK  w4_own float32 (4, 2748, 312) finite=True absmax=3.170 sd=0.138
+   readout3 absmax 0.0
+   |shared - mean(readouts 1-3)| max 0.008829750120639801
+OK  w4_zero float32 (5, 2748, 312) finite=True absmax=3.109 sd=0.144
+OK  b5_own float32 (4, 2748, 390) finite=True absmax=3.838 sd=0.132
+   readout3 absmax 0.0
+   |shared - mean(readouts 1-3)| max 0.00921630859375
+OK  b5_zero float32 (5, 2748, 390) finite=True absmax=3.848 sd=0.137
+OK  grid_scale <U30 () finite=True logscale offset of the grid: 0
+OK  note <U115 () finite=True readouts of inactive (never trained) sessions are stored as zeros; shared (index 4) = mean over the active sessions
+   readout3 absmax 0.0
+   |shared - mean(readouts 1-3)| max 0.009440064430236816
+OK  w4_shift float16 (7, 7, 5, 2748, 312) finite=True absmax=3.213 sd=0.140
+   readout3 absmax 0.0
+   |shared - mean(readouts 1-3)| max 0.009479522705078125
+OK  b5_shift float16 (7, 7, 5, 2748, 390) finite=True absmax=3.879 sd=0.134
+TOTAL BAD 0

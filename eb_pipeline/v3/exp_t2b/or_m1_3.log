@@ -1,0 +1,6 @@
+[oracle mice1 s4] baseline top1 0.2162
+   oracle[gain+dev+delta lam5e5]: held-out-char top1 0.3079 | held-out resid var / (noise var/4): median 1.015; baseline resid ratio 1.020
+   oracle[gain+dev+delta lam1e5]: held-out-char top1 0.3006 | held-out resid var / (noise var/4): median 1.017; baseline resid ratio 1.020
+   oracle[gain+dev+delta lam2e4]: held-out-char top1 0.2547 | held-out resid var / (noise var/4): median 1.027; baseline resid ratio 1.020
+   oracle[gain+delta lam1e5]: held-out-char top1 0.2918 | held-out resid var / (noise var/4): median 1.018; baseline resid ratio 1.020
+   oracle[fullmap(ridge 300)+delta lam1e5]: held-out-char top1 0.2515 | held-out resid var / (noise var/4): median 1.019; baseline resid ratio 1.020

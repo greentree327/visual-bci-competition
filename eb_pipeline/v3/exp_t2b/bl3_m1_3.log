@@ -1,0 +1,7 @@
+[blend3 mice1 s4] cnn2 src-readouts @target: enc-only top1 0.2726 | EB top1 0.3206
+[blend3 mice1 s4] cnn2 shared-readout @target (leaky): enc-only top1 0.2693 | EB top1 0.3228
+[blend3 mice1 s4] cnn2 0.5 + cnn1 0 + shift-mt 0.5: enc-only top1 0.2795 | EB top1 0.3253
+[blend3 mice1 s4] cnn2 0.5 + cnn1 0.25 + shift-mt 0.25: enc-only top1 0.2926 | EB top1 0.3322
+[blend3 mice1 s4] cnn2 0.34 + cnn1 0.33 + shift-mt 0.33: enc-only top1 0.2849 | EB top1 0.3246
+[blend3 mice1 s4] cnn2 0.6 + cnn1 0.2 + shift-mt 0.2: enc-only top1 0.2889 | EB top1 0.3279
+[blend3 mice1 s4] cnn2 0.7 + cnn1 0.3 + shift-mt 0: enc-only top1 0.2766 | EB top1 0.3191

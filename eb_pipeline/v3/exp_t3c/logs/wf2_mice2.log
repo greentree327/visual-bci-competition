@@ -1,0 +1,54 @@
+mice2 b5 1 cf prior top1 0.0836 top5 0.2200 top20 0.4727 nll 4.7377 @1.5 psk 0.0285
+mice2 b5 1 cf EBh top1 0.0800 top5 0.2382 top20 0.4727 nll 4.7055 @1.5 psk 0.0318
+mice2 b5 1 in prior top1 0.0909 top5 0.2564 top20 0.4727 nll 4.6828 @1.5 psk 0.0311
+mice2 b5 1 in EBh top1 0.0745 top5 0.2655 top20 0.4764 nll 4.6592 @1.5 psk 0.0332
+mice2 b5 1 avg prior top1 0.0891 top5 0.2509 top20 0.4873 nll 4.6880 @1.5 psk 0.0301
+mice2 b5 1 avg EBh top1 0.0782 top5 0.2545 top20 0.4891 nll 4.6634 @1.5 psk 0.0327
+mice2 b5 2 cf prior top1 0.0691 top5 0.1691 top20 0.4036 nll 5.0008 @1.5 psk 0.0224
+mice2 b5 2 cf EBh top1 0.0582 top5 0.2127 top20 0.4400 nll 4.9142 @1.5 psk 0.0254
+mice2 b5 2 in prior top1 0.0618 top5 0.2109 top20 0.4073 nll 4.9577 @1.5 psk 0.0247
+mice2 b5 2 in EBh top1 0.0600 top5 0.2200 top20 0.4364 nll 4.8913 @1.5 psk 0.0267
+mice2 b5 2 avg prior top1 0.0582 top5 0.2036 top20 0.4109 nll 4.9589 @1.5 psk 0.0238
+mice2 b5 2 avg EBh top1 0.0655 top5 0.2200 top20 0.4455 nll 4.8865 @1.5 psk 0.0262
+mice2 b5 3 cf prior top1 0.0745 top5 0.2091 top20 0.4273 nll 4.8298 @1.5 psk 0.0251
+mice2 b5 3 cf EBh top1 0.0745 top5 0.2291 top20 0.4582 nll 4.7565 @1.5 psk 0.0282
+mice2 b5 3 in prior top1 0.0800 top5 0.2382 top20 0.4582 nll 4.7673 @1.5 psk 0.0282
+mice2 b5 3 in EBh top1 0.0855 top5 0.2309 top20 0.4836 nll 4.7138 @1.5 psk 0.0305
+mice2 b5 3 avg prior top1 0.0709 top5 0.2273 top20 0.4600 nll 4.7760 @1.5 psk 0.0268
+mice2 b5 3 avg EBh top1 0.0873 top5 0.2400 top20 0.4600 nll 4.7172 @1.5 psk 0.0294
+mice2 b5 4 cf prior top1 0.0691 top5 0.1982 top20 0.3691 nll 5.0406 @1.5 psk 0.0207
+mice2 b5 4 cf EBh top1 0.0800 top5 0.2055 top20 0.3855 nll 5.0144 @1.5 psk 0.0237
+mice2 b5 4 in prior top1 0.0800 top5 0.2018 top20 0.4236 nll 4.9861 @1.5 psk 0.0216
+mice2 b5 4 in EBh top1 0.0836 top5 0.1927 top20 0.4164 nll 4.9733 @1.5 psk 0.0240
+mice2 b5 4 avg prior top1 0.0727 top5 0.1964 top20 0.4000 nll 4.9959 @1.5 psk 0.0213
+mice2 b5 4 avg EBh top1 0.0800 top5 0.2018 top20 0.4073 nll 4.9802 @1.5 psk 0.0240
+mice2 w4 1 cf prior top1 0.0818 top5 0.2218 top20 0.4509 nll 4.8102 @1.5 psk 0.0223
+mice2 w4 1 cf EBh top1 0.0727 top5 0.2291 top20 0.4364 nll 4.7809 @1.5 psk 0.0248
+mice2 w4 1 in prior top1 0.0836 top5 0.2309 top20 0.4764 nll 4.7542 @1.5 psk 0.0246
+mice2 w4 1 in EBh top1 0.0782 top5 0.2364 top20 0.4564 nll 4.7337 @1.5 psk 0.0262
+mice2 w4 1 avg prior top1 0.0891 top5 0.2400 top20 0.4782 nll 4.7629 @1.5 psk 0.0237
+mice2 w4 1 avg EBh top1 0.0909 top5 0.2327 top20 0.4600 nll 4.7402 @1.5 psk 0.0257
+mice2 w4 2 cf prior top1 0.0545 top5 0.1909 top20 0.3982 nll 5.0205 @1.5 psk 0.0205
+mice2 w4 2 cf EBh top1 0.0582 top5 0.2036 top20 0.4109 nll 4.9390 @1.5 psk 0.0227
+mice2 w4 2 in prior top1 0.0655 top5 0.2018 top20 0.4109 nll 4.9928 @1.5 psk 0.0218
+mice2 w4 2 in EBh top1 0.0691 top5 0.1945 top20 0.4364 nll 4.9310 @1.5 psk 0.0234
+mice2 w4 2 avg prior top1 0.0600 top5 0.1982 top20 0.3964 nll 4.9783 @1 psk 0.0214
+mice2 w4 2 avg EBh top1 0.0582 top5 0.2055 top20 0.4364 nll 4.9182 @1 psk 0.0232
+mice2 w4 3 cf prior top1 0.0655 top5 0.2109 top20 0.4364 nll 4.8690 @1.5 psk 0.0220
+mice2 w4 3 cf EBh top1 0.0764 top5 0.2164 top20 0.4509 nll 4.7979 @1.5 psk 0.0249
+mice2 w4 3 in prior top1 0.0709 top5 0.2145 top20 0.4582 nll 4.7974 @1.5 psk 0.0243
+mice2 w4 3 in EBh top1 0.0855 top5 0.2273 top20 0.4727 nll 4.7486 @1.5 psk 0.0267
+mice2 w4 3 avg prior top1 0.0782 top5 0.2145 top20 0.4491 nll 4.8138 @1.5 psk 0.0233
+mice2 w4 3 avg EBh top1 0.0855 top5 0.2327 top20 0.4636 nll 4.7588 @1.5 psk 0.0259
+mice2 w4 4 cf prior top1 0.0800 top5 0.1945 top20 0.3982 nll 5.0638 @1.5 psk 0.0176
+mice2 w4 4 cf EBh top1 0.0745 top5 0.2073 top20 0.3818 nll 5.0263 @1.5 psk 0.0201
+mice2 w4 4 in prior top1 0.0800 top5 0.2000 top20 0.4164 nll 5.0000 @1 psk 0.0185
+mice2 w4 4 in EBh top1 0.0800 top5 0.2018 top20 0.4073 nll 4.9870 @1.5 psk 0.0206
+mice2 w4 4 avg prior top1 0.0836 top5 0.1945 top20 0.4091 nll 5.0061 @1 psk 0.0182
+mice2 w4 4 avg EBh top1 0.0800 top5 0.2055 top20 0.4000 nll 4.9960 @1.5 psk 0.0204
+mice2 MEAN(8 view-sessions) ('cf', 'prior') top1 0.0723 top5 0.2018 nll 4.922
+mice2 MEAN(8 view-sessions) ('cf', 'EBh') top1 0.0718 top5 0.2177 nll 4.867
+mice2 MEAN(8 view-sessions) ('in', 'prior') top1 0.0766 top5 0.2193 nll 4.867
+mice2 MEAN(8 view-sessions) ('in', 'EBh') top1 0.0770 top5 0.2211 nll 4.830
+mice2 MEAN(8 view-sessions) ('avg', 'prior') top1 0.0752 top5 0.2157 nll 4.872
+mice2 MEAN(8 view-sessions) ('avg', 'EBh') top1 0.0782 top5 0.2241 nll 4.833

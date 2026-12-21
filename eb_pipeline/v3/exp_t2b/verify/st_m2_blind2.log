@@ -1,0 +1,2 @@
+      session-deviation weights (median over units): [-0.04   0.009 -0.034], mean |c| [0.095 0.07  0.081]
+[v st mice2 s4 blind2: enc2=blind w=(0.5,0.0,0.50) grid pos (-0.11,+0.20) ridge pos (-0.07,+1.44) PERMUTED rows] init: argmax 0.1274 hung 0.1303 sk-argmax(T=1.5) 0.1485 maxP 0.092 | top1/round [0.1274, 0.1445, 0.1452, 0.1452, 0.1452, 0.1441] | final: argmax 0.1441 hung 0.1405 sk-argmax(T=1.5) 0.1528 maxP 0.134 (411s)

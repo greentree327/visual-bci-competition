@@ -1,0 +1,13 @@
+mice2 2 rep 0 w4 krr      top1 0.0655 nll 5.0412
+mice2 2 rep 0 w4 cnn2     top1 0.0830 nll 4.9355
+mice2 2 rep 0 w4 gall     top1 0.0954 nll 4.8495
+mice2 2 rep 0 w4 o:gall   top1 0.0939 nll 4.8276
+mice2 2 rep 0 b5 krr      top1 0.0688 nll 4.9879
+mice2 2 rep 0 b5 cnn2     top1 0.0870 nll 4.8881
+mice2 2 rep 0 b5 gall     top1 0.1012 nll 4.7945
+mice2 2 rep 0 b5 o:gall   top1 0.0986 nll 4.7763
+mice2 2 rep 0 SET w4+b5 krr      top1 0.0764 nll 4.9495
+mice2 2 rep 0 SET w4+b5 cnn2     top1 0.0943 nll 4.8453
+mice2 2 rep 0 SET w4+b5 gall     top1 0.1026 nll 4.7568
+mice2 2 rep 0 SET w4+b5 o:gall   top1 0.1059 nll 4.7436
+mice2 2 rep 0 SET wrong-truth control gall top1 0.0022 nll 6.9178 (chance top1 0.0018)

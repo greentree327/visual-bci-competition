@@ -1,0 +1,45 @@
+FULL cf_a48_f0_s0 mice1 b5 FEV by char fold: 0.826 1.010 1.006 0.940 1.036  (held-out fold 0: 0.826; trained folds mean 0.998)
+FULL cf_a48_f0_s0 mice2 b5 FEV by char fold: 0.854 1.047 1.000 1.058 1.028  (held-out fold 0: 0.854; trained folds mean 1.033)
+cf_a48_f0_s0 237s
+cf_a48_f0_s1 283s
+cf_a48_f0_s2 329s
+cf_a48_f0_s3 377s
+cf_a48_f1_s0 425s
+FULL cf_a48_f1_s1 mice1 b5 FEV by char fold: 0.993 0.835 1.007 0.934 1.036  (held-out fold 1: 0.835; trained folds mean 0.993)
+FULL cf_a48_f1_s1 mice2 b5 FEV by char fold: 1.047 0.858 0.992 1.056 1.028  (held-out fold 1: 0.858; trained folds mean 1.031)
+cf_a48_f1_s1 632s
+cf_a48_f1_s2 678s
+cf_a48_f1_s3 693s
+cf_a48_f2_s0 703s
+cf_a48_f2_s1 713s
+FULL cf_a48_f2_s2 mice1 b5 FEV by char fold: 0.993 1.011 0.844 0.938 1.038  (held-out fold 2: 0.844; trained folds mean 0.995)
+FULL cf_a48_f2_s2 mice2 b5 FEV by char fold: 1.039 1.038 0.808 1.051 1.014  (held-out fold 2: 0.808; trained folds mean 1.036)
+cf_a48_f2_s2 767s
+cf_a48_f2_s3 776s
+cf_a48_f3_s0 786s
+cf_a48_f3_s1 797s
+cf_a48_f3_s2 807s
+FULL cf_a48_f3_s3 mice1 b5 FEV by char fold: 0.988 1.003 1.005 0.766 1.033  (held-out fold 3: 0.766; trained folds mean 1.007)
+FULL cf_a48_f3_s3 mice2 b5 FEV by char fold: 1.049 1.051 0.997 0.834 1.027  (held-out fold 3: 0.834; trained folds mean 1.031)
+cf_a48_f3_s3 861s
+FULL cf_a48_f4_s0 mice1 b5 FEV by char fold: 0.997 1.016 1.010 0.942 0.859  (held-out fold 4: 0.859; trained folds mean 0.991)
+FULL cf_a48_f4_s0 mice2 b5 FEV by char fold: 1.053 1.058 0.999 1.067 0.829  (held-out fold 4: 0.829; trained folds mean 1.044)
+cf_a48_f4_s0 914s
+cf_a48_f4_s1 924s
+cf_a48_f4_s2 934s
+cf_a48_f4_s3 944s
+cf_b64_f0_s0 961s
+FULL cf_b64_f0_s1 mice1 b5 FEV by char fold: 0.821 0.969 0.966 0.898 0.995  (held-out fold 0: 0.821; trained folds mean 0.957)
+FULL cf_b64_f0_s1 mice2 b5 FEV by char fold: 0.849 1.017 0.964 1.023 0.995  (held-out fold 0: 0.849; trained folds mean 1.000)
+cf_b64_f0_s1 1061s
+cf_b64_f0_s2 1081s
+cf_b64_f0_s3 1101s
+cf_b64_f1_s0 1120s
+cf_b64_f1_s1 1138s
+FULL cf_b64_f1_s2 mice1 b5 FEV by char fold: 0.955 0.826 0.963 0.898 0.998  (held-out fold 1: 0.826; trained folds mean 0.954)
+FULL cf_b64_f1_s2 mice2 b5 FEV by char fold: 1.016 0.859 0.967 1.026 0.999  (held-out fold 1: 0.859; trained folds mean 1.002)
+cf_b64_f1_s2 1241s
+cf_b64_f1_s3 1258s
+cf_b64_f2_s0 1274s
+cf_b64_f2_s1 1293s
+cf_b64_f2_s2 1309s

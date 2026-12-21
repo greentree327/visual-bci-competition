@@ -1,0 +1,1 @@
+[final real mice1 s5 wcnn2=0.5 wcnn=0.25] saved t2_mice1.npz | mean maxP 0.391 | unique glyphs in assign 2184 | agreement between argmax and mbr_hung 0.759 (72s)

@@ -1,0 +1,11 @@
+   fit_delta: best delta [2.5, -0.25, 0.04] mixLL -303.6948 (vs zero -305.0315), 106 evals
+   prep_big mice1 t3 gpu_blind: 4/8 models (440s)
+   prep_big mice1 t3 gpu_blind: 8/8 models (649s)
+   mice1 t3 gpu_blind round 0: top1 0.4360
+   mice1 t3 gpu_blind round 1: top1 0.4582
+   mice1 t3 gpu_blind round 2: top1 0.4669
+   mice1 t3 gpu_blind round 3: top1 0.4662
+   mice1 t3 gpu_blind round 4: top1 0.4709
+   mice1 t3 gpu_blind round 5: top1 0.4727
+   mice1 t3 gpu_blind round 6: top1 0.4734
+[final proxy mice1 s4 gpu] delta [2.5, -0.25, 0.04] | init top1 0.4360 sk1.5 0.4884 nll1.5 2.2206 | final top1 0.4734 sk1.0 0.4949 nll1.0 2.6863 sk1.5 0.4934 nll1.5 2.2514 sk2.0 0.4931 nll2.0 2.1811 hung 0.4800 | hist [0.436, 0.4582, 0.4669, 0.4662, 0.4709, 0.4727, 0.4734] (920s)
