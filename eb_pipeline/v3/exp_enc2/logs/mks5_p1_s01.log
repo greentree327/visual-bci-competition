@@ -1,0 +1,34 @@
+core feats fold 0
+core feats fold 1
+core feats fold 2
+core feats fold 3
+core feats fold 4
+models per fold {0: 2, 1: 2, 2: 2, 3: 2, 4: 2}
+
+=== mice1: slope mean 1.02 median 1.04 min 0.62 max 1.59; model-error var 0.013
+ learned session transforms (dx,dy,logscale) relative to their mean: [[-3.180000066757202, 0.25, -0.10000000149011612], [-1.059999942779541, 1.7000000476837158, -0.0], [2.809999942779541, -2.190000057220459, 0.05000000074505806], [1.4299999475479126, 0.23999999463558197, 0.05000000074505806]]
+ train s1 as unlabeled (true rel. transform [-3.180000066757202, 0.25, -0.10000000149011612]): delta (dx,dy,logscale) = (-3.75,+0.50,-0.080)  ML gain over delta=0: 2.231 nats/row; top1 2748-way encoder-only at fit 0.249 at 0 0.139; evals 43
+ train s2 as unlabeled (true rel. transform [-1.059999942779541, 1.7000000476837158, -0.0]): delta (dx,dy,logscale) = (-1.25,+1.75,+0.000)  ML gain over delta=0: 0.801 nats/row; top1 2748-way encoder-only at fit 0.344 at 0 0.239; evals 26
+ train s3 as unlabeled (true rel. transform [2.809999942779541, -2.190000057220459, 0.05000000074505806]): delta (dx,dy,logscale) = (+3.50,-2.50,+0.020)  ML gain over delta=0: 1.353 nats/row; top1 2748-way encoder-only at fit 0.230 at 0 0.110; evals 36
+ train s4 as unlabeled (true rel. transform [1.4299999475479126, 0.23999999463558197, 0.05000000074505806]): delta (dx,dy,logscale) = (+1.75,+0.00,+0.040)  ML gain over delta=0: 0.614 nats/row; top1 2748-way encoder-only at fit 0.286 at 0 0.247; evals 24
+ SESSION 5: delta (dx,dy,logscale) = (+0.25,+1.50,+0.020)  ML gain over delta=0: 0.354 nats/row; top1 2748-way encoder-only at fit nan at 0 nan; evals 26
+   half 0 (started at the full fit): delta (dx,dy,logscale) = (+0.25,+1.50,+0.020)  ML gain over delta=0: 0.308 nats/row; top1 2748-way encoder-only at fit nan at 0 nan; evals 14
+   half 1 (started at the full fit): delta (dx,dy,logscale) = (+0.25,+1.50,+0.020)  ML gain over delta=0: 0.400 nats/row; top1 2748-way encoder-only at fit nan at 0 nan; evals 14
+
+=== mice2: slope mean 1.03 median 1.03 min 0.75 max 1.51; model-error var 0.012
+ learned session transforms (dx,dy,logscale) relative to their mean: [[0.7200000286102295, -2.190000057220459, -0.019999999552965164], [-1.0, 2.4600000381469727, 0.019999999552965164], [0.27000001072883606, -0.46000000834465027, -0.009999999776482582], [0.0, 0.20000000298023224, 0.009999999776482582]]
+ train s1 as unlabeled (true rel. transform [0.7200000286102295, -2.190000057220459, -0.019999999552965164]): delta (dx,dy,logscale) = (+0.50,-3.50,+0.020)  ML gain over delta=0: 0.277 nats/row; top1 2748-way encoder-only at fit 0.129 at 0 0.094; evals 33
+ train s2 as unlabeled (true rel. transform [-1.0, 2.4600000381469727, 0.019999999552965164]): delta (dx,dy,logscale) = (-0.75,+2.75,+0.000)  ML gain over delta=0: 0.137 nats/row; top1 2748-way encoder-only at fit 0.104 at 0 0.076; evals 26
+ train s3 as unlabeled (true rel. transform [0.27000001072883606, -0.46000000834465027, -0.009999999776482582]): delta (dx,dy,logscale) = (+0.00,-0.25,+0.000)  ML gain over delta=0: 0.005 nats/row; top1 2748-way encoder-only at fit 0.156 at 0 0.155; evals 22
+ train s4 as unlabeled (true rel. transform [0.0, 0.20000000298023224, 0.009999999776482582]): delta (dx,dy,logscale) = (+0.00,+0.75,-0.020)  ML gain over delta=0: 0.016 nats/row; top1 2748-way encoder-only at fit 0.105 at 0 0.112; evals 27
+ SESSION 5: delta (dx,dy,logscale) = (-0.50,+1.75,+0.020)  ML gain over delta=0: 0.071 nats/row; top1 2748-way encoder-only at fit nan at 0 nan; evals 26
+   half 0 (started at the full fit): delta (dx,dy,logscale) = (-0.50,+1.50,+0.020)  ML gain over delta=0: 0.062 nats/row; top1 2748-way encoder-only at fit nan at 0 nan; evals 16
+   half 1 (started at the full fit): delta (dx,dy,logscale) = (-0.75,+2.00,+0.020)  ML gain over delta=0: 0.082 nats/row; top1 2748-way encoder-only at fit nan at 0 nan; evals 16
+grid dy -3 29s
+grid dy -2 56s
+grid dy -1 83s
+grid dy 0 109s
+grid dy 1 136s
+grid dy 2 162s
+grid dy 3 185s
+saved

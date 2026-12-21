@@ -1,0 +1,6 @@
+mice2 ['nos4_a48_s0.pt'] act [0, 1, 2] seed 5
+ mice2 label-free fit (no labels passed): delta (dx,dy,logscale)=(+0.000,+1.250,-0.050) ML gain over 0: 0.046 nats/row; top1 at fit nan at 0 nan; evals 38
+ shared readout at fit: top1/sink 0.105 / 0.124 | wrong-truth 0.001 / 0.000
+ LOTO round 0: top1/sink 0.101 / 0.120 | wrong-truth 0.001 / 0.000
+ LOTO round 1: top1/sink 0.125 / 0.127 | wrong-truth 0.000 / 0.000
+ paired round1 vs round0 top1: gained 128 lost 63 z=4.70

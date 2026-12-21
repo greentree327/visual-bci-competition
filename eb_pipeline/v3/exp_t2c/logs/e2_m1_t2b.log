@@ -1,0 +1,14 @@
+[e2 mice1 s4 in1] delta [2.25, -0.25, 0.04] mean G 0.047
+   t2b-clean round 0: top1 0.3570
+   t2b-clean round 1: top1 0.3763
+   t2b-clean round 2: top1 0.3908
+   t2b-clean round 3: top1 0.3959
+   t2b-clean round 4: top1 0.3967
+   t2b-clean round 5: top1 0.3959
+   t2b-clean round 6: top1 0.3956
+   t2b-clean round 7: top1 0.3967
+   t2b-clean round 8: top1 0.3959
+   t2b-clean round 9: top1 0.3970
+      t2b-clean A-weights median over units [-0.06, 0.043, 0.064] mean|c| [0.123, 0.141, 0.127]
+   t2b-clean round 10: top1 0.3974
+[e2 mice1 in1 t2b-recipe, clean ingredients] hist [0.357, 0.3763, 0.3908, 0.3959, 0.3967, 0.3959, 0.3956, 0.3967, 0.3959, 0.397, 0.3974] | top1 0.3974 sk1.0 0.4025 nll1.0 3.3436 sk1.5 0.4079 nll1.5 2.7511 sk2.0 0.4145 nll2.0 2.6153 sk3.0 0.4152 nll3.0 2.7806 hung 0.3825 (337s)

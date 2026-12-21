@@ -1,0 +1,24 @@
+mice1 4 b5 A t3b_k             top1 0.0539 top5 0.1598 top20 0.3257 nll 5.9905 @1.5 psk 0.0184
+mice1 4 b5 h rho0 kap0 sA1 sD1 top1 0.0539 top5 0.1598 top20 0.3257 nll 5.9905 @1.5 psk 0.0184
+mice1 4 b5 h rho0.5 kap0 sA1 sD1 top1 0.0604 top5 0.1601 top20 0.3355 nll 5.9609 @1.5 psk 0.0185
+mice1 4 b5 h rho1 kap0 sA1 sD1 top1 0.0586 top5 0.1630 top20 0.3402 nll 5.9589 @1.5 psk 0.0186
+mice1 4 b5 h rho1 kap0.5 sA1 sD1 top1 0.0593 top5 0.1598 top20 0.3326 nll 5.9368 @1.5 psk 0.0178
+mice1 4 b5 h rho1 kap1 sA1 sD1 top1 0.0549 top5 0.1550 top20 0.3221 nll 5.9594 @1.5 psk 0.0166
+mice1 4 b5 h rho0.5 kap0.5 sA1 sD1 top1 0.0590 top5 0.1612 top20 0.3330 nll 5.9490 @1.5 psk 0.0182
+mice1 4 b5 h rho1 kap0 sA1.5 sD1 top1 0.0524 top5 0.1623 top20 0.3341 nll 5.9944 @2 psk 0.0197
+mice1 4 b5 h rho1 kap0 sA0.7 sD1 top1 0.0575 top5 0.1605 top20 0.3352 nll 5.9459 @1.5 psk 0.0177
+mice1 4 b5 h rho1 kap0 sA1 sD2 top1 0.0535 top5 0.1594 top20 0.3290 nll 6.0187 @2 psk 0.0187
+mice1 4 b5 h rho1 kap0 sA1 sD0.5 top1 0.0590 top5 0.1623 top20 0.3417 nll 5.9418 @1.5 psk 0.0184
+mice1 4 b5 h rho1 kap0 sA1 sD0 top1 0.0539 top5 0.1579 top20 0.3392 nll 5.9416 @1.5 psk 0.0181
+mice2 4 b5 A t3b_k             top1 0.0222 top5 0.0782 top20 0.1845 nll 6.5944 @1.5 psk 0.0057
+mice2 4 b5 h rho0 kap0 sA1 sD1 top1 0.0222 top5 0.0782 top20 0.1845 nll 6.5944 @1.5 psk 0.0057
+mice2 4 b5 h rho0.5 kap0 sA1 sD1 top1 0.0247 top5 0.0779 top20 0.1892 nll 6.5852 @1.5 psk 0.0057
+mice2 4 b5 h rho1 kap0 sA1 sD1 top1 0.0244 top5 0.0761 top20 0.1889 nll 6.5931 @1.5 psk 0.0057
+mice2 4 b5 h rho1 kap0.5 sA1 sD1 top1 0.0240 top5 0.0782 top20 0.1925 nll 6.5950 @1.5 psk 0.0055
+mice2 4 b5 h rho1 kap1 sA1 sD1 top1 0.0218 top5 0.0768 top20 0.1903 nll 6.6151 @1.5 psk 0.0052
+mice2 4 b5 h rho0.5 kap0.5 sA1 sD1 top1 0.0229 top5 0.0790 top20 0.1892 nll 6.5857 @1.5 psk 0.0056
+mice2 4 b5 h rho1 kap0 sA1.5 sD1 top1 0.0269 top5 0.0771 top20 0.1867 nll 6.6073 @1.5 psk 0.0061
+mice2 4 b5 h rho1 kap0 sA0.7 sD1 top1 0.0226 top5 0.0750 top20 0.1870 nll 6.5952 @1.5 psk 0.0053
+mice2 4 b5 h rho1 kap0 sA1 sD2 top1 0.0215 top5 0.0761 top20 0.1838 nll 6.6076 @1.5 psk 0.0057
+mice2 4 b5 h rho1 kap0 sA1 sD0.5 top1 0.0251 top5 0.0771 top20 0.1921 nll 6.5875 @1.5 psk 0.0057
+mice2 4 b5 h rho1 kap0 sA1 sD0 top1 0.0251 top5 0.0790 top20 0.1918 nll 6.5839 @1.5 psk 0.0057

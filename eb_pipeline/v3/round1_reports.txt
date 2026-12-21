@@ -1,0 +1,477 @@
+===== None 5978
+STREAM T1 REPORT (dir: /home/user/work/exp_t1, log: results.md)
+
+RESULT. Final T1 assignment agrees with the public reference (about 98.8% correct) on 98.97% of rows, versus 83.6% for our submitted baseline. Mice1 was already at 98.8%; the gain is all in mice2, which goes from 66% to 98%. Our ensemble variants all sit at 0.989-0.991, which is the reference's own accuracy, so the yardstick can no longer rank them.
+
+Agreement with reference per block (mice1 s1-4 | mice2 s1-4):
+
+| Method | mice1 | mice2 |
+|---|---|---|
+| Baseline (decoded from eb_pipeline/out/kaggle_submission.zip) | .988 .976 .994 .994 | .694 .679 .656 .626 |
+| New likelihood, per block independent (nb=5, calibrated) | .979 1.000 .953 .994 | .850 .938 .821 .959 |
+| + softassign pooling of the 4 sessions (single model) | 1.000 1.000 1.000 .994 | .974 .982 .965 .976 |
+| FINAL ensemble of 8 models (t1_final.npz) | 1.000 1.000 1.000 .988 | .976 .982 .982 .988 |
+
+WHAT I BUILT
+1. Features: Anscombe sqrt(c+3/8) counts in nb equal bins over 40-250 ms, z-scored per session; T1 blocks z-scored on their own unlabeled data and re-centred on the mean template.
+2. Encoder: our Gabor KRR (two-stage, lam 5000/50000), plus a new calibration step (calib.py). Cross-fitted KRR predictions are strongly over-dispersed, so I regress actual train char means on them with a per-unit nb x nb temporal remix W, fitted on train chars only. W comes out as diagonal 0.2-0.5 plus neighbour-bin smoothing.
+3. Joint Gaussian model of residuals over a mouse's 4 blocks (model.py): shared per-char residual with covariance C = rank-20 + diagonal, diagonal session-specific part, full shrunk noise covariance from the T1 block's own within-group trials. The structure was chosen by held-out log-likelihood on train chars; diagonal session term beats full by 13-40 nats/char.
+4. Pooling as a search problem (soft.py). The joint likelihood of 4 permutations is a pairwise MRF. Hard EM and Hungarian coordinate ascent get stuck: the reference labelling had a joint log-likelihood about 1,200 nats above the solution they found. Deterministic-annealing softassign (Sinkhorn, T 30 to 0.5, 60 steps, cold and warm start, keep the higher objective) solves it in about 15 s per mouse.
+5. Final: mean of T=1 marginals over 8 models (calibrated nb=5,7,4,3,10 plus uncalibrated-with-affine-recal nb=5,3,4), then Hungarian per block.
+
+HONEST TRAIN PROXY (340 held-out chars, encoder and covariances fit on the other chars, 4 trials/block, 3 folds, Hungarian top-1):
+
+| Method | mice1 | mice2 |
+|---|---|---|
+| Baseline task1_em (faithful re-run) | .292 | .207 |
+| New likelihood, raw encoder | .466 | .270 |
+| + calibration W | .621 | .357 |
+| + softassign (T=1 marginals) | .622 | .380 |
+| Oracle-linkage ceiling, raw -> calibrated | .948 -> .985 | .760 -> .899 |
+
+At 4 trials/block the linkage is not identifiable, so pooling only pays at 20 trials. The label-free check on real T1 (10 vs 10 trial split-half agreement, calibrated nb=5) confirms it:
+- Per block independent: .75 .98 .67 .92 | .53 .60 .45 .56
+- Pooled: .92 .98 .79 .97 | .58 .63 .59 .65
+- Baseline EM, for comparison: .57-.79 | .21-.31
+
+OTHER FINDINGS
+- Cross-mouse pooling gives nothing beyond candidates: cross-mouse residual covariance is about 0.5 of 3.6 shared residual variance. Each mouse is solved separately; I did not build a 160-trial joint EM.
+- Encoder-free row-to-row linkage (raw PLDA) fails: pairwise link accuracy .41-.77 mice1, .23-.35 mice2. A candidate-marginalised greedy linker also fails (.66).
+- The 40 rare candidates are really present: rows assigned to them fit as well as common ones (template correlation .449 vs .457 mice1, .486 vs .487 mice2), and the reference also uses all 40 in every block.
+- With calibration, 7 and 10 bins work about as well as 5; without it, 10 bins is clearly worse.
+
+FAILED OR NEUTRAL
+- Full PSD moment covariances (first model): cross-mouse conditioning dropped mice2 to .58.
+- Block-specific 25-parameter-per-unit recalibration on assigned rows: looks great (.955 per block) but is circular, about 6 nats/row self-influence. The cross-fitted version hurts (1.00 to .97). Not used.
+- Affine per-feature recalibration: +2% before calibration, neutral after.
+- KRR refit of T1 residuals over candidates: cross-validation explains 15% of the residual, yet identification drops from .96 to .88.
+- Other KRR lams and multi-lam stacked calibration: worse on the proxy.
+- exp_enc "stack" predictions (nb=5): 1.000 1.000 .953 .988 | .894 .956 .965 .976, worse than calibrated Gabor KRR. Their CNN readout fails on T1 blocks mice1-s3 and mice2-s1 (.57 and .62 alone, per their own t1check log).
+
+FILES (all in /home/user/work/exp_t1)
+- Code: core.py, calib.py, model.py, soft.py, setup_real.py, t1pipe.py (solve()), final.py, save.py; proxies proxy2.py, proxy4.py; diagnostics ana1-3.py, rare.py, ref.py.
+- Output: t1_final.npz. Keys:
+  - sample_id (2720 strings) and cand_index (into cache/dict340.npz img/names), cand_name
+  - posterior (8,340,340; rows x candidates; block order mice1 s1-4 then mice2 s1-4)
+  - block_ids, block_assign, maxpost, block_mouse, block_session
+- Low-confidence rows (max posterior < 0.6) per block: 0 0 0 2 | 9 9 9 6.
+- Variants: t1_v1.npz, t1_v2.npz, t1_v12.npz (same as final); per-model pickles solve_v1_nb*.pkl, solve_v2_nb*.pkl.
+
+FOR THE OTHER STREAMS
+- The calibration W is a cheap train-only fix that lifted proxy identification from .47 to .62 (mice1) and .27 to .36 (mice2); it should be tried on T2/T3 templates.
+- Softassign on the joint MRF is the right tool wherever several unlabeled permutation blocks share chars.
+
+NEXT
+1. Integrate t1_final.npz: render dict340 img[cand_index] crisp. Expected T1 score is about 98-99 versus about 84 now, roughly +4.7 on the leaderboard.
+2. For the ~35 low-confidence mice2 rows, try a gray MBR output from the saved posteriors.
+3. Re-run with a better encoder once the CNN's per-block failure is fixed, always passing it through calibrate().
+===== None 3648
+VERIFIER REPORT, stream t1 (/home/user/work/exp_t1). Scripts and logs are in /home/user/work/exp_t1/verify/ (leak.py, leak.log, files.py, vproxy.py).
+
+**Overall: no leakage found, and t1_final.npz is safe to submit.** One reported number is wrong (baseline agreement), and the model choices were made while watching the reference yardstick.
+
+1. **Final agrees with the reference on 98.97% of rows — CONFIRMED.**
+   - Recomputed from own_pixels.npz and dict340 images: 0.9897 overall; per block 1.000 1.000 1.000 .988 | .976 .982 .982 .988.
+   - 28 rows disagree, 15 of them with posterior below 0.6.
+
+2. **The reference is not used by the pipeline — CONFIRMED.**
+   - In the code, `truth`/REF only appears in log lines and the save.py printout.
+   - I re-ran the calibrated nb=5 model from scratch (prep rebuilt) with ref.npz replaced by random permutations.
+   - Assignments and Psnap were bit-identical to solve_v2_nb5.pkl (max difference 0.0), and still agree with the real reference at .994 1.0 1.0 .988 | .976 .965 .968 .976.
+
+3. **Baseline agreement "83.6%" — REFUTED (minor).**
+   - The mean from ref.npz is 82.6%. The per-block values in the report are correct (.988 .976 .994 .994 | .694 .679 .656 .626), so the gain is slightly understated.
+
+4. **Honest train proxy — CONFIRMED on a fresh split.**
+   - New seed, one fold, 340 held-out chars disjoint from the fit set (asserted), 4 trials per block, Hungarian top-1:
+
+     | Method | mice1 | mice2 | Report |
+     |---|---|---|---|
+     | Baseline task1_em | .297 | .205 | .292 / .207 |
+     | New likelihood, raw | .463 | .269 | .466 / .270 |
+     | + calibration W | .624 | .377 | .621 / .357 |
+
+   - Template-shuffle control gives 0.001–0.002, so the scoring is not circular.
+   - Encoder, calibration W, joint covariance and noise covariance are all fitted on the non-held-out chars only. The z-score uses all trials without labels, which is allowed.
+   - No T1 candidate is identical to a train glyph (minimum pixel distance 77).
+   - I did not re-run the softassign and oracle-linkage proxy rows.
+
+5. **Split-half and softassign gain — log-checked only (UNVERIFIED by re-run).**
+   - split5_cal.log matches the report (pooled .92 .98 .79 .97 | .58 .63 .59 .65).
+
+6. **Output file t1_final.npz — CONFIRMED.**
+   - Keys and shapes are as stated; the 2720 sample ids are unique and equal the T1 id set in our submission.csv.
+   - Each block's cand_index is a permutation of 0..339; names, block_ids, block_assign, mouse and session are consistent with the cache.
+   - Low-confidence counts are 0 0 0 2 | 9 9 9 6, as reported.
+   - t1_v12 is identical to final; t1_v1 matches it on 99.15% of rows and t1_v2 on 99.85%.
+
+**Caveats, none blocking:**
+- **Selection on the yardstick.** Model rank, softassign design, bin choices and ensemble membership were chosen while watching reference agreement, and the reference labelling's log-likelihood motivated softassign. Differences among the .989–.991 variants are not meaningful.
+- **Posterior rows are not normalised.** Row sums range 0.90–1.03 (column sums are 1), so renormalise before any MBR or gray rendering.
+- **Self-influence in posteriors.** The v2 models include one affine recalibration round on the block's own assigned rows, so posteriors are probably slightly overconfident. This does not affect the agreement number.
+- **Proxy is harder than the real task.** It uses 4 trials versus 20, so the pooling benefit rests only on the reference yardstick and the split-half check.
+- **Likely accuracy.** With the reference roughly 98.6% accurate, the agreement implies true T1 accuracy of at least about 97.6%, most likely about 99%.
+===== None 6926
+STREAM ENC report (dir: /home/user/work/exp_enc; no processes left running)
+
+HEADLINE: a 50/50 blend of a small CNN encoder and our Gabor-KRR beats our baseline encoder on every in-distribution proxy and for mice2 on real T1, but for mice1 on real T1 it is slightly below KRR alone on per-block assignment (0.968 vs 0.985). The CNN alone is unreliable on real T1 for mice1 session 3 and mice2 session 1; never use `cnn_cand` alone.
+
+WHAT I BUILT
+- Features (from the 5-ms cache, z-scored per unit-bin per session over all train trials):
+  - `w4`: ours, sqrt counts in 4 windows.
+  - `b5`: Anscombe, 5 bins of about 42 ms over 40-250 ms, edges snapped to the 5-ms grid.
+  - `b10`: Anscombe, 10 bins of about 21 ms.
+- Baseline `krr0`: faithful re-implementation of our encoder (imports `run_pipeline.image_features`, `KRidge`, `enc_two_stage`, lam 5000/50000), 5-fold cross-fitted.
+- `krr`: same with retuned penalties (15000/150000; `b10` 40000/150000). The grid was chosen on folds 0-1, then reported on all 5.
+- `cnn` (cnn.py): a CPU-shrunk version of the disclosed recipe, not the full one.
+  - One core shared by both mice: conv9x9 stride 2 (16 ch), conv5x5 (32), avgpool, conv5x5 (48), conv3x3 (48), 1 residual block, BN+ELU, 48 ch at 16x16.
+  - Per-unit readout: 16x16 mask (L1 1e-3), rank-4 channel weights, per-session L2-tied deltas (weight 3), per-session gain/bias.
+  - All three feature sets are trained jointly as heads (19 outputs per unit).
+  - Whitened MSE with 0.4 S + 0.6 diag S, AdamW one-cycle, ±1 px shift augmentation, 9-shift test-time average.
+  - Seed 0 at 50 epochs plus seed 1 at 30 epochs per fold, about 11-25 s/epoch on a contended core.
+- `stack`: 0.5 cnn + 0.5 KRR.
+
+PROXY: 5-fold held-out characters
+FEV = fraction of explainable variance. ID = 340 held-out chars per fold, Hungarian accuracy, noise covariance from training-fold chars only. Columns: FEV / 4-trial per-session ID / 16-trial pooled Hungarian / 16-trial pooled top-1.
+
+| Mouse, features | krr0 (baseline) | krr (retuned) | cnn (2 seeds) | stack 0.5 |
+|---|---|---|---|---|
+| mice1 `w4` | .615 / .510 / .981 / .883 | .641 / .507 / .981 / .882 | .674 / .526 / .995 / .929 | .714 / .576 / .995 / .942 |
+| mice1 `b5` | .577 / .511 / .979 / .870 | .615 / .510 / .978 / .875 | .665 / .540 / .994 / .938 | .701 / .592 / .996 / .945 |
+| mice1 `b10` | .386 / .429 / .948 / .761 | .537 / .456 / .965 / .830 | .639 / .540 / .994 / .936 | .659 / .569 / .989 / .926 |
+| mice2 `w4` | .672 / .285 / .792 / .676 | .722 / .291 / .792 / .681 | .751 / .341 / .889 / .792 | .793 / .357 / .912 / .788 |
+| mice2 `b5` | .647 / .289 / .804 / .676 | .706 / .310 / .806 / .692 | .750 / .361 / .917 / .804 | .789 / .371 / .934 / .798 |
+| mice2 `b10` | .465 / .254 / .742 / .585 | .642 / .278 / .759 / .634 | .734 / .359 / .924 / .797 | .761 / .377 / .924 / .781 |
+
+- Feature sets: `b5` is about equal to `w4`. `b10` gave no gain with these encoders, so the "8-9% more information" claim was not reproduced here.
+- Seeds: the second seed added almost nothing (mice2 pooled top-1 .788 to .804).
+- Per-session (`b5`, 4-trial ID, CNN seed 0, stack at α .65): mice1 s3 is the hardest session, and it is the only one where the CNN is below KRR (.396 vs .418; stack .472).
+
+EXTRAPOLATION AND REAL T1
+- "Simple" holdout (340 lowest-ink chars held out, `b5`, simple.py): FEV falls to roughly 0.3-0.5 for mice1 and 0.0-0.3 for mice2, for every encoder.
+
+| Simple holdout, pooled-16 Hungarian / top-1 | krr0 | cnn | stack .5 (retuned KRR) | stack .5 (krr0) |
+|---|---|---|---|---|
+| mice1 | .971 / .776 | .959 / .824 | .988 / .862 | .982 / .879 |
+| mice2 | .747 / .494 | .779 / .550 | .871 / .612 | .874 / .647 |
+
+  The retuned KRR is no better than krr0 under this shift, so candidate templates blend with krr0. This holdout is also what set α = 0.5.
+- Real T1 yardstick (t1check.py): per-block 20-trial decode, agreement with the LB-59 release, used for measurement only. No cross-block linking or EM. `b5` features.
+
+| Real T1, `b5` | krr0 | cnn | stack |
+|---|---|---|---|
+| mice1 Hungarian, s1-s4 | .968 / 1.000 / .976 / .994 (mean .985) | 1.000 / 1.000 / .556 / .959 (mean .879) | .988 / 1.000 / .891 / .994 (mean .968) |
+| mice1 top-1 mean | .807 | .763 | .829 |
+| mice2 Hungarian, s1-s4 | .759 / .806 / .771 / .826 (mean .790) | .638 / .959 / .779 / .965 (mean .835) | .782 / .965 / .838 / .956 (mean .885) |
+| mice2 top-1 mean | .580 | .624 | .651 |
+
+- Why the CNN fails in mice1 s3 and mice2 s1: those sessions have session-specific tuning. Session-averaged KRR templates collapse there too (.67 and .57). The likely cause is that the CNN's tied deltas and shared masks under-fit this; I did not test that directly.
+
+FAILED OR NOT DONE
+- Residual boosting (KRR on the CNN's cross-fitted residuals) was no better than the linear blend.
+- Hard-EM per-feature affine recalibration on T1 blocks changed nothing.
+- Not run for lack of CPU (load 10-20 on 4 cores): the full-size disclosed CNN (64 ch, 7x7, 120 epochs, 10-20 seeds), a whitening ablation, and a CH=64 variant.
+- One caveat on honesty: `tr` for the simple-holdout CNN's loss-whitening covariance was the fold-average, which includes the held-out chars' within-char noise. No means or labels beyond trial grouping are involved.
+
+FILES (all in /home/user/work/exp_enc)
+- Deliverable: `pred_mice1.npz`, `pred_mice2.npz`.
+  - Keys `{w4|b5|b10}_{cnn|krr|krr0|stack}_cf` are [4, 2748, D], cross-fitted.
+  - Keys `..._cand` are [4, 340, D], in dict340 order.
+  - Also `{fs}_mu`, `{fs}_sd`, `{fs}_edges`, `{fs}_offset`, `folds`.
+  - `stack_cf` uses the retuned KRR; `stack_cand` uses krr0.
+  - README.md gives the exact features, normalisation and flat index (unit*nbins + bin). Recommended: `b5_stack_*` or `w4_stack_*`.
+- `t1_blocks_stack_b5.npz`: per T1 block, the ids, the 340x340 log-likelihood matrix and the Hungarian assignment.
+- Code: common.py, krr.py, krrt.py, krrgrid.py, cnn.py, eval2.py, simple.py, resid.py, assemble.py, t1check.py.
+- results.md holds all numbers; `cnn_v1_f{fold}_s{seed}.npz` are raw per-model predictions; `zc/` caches z-scored features and fold-wise noise covariances.
+- Gotcha for other streams: `np.linalg.eigh` and `np.linalg.inv` are extremely slow on this machine (34 s for a 1340-dim matrix, against 0.6 s with `torch.linalg`).
+
+NEXT
+1. Fix the CNN's session-specific capacity: lower the delta weight to about 0.3, add per-session mask deltas or a per-session glyph shift, and validate on the simple holdout and mice1 s3.
+2. Re-run the main pipeline with stack templates. The gain should be largest for mice2 T1 and for the T2/T3 empirical-Bayes priors (FEV about +0.09 to +0.12 over baseline).
+3. For T1, consider a per-session blend weight, with more KRR for mice1 s3.
+4. Train the full-size recipe with more seeds if a GPU or idle CPU becomes available.
+5. In the main pipeline, raise the KRR penalties to (15000, 150000) for seen-char priors only; this is free.
+===== None 3435
+VERIFIER REPORT, stream enc (scripts and logs in /home/user/work/exp_enc/verify: v1.py, v2.py, v3.py, cnn_blind.py, cnn_blind.log)
+
+No leakage found, every headline number reproduces, and the saved outputs are internally consistent. The one thing not to do is submit the saved mice1 T1 block assignments.
+
+**Claim 1 — stack beats baseline on the 5-fold held-out-char proxy: CONFIRMED.**
+I recomputed from the raw cache with my own features, noise covariance and random 340-char subsets. Figures are FEV / pooled-16 Hungarian / top-1, `b5`:
+
+| | krr0 | cnn | stack |
+|---|---|---|---|
+| mice1 | .577 / .986 / .866 | .665 / .989 / .942 | .701 / .998 / .941 |
+| mice2 | .647 / .816 / .682 | .750 / .929 / .785 | .789 / .918 / .794 |
+
+- FEV matches the report to three decimals; `w4` gives the same picture.
+- The stack's edge over the CNN alone is in FEV and 4-trial ID (.592 vs .555 mice1). On pooled-16 it is within subset noise, and for mice2 it is slightly below the CNN (.918 vs .929).
+
+**Claim 2 — predictions are genuinely cross-fitted: CONFIRMED.**
+- Retraining the CNN on fold 0 with held-out targets overwritten by NaN (seed 7, 30 epochs) ran with finite loss. It gave mice1 `b5` FEV .627 / top-1 .915 and mice2 .726 / .718, in line with their 30-epoch seed 1 (.623 and .714 FEV).
+- Recomputing krr0 fold 0 from training-fold chars only matches the saved `krr0_cf` to 1e-7.
+- No T1 candidate matches a train glyph (minimum Hamming distance 77 px).
+- The baseline is faithful: it calls `run_pipeline.enc_two_stage` with its default penalties (5000, 50000).
+
+**Claim 3 — real-T1 yardstick: CONFIRMED exactly.**
+Per-block Hungarian agreement with the release, `b5`, sessions 1-4:
+
+| | krr0 | cnn | stack |
+|---|---|---|---|
+| mice1 | .968 / 1.000 / .976 / .994 (mean .985) | .556 in s3 (mean .879) | .988 / 1.000 / .891 / .994 (mean .968) |
+| mice2 | mean .790 | .638 in s1 (mean .835) | .782 / .965 / .838 / .956 (mean .885) |
+
+The reference labels in mice2 s1 are not a permutation (339 unique), so agreement in that block is a slightly noisy measure.
+
+**Claim 4 — simple-holdout table: UNVERIFIED.**
+I did not re-run it. The code is clean apart from the caveat they disclosed. α = 0.5 and "krr0 for candidates" were picked on this same 340-char set (best of 7 variants), so the .879 / .647 top-1 figures are optimistic. The real-T1 yardstick is the unbiased check.
+
+**Claim 5 — session-specific tuning explains the CNN failures: UNVERIFIED.** It is a hypothesis with no direct test.
+
+**Mild issues, no bug found**
+- z-score mean/sd include the held-out chars' trials (label-free, negligible).
+- The KRR penalty grid was tuned on folds 0-1 and reported on all five.
+- Seed 0 ran 50 epochs and seed 1 ran 30, so "2 seeds" is an uneven ensemble.
+- The CNN is under-trained relative to the disclosed recipe.
+
+**Saved outputs**
+- `pred_mice{1,2}.npz`: all shapes are [4, 2748, D] and [4, 340, D], all finite. `stack_cf` equals 0.5 cnn + 0.5 krr and `stack_cand` equals 0.5 cnn + 0.5 krr0 exactly; `mu`/`sd` match my recomputation. Safe to use as templates.
+- `t1_blocks_stack_b5.npz`: ids match the cache (2720 unique), LL matrices are 340x340, each assignment is a permutation, equals Hungarian on the saved LL, and reproduces the reported agreement. Leak-free, but for mice1 it is worse than the baseline (session 3: .891 vs .976). Use it for mice2 only, or use krr0 or a KRR-heavy blend for mice1 s3.
+- Never use `cnn_cand` alone.
+===== None 5929
+STREAM T3 + decision rule — report (all files in /home/user/work/exp_t3; running log in results.md)
+
+HEADLINE
+New T3 likelihood + new decision rule beat the baseline pipeline by +3.4 official OCF on the T3 proxy (mean of 4 blocks, 400 rows each). Gray hedging does NOT pay at our posterior quality. Real-test T3 log-likelihoods and assignments are saved.
+
+END-TO-END PROXY (hold out repeat 3, official scorer, 400 rows/block; accuracy over all 2748 rows)
+| block | baseline + Hungarian | new LL + Hungarian | new LL + mbr_hung |
+|---|---|---|---|
+| mice1 s4 | 4.26% / 20.76 | 5.17% / 22.14 | 6.04% / 25.08 (+4.32±1.12) |
+| mice1 s1 | 2.95% / 17.14 | 3.24% / 20.93 | 4.29% / 21.34 (+4.20±0.98) |
+| mice2 s1 | 1.89% / 16.75 | 2.11% / 18.04 | 2.62% / 19.06 (+2.31±0.64) |
+| mice2 s4 | 2.07% / 17.40 | 1.86% / 18.73 | 2.66% / 20.00 (+2.60±0.82) |
+Mean gain: +1.95 (new LL, Hungarian), +3.36 (new LL + mbr_hung). These numbers are pessimistic for the new LL (see pitfall).
+
+(A) LIKELIHOOD — what was built (model.py `t3_ll_z`, t3_final.py)
+- Mean LL of two feature sets: w4 (sqrt, 4 windows) and b5 (Anscombe, 5×42 ms).
+- Prior = exp_enc cross-fitted per-session `stack` prediction from pred_{mouse}.npz (0.5 CNN + 0.5 KRR).
+- Per-unit block empirical Bayes (bins coupled), with separate shared and session-specific residual covariances, same-session vs other-session observations.
+- Shrunk full noise covariance (0.5 S + 0.5 diag, +0.1 ridge).
+
+Proxy numbers:
+- Faithful baseline, all 4 reps (mice1 s1 / s4, mice2 s1 / s4): top-1 3.29 / 4.62 / 2.21 / 2.31%, top-20 23.7 / 29.1 / 17.8 / 17.6%.
+- Honest 2748-way, own Gabor-KRR prior trained without the held-out repeat, mean of 8 block-reps: baseline top-1 3.22, top-20 22.2, Hungarian 2.84 → new 3.72, 24.1, 3.53 (better in all 8).
+- Honest within-fold 550-way (needed for external priors), top-1 / top-20 / NLL: own-KRR baseline family 9.08 / 45.9 / 4.827; exp_enc krr 9.66; cnn 10.03; stack 10.57; + block EB 10.94; b5 stack + block 11.17; final ensemble w4+b5 11.74 / 52.8 / 4.568 (+29% relative top-1).
+- Mean true-class posterior (Sinkhorn, T=1): baseline 0.015 / 0.022 (mice1 s1 / s4) → new 0.019 / 0.027 with own prior.
+- Yardstick on real T3 test (public team's 2802 crisp rows; rank of their label under our LL): baseline .222 / .533 / .806 (top-1 / 5 / 20, 4 blocks) → final .332 / .699 / .919 (all 8 blocks). Their posterior is far sharper: crisp on ~20% of mice1 rows.
+
+PITFALL: exp_enc predictions were trained on all 4 repeats. In a hold-out-repeat proxy the test trial's noise leaks into other chars' priors and depresses top-1 (1.73 vs 3.26 for the same KRR class). Evaluate external priors within a CV fold, or expect pessimistic 2748-way numbers.
+
+What failed (each within noise or worse):
+- 10×21 ms bins (top-1 2.6–2.8 vs 3.1; b10 also worst in the ensemble) and adding the 0–45 ms window.
+- Covariance shrink 0.3 / 0.7, pooled covariance, factor-analytic noise (top-k PCs + diag), transductive block centring.
+- Full-matrix and low-rank+diag multivariate EB (full is worse: top-20 21 vs 23).
+- Per-unit generalised-eigen temporal filters on 5 ms bins (top-20 16–19 vs 22).
+- Cross-mouse residual prior (11.1 → 10.1–10.7).
+- Not attempted: contrastive MLP / discriminative decoders (no CPU budget).
+
+Encoder quality is the only lever that moved the likelihood.
+
+(B) DECISION RULE (decide.py; focf.py, b4.py)
+- Utility matrix U[j,i] (2748², U.npy): cubic-calibrated directional-energy IoU, built in 27 s; correlation 0.913 with the official scorer on held-out pairs (RMSE 5.1).
+- Fast differentiable unregistered OCF (focf.py): correlation 0.951 with official (0.71 on random pairs).
+- Sinkhorn temperature by NLL: about 1.5.
+
+Official scorer, mice1 s4 posterior, 300 rows:
+- Hungarian crisp 21.32, argmax 21.04, MBR crisp 20.68, optimised gray (30 Adam steps, 16 samples) 19.92.
+- Hybrid switched on max posterior: ≤ 21.2 at every threshold.
+- By confidence quartile, Hungarian vs gray: 17.5 / 19.0 / 20.3 / 28.4 vs 16.8 / 17.5 / 19.3 / 26. Gray never wins, even on the flattest rows.
+- Wrong crisp answers score about 17.8, not 12, because errors are visually similar chars. Gray scores 39.6 where crisp is right and 19.0 where it is wrong.
+- The public team's gray rows are consistent with about 20; their T3 advantage is a sharper posterior, not the gray trick.
+
+Crisp rules, 800 rows × 3 proxies, gain over Hungarian:
+- mbr_hung (Hungarian on EU = P·Uᵀ): +0.35, +0.70, +0.64 (pooled +0.56, z ≈ 2.4).
+- argmax of Sinkhorn posterior: +0.45.
+- Unconstrained MBR: +1.00, −0.19, +0.96; unstable, and its predicted utility over-states the realised score.
+
+mbr_hung is flat for T between 1 and 2. It is the default in decide.py; gray and hybrid modes exist but are not recommended.
+
+FILES
+- Real-test outputs: t3_{mice1,mice2}_{1..4}.npz, keys `LL` (float32, 2748 samples × 2748 chars), `ids` (pic number), `hung`, `argmax`, `mbr_hung` (recommended train-char index per sample), `maxp`, `T`.
+- Decision module: decide.py, `decide(LL, glyphs, mode='mbr_hung', T=1.5)` → uint8 images + assign. It needs b4.py, focf.py, U.npy and U_calib.npy alongside; `build_utility(glyphs)` makes U for other banks such as the 340 T1 candidates.
+- Code: t3lib.py, model.py, t3_final.py (regenerates the LLs in ~3 min), a5.py (priors and within-fold proxy), a8.py, b2.py / b5.py / b6.py (decision experiments), yard.py / yard2.py.
+- Caveat: decide.py's CALIB constants are from the half-sample fit, whereas U.npy used the all-pairs fit; the difference is small but U for new banks will not match exactly.
+
+NEXT
+1. Rerun t3_final.py whenever exp_enc publishes more CNN seeds; T3 follows encoder quality directly.
+2. Use `decide(mode='mbr_hung')` for T2 as well; matching on Sinkhorn marginals beat MAP Hungarian on LL in exact accuracy here.
+3. For honest 2748-way T3 validation of CNN priors, retrain one fold without a held-out repeat.
+
+Memory: no stored notes were used or relevant.
+===== None 3619
+VERIFIER REPORT, stream t3 (/home/user/work/exp_t3). My scripts and log: /home/user/work/exp_t3/verify/{v1.py,v2.py,v2.log,README.txt}. v2 covered two of four blocks (mice1 s1, mice2 s4; 250 rows, seed 123, official scorer); I stopped it after that.
+
+1. Saved real-test outputs: CONFIRMED, safe to submit.
+- All 8 t3_{mouse}_{s}.npz have LL 2748x2748, finite, and ids matching the cache (21984 unique).
+- `hung` and `mbr_hung` are valid permutations. `hung` is reproduced exactly from LL in all 8 files; `mbr_hung` is reproduced exactly via decide() in the 2 files checked.
+- Yardstick recomputed independently on the 2802 public crisp rows: top-1/5/20 = .332/.699/.919, hung agreement .322, mbr_hung .334. This matches the report exactly.
+- No leakage in the real-test path: z-score stats come from train, priors are cross-fitted over chars, and test trials are never in training.
+
+2. "+3.36 OCF end-to-end, and these numbers are pessimistic": the number REPRODUCES, the "pessimistic" framing is REFUTED.
+- I measured stack+mbr_hung vs baseline+hung at +3.99±1.15 (mice1 s1) and +3.40±1.11 (mice2 s4), consistent with b6.
+- The 2748-way proxy with the exp_enc stack prior is contaminated in the optimistic direction for OCF. The leak lowers top-1 as reported, but it also pushes the wrong answers toward chars that look like the truth, which earns OCF.
+- Evidence (U-proxy, wrong rows only): with the stack prior, wrong picks from other folds score 18.1 vs 16.1 for same-fold picks (mice1 s1) and 17.2 vs 15.7 (mice2 s4). Same-fold share of errors drops to 15.6–17.4% against an expected 20%.
+- Baseline and own-prior show no such asymmetry (15.9/16.3, 16.5/16.5; share ~20%).
+- That explains OCF rising while accuracy is flat or falling (mice2 s4: 2.07→1.86% accuracy, yet +1.33 OCF).
+
+3. Honest size of the gain, 2748-way with the own cross-fit prior (no leak), official scorer:
+
+| block | own+hung vs base+hung | own+mbr_hung vs base+hung | base+mbr_hung vs base+hung |
+|---|---|---|---|
+| mice1 s1 | +1.02±0.77 | +1.12±0.82 | +0.77±0.63 |
+| mice2 s4 | −0.06±0.76 | +1.54±0.64 | +1.38±0.68 |
+
+So the honest, attributable gain is about +1.3 OCF, most of it from the decision rule. The stack prior is stronger than the own prior, so the real gain is probably +1.5 to +3, not a guaranteed +3.4.
+
+4. Encoder prior gives a real likelihood gain: CONFIRMED on a leak-free within-fold (550-way) check.
+- Hungarian accuracy, base → own → stack: 8.8 → 10.3 → 12.5% (mice1 s1) and 6.5 → 7.4 → 8.5% (mice2 s4).
+- Official OCF, stack+hung vs base+hung: +3.14±1.61 and +4.12±1.73. This is an easier 550-way task, so the absolute gain is inflated relative to 2748-way.
+
+5. mbr_hung beats Hungarian: CONFIRMED for OCF, with a small and noisy effect (+0.1 to +1.6 on honest posteriors; within-fold stack −0.6 and +1.2).
+- The stream's own 800-row tests used honest baseline-family posteriors, so that claim stands.
+- "Matching on Sinkhorn marginals beats MAP Hungarian in exact accuracy (5.2→6.0)": REFUTED as a general claim. The +1 point appears only on the leaky stack proxy (3.24→4.29). Honest posteriors give 3.17→3.20 and 2.58→2.73; within-fold stack gives 12.52→12.26 and 8.52→8.55.
+
+6. UNVERIFIED (not re-run): gray-vs-crisp results, the U calibration correlation of 0.913, the full within-fold 11.74% ensemble table, and my check 3 on the other two blocks.
+
+No code bugs found. Recommendation: submit the saved `mbr_hung` assignments, budget T3 at roughly +1.5 to +3 OCF over baseline, and validate future priors only within-fold or with an encoder retrained without the held-out repeat.
+
+Memory: no stored notes were used.
+===== None 6269
+STREAM T2 REPORT
+
+Self-training now climbs instead of plateauing, but T2 is still well short of the public 59.31 solution. Proxy top-1 roughly doubles on mice1 s1 and rises by about half elsewhere. On real session 5, agreement with the public reference's crisp rows goes from 0.32 to 0.43 (mice1) and from 0.23 to 0.29 (mice2). The remaining gap is the encoder, not the session adaptation.
+
+**What I built** (all in `/home/user/work/exp_t2`; recipe in `final.py`, which uses `common.py`, `t2v2.py`, `selftrain.py`)
+1. Features: Anscombe sqrt counts in 5 bins of 42 ms (40-250 ms), z-scored per session; the target session is z-scored on its own unlabeled trials.
+2. Encoder: multitask-prior ridge on 800 PCs of the pipeline's Gabor-energy bank. A first ridge (lam 5000) gives weights W0; W0·W0ᵀ pooled over all unit-bins becomes the prior covariance for a second ridge (lam 50000). Templates are scalar empirical-Bayes as before.
+3. Self-training by trial-split regression calibration, leave-one-trial-out. The Sinkhorn posterior P comes from 3 trials, and the held-out trial is regressed on posterior-expected regressors:
+   - P@T with a per-unit gain;
+   - P@(per-source-session deviation encoders) with per-unit weights, which captures progressive drift (the nearest session is up-weighted);
+   - P@G2 as a ridge delta on the multitask features.
+   No row is ever scored against a map fitted to its own response.
+4. Likelihood: Gaussian with 0.5-shrunk noise covariance, then Sinkhorn(temp) argmax or Hungarian.
+5. Per-mouse settings, tuned on proxies:
+   - mice1: 10 rounds, lam 5e5, temp 2, gain prior 0.05, dev_ridge 30.
+   - mice2: 5 rounds, lam 1e6, temp 1, no gain, dev_ridge 300.
+
+**Why the earlier EM gave only 0 to +2**
+- Regressing soft means Pᵀx on templates attenuates gains and, with free templates, confirms its own assignments. Regressing a held-out trial on E[template | other trials] removes both effects.
+- Drift is small: on mice1 s4, 90% of target signal variance is shared with the source sessions. A true-label oracle for an affine + ridge map on half the characters reaches only 24% (from 17.5%).
+- The encoder is the bottleneck: the Gabor ridge leaves 7.2 of 17.0 units of target signal variance unexplained, and raw 12-trial means alone score 4%.
+
+**Proxy results** (leave one session out, 2748 candidates). Baseline is our pipeline re-implemented on the same 5-bin features with a PCA-ridge encoder; its top-1 matches the README within about 1 point. OCF is the official scorer on 250 rows. "New argmax" is the final round.
+
+| Proxy | Baseline argmax / Hungarian / OCF | New argmax / Hungarian / Sinkhorn-argmax / OCF |
+|---|---|---|
+| mice1 s4 | .190 / .190 / 36.3 | .303 / .297 / .321 / 43.7 |
+| mice1 s1 | .087 / .082 / 26.2 | .199 / .192 / .208 / 37.7 |
+| mice2 s4 | .100 / .098 / 27.3 | .128 / .125 / .134 / 30.9 |
+| mice2 s1 | .065 / .072 / 24.6 | .108 / .102 / .108 / 26.7 |
+
+The new OCF column uses Sinkhorn-argmax; Hungarian assignment scores 41.2 / 36.8 / 28.8 / 26.1.
+
+Per-round top-1 (argmax):
+- mice1 s4: .216 .265 .287 .292 .300 .301 .302 .303 .302 .304 .303
+- mice1 s1: .086 .137 .155 .170 .180 .186 .193 .195 .198 .200 .199
+- mice2 s4: .109 .124 .127 .130 .129 .128
+- mice2 s1: .072 .100 .104 .107 .107 .108
+
+**Real session 5** (agreement with the public reference's crisp rows, used as a yardstick only)
+- mice1 (2748 rows): baseline .304 argmax / .319 Hungarian; new .399 argmax, .396 Hungarian, .427 Sinkhorn-argmax. Per round: .332 .368 .387 .392 .394 .397 .398 .399 .398 .399 .399.
+- mice2 (1422 crisp rows): baseline .234 / .231; new .292 argmax, .266 Hungarian, .294 Sinkhorn-argmax. Per round: .276 .289 .293 .296 .295 .292.
+- Since the reference is about 67% correct on mice1, I estimate our real mice1 accuracy at roughly 45%, up from about 35%.
+
+Sinkhorn-argmax beat Hungarian on every proxy and on the real data, so I recommend it as the decision rule.
+
+**What failed**
+- Drift-aware covariance (17.5% vs 19.0%).
+- Full multivariate Wiener templates (14% at best).
+- Target-session noise covariance, and low-rank + diagonal noise models (within ±0.5).
+- Cross-unit template denoiser. A per-unit temporal-block denoiser gave +3 points alone but did not stack with self-training.
+- 10 × 21 ms bins: no gain at initialisation and self-training did not improve.
+- Random-Fourier nonlinear lift on the reduced-rank latent.
+- Extra feature families (pixels, simple-cell and fine-scale Gabor): all worse.
+- Reduced-rank encoder (rank 30): +2 points, superseded by the multitask prior.
+- Half-split and all-split self-training: 26-27% against 28.6% for leave-one-trial-out on mice1 s4, without the session-deviation term.
+- mice2 with per-unit gain, or delta lam 2e5: accuracy peaks at round 2 then decays. Flat posteriors make the gains noisy, hence no gain and lam 1e6 for mice2.
+- An MLP lift was abandoned for CPU slowness, untested.
+
+**Files**
+- Code: `final.py`, `t2v2.py`, `selftrain.py`, `common.py`, plus `exp1.py` … `exp13.py`.
+- Log: `results.md` has every number above and a summary at the end.
+- Test outputs: `/home/user/work/exp_t2/t2_mice1.npz` and `t2_mice2.npz`. Keys:
+  - `LL` (2748 × 2748 float32; rows in sample order, columns are train character indices)
+  - `temp`, `assign_hungarian`, `assign_sinkhorn_argmax`, `maxP`
+  - `ids`, `sample_ids` (`test_task2_pic{i}`), `ref_agreement_per_round`
+- Proxy log-likelihoods: `proxy_{mouse}_s{1,4}.npz`.
+
+**Calibration caveat for integration**
+On mice1 s4 the posterior at temp 2 has mean max-probability .35 against 32% accuracy, which is roughly calibrated. On mice1 s1 and both mice2 proxies it is overconfident (.26-.30 against 11-21%). Raise the temperature before any MBR step.
+
+**Next**
+1. Plug in a better encoder. `mt_encoder` in `t2v2.py` is the only place the encoder enters (cross-fitted prediction `e` and delta features `G2`), so the exp_enc CNN's predictions and penultimate features should drop in there. Gains stacked additively here: +2.6 from the encoder and +9 from self-training on mice1 s4.
+2. MBR / gray hedging over an OCF utility matrix for rows with maxP below about 0.3.
+3. Add the T1 test characters (340 × 80 trials, labels from the T1 stream) as encoder training data.
+4. Apply the same session-deviation idea to T3 templates.
+===== None 3958
+VERIFIER REPORT, stream t2 (/home/user/work/exp_t2)
+
+Verdict: no leak found; headline proxy and real-session numbers reproduce; outputs are safe to integrate.
+
+**Code audit (common.py, t2v2.py, selftrain.py, final.py)**
+- Noise covariance, encoder, EB templates and session-deviation encoders are fitted on source sessions only.
+- The target session contributes only unlabeled trials (its own z-score and the leave-one-trial-out self-training).
+- `truth` is used only for logging inside `self_train`.
+- The public reference is used only in `refagree` for logging; it never enters LL or the assignments.
+
+**Independent re-run** (`verify/v1.py`, log `verify/v1.out`): rebuilt from the raw cache without the stream's cached npz, with target rows and within-group trial order shuffled. Top-1 as baseline argmax → new argmax / Hungarian / Sinkhorn-argmax:
+
+| Fold | Baseline | New | Used for tuning? |
+|---|---|---|---|
+| mice1 s4 | .190 | .301 / .301 / .318 | yes |
+| mice1 s2 | .167 | .314 / .306 / .330 | no |
+| mice1 s3 | .080 | .172 / .168 / .178 | no |
+| mice2 s4 | .100 | .129 / .123 / .135 | yes |
+| mice2 s2 | .059 | .086 / .087 / .091 | no |
+| mice2 s3 | .129 | .177 / .166 / .186 | no |
+
+**Headline claims**
+1. Proxy gains (mice1 s4 .190 → .303/.321; mice2 s4 .100 → .128/.134): CONFIRMED. The shuffled rebuild matches within 0.3 points, so there is no row-order or diagonal leak.
+2. Gains are not a tuning artefact: CONFIRMED. Hyperparameters were tuned on the reported s1/s4 folds, but the untuned s2/s3 folds show the same pattern (mice1 roughly doubles; mice2 gains about 40-45% relative).
+3. Self-training climbs monotonically for mice1 and plateaus by round 2-3 for mice2: CONFIRMED on all six folds.
+4. Sinkhorn-argmax beats Hungarian: CONFIRMED on all six folds (+1 to +2 points) and on real session 5.
+5. Official OCF for mice1 s4 (43.7 Sinkhorn-argmax, 41.2 Hungarian on 250 rows): CONFIRMED on a different 150-row subsample (45.0 and 43.4). Wrong crisp picks average about 21-22 OCF, not 12. The other three proxies' OCF were not re-scored.
+6. Baseline is faithful: CONFIRMED approximately. It gives .087/.190 against the pipeline README's 7.9% / 19.2% for mice1 s1/s4.
+7. Real session-5 agreement with the reference: CONFIRMED, recomputed from the saved LL.
+   - mice1: argmax .3985, Hungarian .3963, Sinkhorn-argmax .4269 (2748 rows).
+   - mice2: argmax .2918, Hungarian .2658, Sinkhorn-argmax .2940 (1422 crisp rows).
+   - Only two real-data runs precede the final one in results.md, so there was no meaningful tuning on the reference.
+8. "Real mice1 accuracy roughly 45%": UNVERIFIED. It is an extrapolation; the defensible range is about 0.40-0.50.
+9. Overconfidence caveat: CONFIRMED. For example, mice2 s2 has mean maxP .27 against 9% accuracy, and accuracy where maxP > .5 is only .30-.49 on mice2 and mice1 s3. Any MBR or gray-hedging step needs re-tempering; the stored `temp` is not calibrated outside mice1 s4.
+
+**Saved outputs**
+- `t2_mice1.npz` and `t2_mice2.npz` exist; `LL` is 2748×2748 float32 and finite.
+- `ids` are contiguous: 0..2747 for mice1 and 2748..5495 for mice2; `sample_ids` are `test_task2_pic{id}`.
+- `assign_hungarian` is a valid permutation and reproduces exactly from `LL`.
+- `assign_sinkhorn_argmax` and `maxP` also reproduce exactly. Sinkhorn-argmax is not a permutation (2189 and 2082 unique glyphs), which is expected.
+- `proxy_*.npz` reproduce the reported argmax / Hungarian / Sinkhorn numbers exactly.
+
+**Bugs:** none found.
+
+**Residual risks**
+- Proxies use 3 source sessions; the real task has 4 sources and an unknown session 4→5 gap.
+- Held-out-session accuracy varies widely by session (mice1 .17-.31), so expected session-5 T2 OCF is uncertain: roughly 37-45 for mice1 and 27-31 for mice2.
+- That is a real improvement over baseline but far below the public solution's 67 / 37.
+
+Verification files are in /home/user/work/exp_t2/verify: v1.py, v1.out, v1.log.md, ocf.py, and v1_{mouse}_s{k}.npz.

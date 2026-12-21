@@ -1,0 +1,20 @@
+mice1 view w4 23s
+mice1 view b5 51s
+mice1 view c6 80s
+mice1 view c3 94s
+mice1 view s5 120s
+mice1 view e4 140s
+mice1 1 saved; maxp mean 0.0614; assign==hung 0.524; perm True
+mice1 2 saved; maxp mean 0.0823; assign==hung 0.554; perm True
+mice1 3 saved; maxp mean 0.0582; assign==hung 0.487; perm True
+mice1 4 saved; maxp mean 0.0696; assign==hung 0.529; perm True
+mice2 view w4 9s
+mice2 view b5 23s
+mice2 view c6 40s
+mice2 view c3 48s
+mice2 view s5 61s
+mice2 view e4 71s
+mice2 1 saved; maxp mean 0.0259; assign==hung 0.394; perm True
+mice2 2 saved; maxp mean 0.0208; assign==hung 0.336; perm True
+mice2 3 saved; maxp mean 0.0250; assign==hung 0.401; perm True
+mice2 4 saved; maxp mean 0.0180; assign==hung 0.318; perm True

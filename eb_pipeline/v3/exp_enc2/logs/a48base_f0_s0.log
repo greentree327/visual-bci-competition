@@ -1,0 +1,12 @@
+{'CH': 48, 'K': 4, 'WHITE': 0.4, 'DW': 3.0, 'STN': 0, 'MD': 0.0, 'T1X': 0, 'T1W': 2.0, 'AUG': 1, 'ARCH': 'a', 'L1': 0.001}
+ep 0 loss 0.2688 15s
+ep 5 loss 0.2485 101s
+ep 10 loss 0.2425 186s
+ep 15 loss 0.2406 247s
+ep 20 loss 0.2392 336s
+ep 25 loss 0.2383 448s
+ep 29 loss 0.2380 561s
+EVAL a48base f0 s0 mice1 w4: FEV 0.653 [0.560 0.660 0.626 0.764] id4 0.528 [0.444 0.671 0.385 0.612] pooled16 hung 0.991 top1 0.912
+EVAL a48base f0 s0 mice1 b5: FEV 0.644 [0.552 0.662 0.610 0.753] id4 0.517 [0.462 0.662 0.347 0.597] pooled16 hung 0.991 top1 0.912
+EVAL a48base f0 s0 mice2 w4: FEV 0.733 [0.751 0.689 0.808 0.685] id4 0.310 [0.332 0.235 0.353 0.318] pooled16 hung 0.826 top1 0.729
+EVAL a48base f0 s0 mice2 b5: FEV 0.738 [0.771 0.682 0.787 0.711] id4 0.347 [0.359 0.291 0.382 0.356] pooled16 hung 0.853 top1 0.738

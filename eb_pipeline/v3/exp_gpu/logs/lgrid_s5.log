@@ -1,0 +1,45 @@
+s5 model 1/40 cf_a48_f0_s0 47s
+s5 model 2/40 cf_a48_f0_s1 91s
+s5 model 3/40 cf_a48_f0_s2 133s
+s5 model 4/40 cf_a48_f0_s3 176s
+s5 model 5/40 cf_a48_f1_s0 219s
+s5 model 6/40 cf_a48_f1_s1 263s
+s5 model 7/40 cf_a48_f1_s2 308s
+s5 model 8/40 cf_a48_f1_s3 360s
+s5 model 9/40 cf_a48_f2_s0 410s
+s5 model 10/40 cf_a48_f2_s1 463s
+s5 model 11/40 cf_a48_f2_s2 512s
+s5 model 12/40 cf_a48_f2_s3 556s
+s5 model 13/40 cf_a48_f3_s0 600s
+s5 model 14/40 cf_a48_f3_s1 648s
+s5 model 15/40 cf_a48_f3_s2 685s
+s5 model 16/40 cf_a48_f3_s3 721s
+s5 model 17/40 cf_a48_f4_s0 758s
+s5 model 18/40 cf_a48_f4_s1 802s
+s5 model 19/40 cf_a48_f4_s2 847s
+s5 model 20/40 cf_a48_f4_s3 892s
+s5 model 21/40 cf_b64_f0_s0 950s
+s5 model 22/40 cf_b64_f0_s1 1015s
+s5 model 23/40 cf_b64_f0_s2 1071s
+s5 model 24/40 cf_b64_f0_s3 1132s
+s5 model 25/40 cf_b64_f1_s0 1189s
+s5 model 26/40 cf_b64_f1_s1 1250s
+s5 model 27/40 cf_b64_f1_s2 1310s
+s5 model 28/40 cf_b64_f1_s3 1378s
+s5 model 29/40 cf_b64_f2_s0 1436s
+s5 model 30/40 cf_b64_f2_s1 1495s
+s5 model 31/40 cf_b64_f2_s2 1553s
+s5 model 32/40 cf_b64_f2_s3 1613s
+s5 model 33/40 cf_b64_f3_s0 1673s
+s5 model 34/40 cf_b64_f3_s1 1739s
+s5 model 35/40 cf_b64_f3_s2 1799s
+s5 model 36/40 cf_b64_f3_s3 1852s
+s5 model 37/40 cf_b64_f4_s0 1901s
+s5 model 38/40 cf_b64_f4_s1 1952s
+s5 model 39/40 cf_b64_f4_s2 2005s
+s5 model 40/40 cf_b64_f4_s3 2060s
+Traceback (most recent call last):
+  File "/home/user/work/exp_gpu/lgrid.py", line 79, in <module>
+    if seeds:
+    
+NameError: name 'g' is not defined

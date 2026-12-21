@@ -1,0 +1,14 @@
+mice1 models [np.str_('all_a48_s0'), np.str_('all_a48_s100'), np.str_('all_a48_s2'), np.str_('all_b64_s0'), np.str_('all_b64_s1')] n yardstick rows 2748
+  shared readout, mean transform (no shift): 0.397 / sinkhorn-argmax 0.451
+  shared readout at delta_fit: 0.492 / sinkhorn-argmax 0.560
+  session-4 readout at delta_fit: 0.491 / sinkhorn-argmax 0.555
+  s5slot init (gap-weighted): 0.497 / sinkhorn-argmax 0.556
+  s5slot trained on all 4 trials (self-confirming): 0.525 / sinkhorn-argmax 0.560
+  LOTO-scored (sum of 4 single-trial LLs) slot init: 0.497 / sinkhorn-argmax 0.553 | slot trained without the scored trial: 0.497 / sinkhorn-argmax 0.559
+mice2 models [np.str_('all_a48_s0'), np.str_('all_a48_s100'), np.str_('all_a48_s2'), np.str_('all_b64_s0'), np.str_('all_b64_s1')] n yardstick rows 1422
+  shared readout, mean transform (no shift): 0.331 / sinkhorn-argmax 0.375
+  shared readout at delta_fit: 0.369 / sinkhorn-argmax 0.427
+  session-4 readout at delta_fit: 0.379 / sinkhorn-argmax 0.416
+  s5slot init (gap-weighted): 0.391 / sinkhorn-argmax 0.439
+  s5slot trained on all 4 trials (self-confirming): 0.388 / sinkhorn-argmax 0.423
+  LOTO-scored (sum of 4 single-trial LLs) slot init: 0.392 / sinkhorn-argmax 0.437 | slot trained without the scored trial: 0.385 / sinkhorn-argmax 0.411

@@ -1,0 +1,16 @@
+mice1 b5 1 in_r3blind: rep3 -0.0191 kept3 -0.0025 | cf_1seed: rep3 -0.0182 kept3 -0.0003 | cf_2seed: rep3 -0.0187 kept3 -0.0008
+mice1 b5 2 in_r3blind: rep3 -0.0248 kept3 -0.0043 | cf_1seed: rep3 -0.0241 kept3 -0.0021 | cf_2seed: rep3 -0.0245 kept3 -0.0025
+mice1 b5 3 in_r3blind: rep3 -0.0042 kept3 -0.0061 | cf_1seed: rep3 -0.0035 kept3 -0.0041 | cf_2seed: rep3 -0.0040 kept3 -0.0045
+mice1 b5 4 in_r3blind: rep3 -0.0155 kept3 -0.0064 | cf_1seed: rep3 -0.0147 kept3 -0.0042 | cf_2seed: rep3 -0.0151 kept3 -0.0046
+mice1 w4 1 in_r3blind: rep3 -0.0204 kept3 -0.0029 | cf_1seed: rep3 -0.0196 kept3 -0.0006 | cf_2seed: rep3 -0.0200 kept3 -0.0010
+mice1 w4 2 in_r3blind: rep3 -0.0279 kept3 -0.0045 | cf_1seed: rep3 -0.0271 kept3 -0.0022 | cf_2seed: rep3 -0.0275 kept3 -0.0026
+mice1 w4 3 in_r3blind: rep3 -0.0107 kept3 -0.0066 | cf_1seed: rep3 -0.0099 kept3 -0.0044 | cf_2seed: rep3 -0.0105 kept3 -0.0049
+mice1 w4 4 in_r3blind: rep3 -0.0184 kept3 -0.0074 | cf_1seed: rep3 -0.0176 kept3 -0.0050 | cf_2seed: rep3 -0.0180 kept3 -0.0055
+mice2 b5 1 in_r3blind: rep3 -0.0239 kept3 -0.0065 | cf_1seed: rep3 -0.0232 kept3 -0.0043 | cf_2seed: rep3 -0.0236 kept3 -0.0047
+mice2 b5 2 in_r3blind: rep3 -0.0174 kept3 -0.0032 | cf_1seed: rep3 -0.0169 kept3 -0.0012 | cf_2seed: rep3 -0.0172 kept3 -0.0015
+mice2 b5 3 in_r3blind: rep3 -0.0208 kept3 -0.0066 | cf_1seed: rep3 -0.0200 kept3 -0.0042 | cf_2seed: rep3 -0.0205 kept3 -0.0047
+mice2 b5 4 in_r3blind: rep3 -0.0081 kept3 -0.0032 | cf_1seed: rep3 -0.0073 kept3 -0.0014 | cf_2seed: rep3 -0.0078 kept3 -0.0018
+mice2 w4 1 in_r3blind: rep3 -0.0247 kept3 -0.0073 | cf_1seed: rep3 -0.0241 kept3 -0.0049 | cf_2seed: rep3 -0.0244 kept3 -0.0053
+mice2 w4 2 in_r3blind: rep3 -0.0204 kept3 -0.0030 | cf_1seed: rep3 -0.0197 kept3 -0.0007 | cf_2seed: rep3 -0.0200 kept3 -0.0011
+mice2 w4 3 in_r3blind: rep3 -0.0222 kept3 -0.0077 | cf_1seed: rep3 -0.0213 kept3 -0.0051 | cf_2seed: rep3 -0.0218 kept3 -0.0056
+mice2 w4 4 in_r3blind: rep3 -0.0120 kept3 -0.0030 | cf_1seed: rep3 -0.0112 kept3 -0.0010 | cf_2seed: rep3 -0.0117 kept3 -0.0014

@@ -1,0 +1,17 @@
+[e2 mice1 s4 in1] delta [2.25, -0.25, 0.04] mean G 0.047
+   G round 0: top1 0.3402
+   G round 1: top1 0.3726
+   G round 2: top1 0.3799
+   G round 3: top1 0.3839
+   G round 4: top1 0.3850
+   G round 5: top1 0.3839
+   G round 6: top1 0.3843
+[e2 mice1 in1 st] G: hist [0.3402, 0.3726, 0.3799, 0.3839, 0.385, 0.3839, 0.3843] | top1 0.3843 sk1.0 0.4010 nll1.0 3.4487 sk1.5 0.4068 nll1.5 2.8249 sk2.0 0.4039 nll2.0 2.6735 sk3.0 0.4025 nll3.0 2.8221 (301s)
+   BG round 0: top1 0.3402
+   BG round 1: top1 0.3748
+   BG round 2: top1 0.3879
+   BG round 3: top1 0.3941
+   BG round 4: top1 0.3956
+   BG round 5: top1 0.3948
+   BG round 6: top1 0.3937
+[e2 mice1 in1 st] BG: hist [0.3402, 0.3748, 0.3879, 0.3941, 0.3956, 0.3948, 0.3937] | top1 0.3937 sk1.0 0.4065 nll1.0 3.4712 sk1.5 0.4079 nll1.5 2.8298 sk2.0 0.4090 nll2.0 2.6674 sk3.0 0.4043 nll3.0 2.8023 (673s)

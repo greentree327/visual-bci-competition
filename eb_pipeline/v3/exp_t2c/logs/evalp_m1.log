@@ -1,0 +1,6 @@
+[evalp proxy_mice1_s4_ens3.npz] T=1.0: NLL 3.109 sinkhorn-argmax acc 0.4283 mean maxP 0.627 (gap +0.199)
+[evalp proxy_mice1_s4_ens3.npz] T=1.5: NLL 2.576 sinkhorn-argmax acc 0.4309 mean maxP 0.522 (gap +0.092)
+[evalp proxy_mice1_s4_ens3.npz] T=2.0: NLL 2.467 sinkhorn-argmax acc 0.4334 mean maxP 0.435 (gap +0.001)
+[evalp proxy_mice1_s4_ens3.npz] T=3.0: NLL 2.654 sinkhorn-argmax acc 0.4334 mean maxP 0.304 (gap -0.129)
+[evalp proxy_mice1_s4_ens3.npz] T=4.0: NLL 2.998 sinkhorn-argmax acc 0.4269 mean maxP 0.218 (gap -0.209)
+[evalp proxy_mice1_s4_ens3.npz] NLL-best T=2.0 | hung: acc 0.4119 OCF400 55.14±1.96 | argmax: acc 0.4334 OCF400 58.91±1.99 | mbr: acc 0.4301 OCF400 59.07±1.97 | mbr_hung: acc 0.4145 OCF400 56.26±1.97 | rawargmax: acc 0.4189 OCF400 57.44±1.98

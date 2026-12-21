@@ -1,0 +1,3 @@
+[final real mice2 s5 ens3 view b5] delta (dx,dy,logscale) [-1.0, 1.75, 0.04] | init argmax == final argmax 0.465 (202s)
+[final real mice2 s5 ens3 view w4] delta (dx,dy,logscale) [-1.0, 1.75, 0.04] | init argmax == final argmax 0.457 (205s)
+[final combine mice2 s5 ens3] delta [-1.0, 1.75, 0.04] / w4 [-1.0, 1.75, 0.04] | T 1.5 mean maxP 0.222 | unique glyphs: argmax 2014 mbr 1923 | argmax==mbr 0.811 | init argmax == final argmax 0.489 (43s)

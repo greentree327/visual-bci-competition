@@ -1,0 +1,10 @@
+fake mice2 models ['nos4_f-1_s0.pt'] LAM 1.0 TEMP 1.0
+ mice2 fake-s5 label-free fit: delta (dx,dy,logscale)=(+0.125,+1.375,-0.060) ML gain over 0: 0.041 nats/row; top1 at fit 0.093 at 0 0.096; evals 41
+ shared readout at fit: top1 0.093 sinkhorn-argmax 0.108
+  [full-4] round 0: 4-trial top1 0.089 sink 0.106 (round 0 = gap-weighted init; later rounds are SELF-CONFIRMING: rows trained on)
+  [full-4] round 1: 4-trial top1 0.109 sink 0.121 (round 0 = gap-weighted init; later rounds are SELF-CONFIRMING: rows trained on)
+  [full-4] round 2: 4-trial top1 0.111 sink 0.116 (round 0 = gap-weighted init; later rounds are SELF-CONFIRMING: rows trained on)
+  [LOTO honest] round 0: sum of 4 single-trial LLs, each under the chain that never saw it: top1 0.088 sink 0.106
+  [LOTO honest] round 1: sum of 4 single-trial LLs, each under the chain that never saw it: top1 0.108 sink 0.114
+  [LOTO honest] round 2: sum of 4 single-trial LLs, each under the chain that never saw it: top1 0.110 sink 0.115
+  [same scoring, shared readout] top1 0.093 sink 0.110

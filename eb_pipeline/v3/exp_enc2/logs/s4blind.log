@@ -1,0 +1,4 @@
+active sessions [0, 1, 2]
+mice1 session 4 (blind): label-free ML shift (dy,dx)=(-1,+3), ML gain vs 0 0.680 | top-1 R raw means s1-3: 0.047 | A0 enc shared no shift: 0.235 | A enc shared ML shift: 0.280 | B0 enc+residual no shift: 0.273 | B enc+residual ML shift: 0.323 | M memorised: mean of in-sample session readouts s1-3 (own transforms) + residual = EB of raw means: 0.277
+mice2 session 4 (blind): label-free ML shift (dy,dx)=(+1,+0), ML gain vs 0 0.008 | top-1 R raw means s1-3: 0.017 | A0 enc shared no shift: 0.095 | A enc shared ML shift: 0.097 | B0 enc+residual no shift: 0.121 | B enc+residual ML shift: 0.119 | M memorised: mean of in-sample session readouts s1-3 (own transforms) + residual = EB of raw means: 0.119
+exit 0

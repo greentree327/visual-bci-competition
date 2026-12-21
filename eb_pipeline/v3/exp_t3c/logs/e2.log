@@ -1,0 +1,10 @@
+mice1 4 b5 A t3b_k             top1 0.0539 top5 0.1598 top20 0.3257 nll 5.9905 @1.5 psk 0.0184
+mice1 4 b5 prior only (no EB)   top1 0.0429 top5 0.1419 top20 0.2904 nll 6.0466 @1.5 psk 0.0140
+mice1 4 b5 multi-session EB shr0.0 top1 0.0444 top5 0.1376 top20 0.2915 nll 6.0976 @2 psk 0.0190
+mice1 4 b5    ms g0.5 ridge0.1 vscale0.5 top1 0.0433 top5 0.1383 top20 0.2911 nll 6.0938 @2 psk 0.0194
+mice1 4 b5    ms g0.5 ridge0.1 vscale2.0 top1 0.0459 top5 0.1368 top20 0.2918 nll 6.1074 @2 psk 0.0181
+mice1 4 b5    ms g0.3 ridge0.1 vscale1.0 top1 0.0415 top5 0.1310 top20 0.2846 nll 6.1351 @2 psk 0.0177
+mice1 4 b5    ms g0.7 ridge0.1 vscale1.0 top1 0.0466 top5 0.1379 top20 0.2940 nll 6.1002 @2 psk 0.0206
+mice1 4 b5    ms g0.5 ridge0.3 vscale1.0 top1 0.0451 top5 0.1423 top20 0.2951 nll 6.0996 @1.5 psk 0.0159
+mice1 4 b5    ms g0.5 ridge0.03 vscale1.0 top1 0.0451 top5 0.1383 top20 0.2886 nll 6.0967 @2 psk 0.0202
+mice1 4 b5 multi-session EB shr0.5 top1 0.0488 top5 0.1426 top20 0.3108 nll 6.0480 @2 psk 0.0185

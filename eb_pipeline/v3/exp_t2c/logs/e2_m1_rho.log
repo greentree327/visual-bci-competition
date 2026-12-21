@@ -1,0 +1,15 @@
+   fit_delta: best delta [2.25, -0.25, 0.04] mixLL -305.4960 (vs zero -306.2556), 102 evals
+[e2 mice1 s4 in1] delta [2.25, -0.25, 0.04] mean G 0.047
+[e2 mice1 in1] T = meanro + 0.0*G*rbar: top1 0.2962 sk1.0 0.3275 nll1.0 3.2278 sk2.0 0.3206 nll2.0 3.1465
+[e2 mice1 in1] T = meanro + 0.5*G*rbar: top1 0.3253 sk1.0 0.3624 nll1.0 3.0165 sk2.0 0.3581 nll2.0 3.0045
+[e2 mice1 in1] T = meanro + 1.0*G*rbar: top1 0.3402 sk1.0 0.3741 nll1.0 2.9606 sk2.0 0.3708 nll2.0 2.9232
+[e2 mice1 in1] T = meanro + 1.5*G*rbar: top1 0.3388 sk1.0 0.3715 nll1.0 3.0388 sk2.0 0.3694 nll2.0 2.8988
+[e2 mice1 in1] T = meanro + 2.0*G*rbar: top1 0.3275 sk1.0 0.3599 nll1.0 3.2320 sk2.0 0.3599 nll2.0 2.9272
+[e2 mice1 in1] T = meanro + 3.0*G*rbar: top1 0.2922 sk1.0 0.3235 nll1.0 3.9010 sk2.0 0.3282 nll2.0 3.1256
+[e2 mice1 in1] per-unit G: top1 0.3355 sk1.0 0.3741 nll1.0 2.9519 sk2.0 0.3697 nll2.0 2.9319
+[e2 mice1 in1] G*rbar, noise h*0.5: top1 0.3388 sk1.0 0.3752 nll1.0 2.9902 sk2.0 0.3737 nll2.0 2.9021
+[e2 mice1 in1] G*rbar, noise h*1.0: top1 0.3402 sk1.0 0.3741 nll1.0 2.9606 sk2.0 0.3708 nll2.0 2.9232
+[e2 mice1 in1] G*rbar, noise h*2.0: top1 0.3424 sk1.0 0.3752 nll1.0 2.9144 sk2.0 0.3686 nll2.0 2.9690
+[e2 mice1 in1] only source session 1 residual (G from 4 trials): top1 0.3064 sk1.0 0.3344 nll1.0 3.1807 sk2.0 0.3359 nll2.0 3.0989
+[e2 mice1 in1] only source session 2 residual (G from 4 trials): top1 0.3097 sk1.0 0.3552 nll1.0 3.0955 sk2.0 0.3472 nll2.0 3.0388
+[e2 mice1 in1] only source session 3 residual (G from 4 trials): top1 0.3126 sk1.0 0.3446 nll1.0 3.1138 sk2.0 0.3446 nll2.0 3.0531

@@ -1,0 +1,1 @@
+p_mice2_3_blind3.npz T=1.5 | argmax: acc(all) 0.1528 OCF300 30.34 +-1.74 (wrong-row mean 19.0) | mbr: acc(all) 0.1459 OCF300 31.04 +-1.72 (wrong-row mean 19.8) (128s)

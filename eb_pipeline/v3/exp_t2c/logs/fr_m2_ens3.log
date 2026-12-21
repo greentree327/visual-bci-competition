@@ -1,0 +1,2 @@
+   fit_delta: best delta [-1.0, 1.75, 0.04] mixLL -170.4207 (vs zero -170.5326), 103 evals
+[final real mice2 s5 ens3] delta (dx,dy,logscale) [-1.0, 1.75, 0.04] | mean maxP 0.248 | unique glyphs: argmax 2004 mbr 1983 | argmax==mbr 0.840 | init argmax == final argmax 0.465 (579s)

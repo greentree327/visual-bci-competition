@@ -1,0 +1,33 @@
+{'CH': 48, 'K': 4, 'WHITE': 0.4, 'DW': 0.3, 'STN': 1, 'MD': 0.0, 'T1X': 2, 'T1W': 2.0, 'AUG': 1, 'ARCH': 'a', 'L1': 0.001, 'TLR': 10.0, 'SKIP': -1, 'REPX': 0} seed 7 EP 30
+ep 0 loss 0.2925 trainchar 0.3402 22s th [[-0.01,-0.01,-0.04], [-0.01,-0.01,-0.04], [-0.02,-0.02,-0.05], [-0.02,-0.02,-0.05], [-0.01,-0.02,-0.05], [-0.01,-0.01,-0.04], [-0.01,-0.01,-0.04], [-0.01,-0.01,-0.04]]
+ep 1 loss 0.2806 trainchar 0.3286 44s
+ep 2 loss 0.2787 trainchar 0.3273 69s
+ep 3 loss 0.2770 trainchar 0.3257 93s
+ep 4 loss 0.2746 trainchar 0.3238 118s
+ep 5 loss 0.2717 trainchar 0.3214 144s
+ep 6 loss 0.2698 trainchar 0.3194 169s
+ep 7 loss 0.2684 trainchar 0.3183 199s
+ep 8 loss 0.2673 trainchar 0.3174 229s
+ep 9 loss 0.2670 trainchar 0.3169 254s
+ep 10 loss 0.2661 trainchar 0.3161 278s th [[-1.91,-0.29,-0.24], [-0.7 , 1.28,-0.17], [ 1.25,-1.6 ,-0.04], [ 0.85, 0.13,-0.09], [ 0.27,-1.49,-0.14], [-0.49, 1.91,-0.12], [ 0.18,-0.23,-0.13], [-0.18, 0.46,-0.11]]
+ep 11 loss 0.2656 trainchar 0.3158 298s
+ep 12 loss 0.2650 trainchar 0.3154 318s
+ep 13 loss 0.2646 trainchar 0.3149 338s
+ep 14 loss 0.2643 trainchar 0.3144 358s
+ep 15 loss 0.2640 trainchar 0.3142 379s
+ep 16 loss 0.2637 trainchar 0.3140 400s
+ep 17 loss 0.2634 trainchar 0.3137 421s
+ep 18 loss 0.2632 trainchar 0.3134 441s
+ep 19 loss 0.2630 trainchar 0.3132 461s
+ep 20 loss 0.2628 trainchar 0.3129 483s th [[-3.17,-0.15,-0.25], [-0.86, 1.46,-0.16], [ 2.62,-2.08,-0.07], [ 1.47, 0.08,-0.1 ], [ 0.7 ,-1.83,-0.16], [-1.01, 2.89,-0.11], [ 0.32, 0.04,-0.15], [-0.32, 0.59,-0.11]]
+ep 21 loss 0.2626 trainchar 0.3128 503s
+ep 22 loss 0.2623 trainchar 0.3125 524s
+ep 23 loss 0.2622 trainchar 0.3123 545s
+ep 24 loss 0.2619 trainchar 0.3121 567s
+ep 25 loss 0.2619 trainchar 0.3119 589s
+ep 26 loss 0.2614 trainchar 0.3117 610s
+ep 27 loss 0.2613 trainchar 0.3116 630s
+ep 28 loss 0.2614 trainchar 0.3115 650s
+ep 29 loss 0.2611 trainchar 0.3115 672s th [[-3.25,-0.09,-0.25], [-0.85, 1.51,-0.16], [ 2.8 ,-2.12,-0.08], [ 1.56, 0.09,-0.1 ], [ 0.75,-1.84,-0.16], [-1.09, 2.93,-0.11], [ 0.33, 0.09,-0.15], [-0.36, 0.6 ,-0.11]]
+FEV vrep0_a48 s7 mice1 b5: s1 fit 0.834 heldout-rep 0.302 | s2 fit 0.854 heldout-rep 0.366 | s3 fit 0.801 heldout-rep 1.011 | s4 fit 0.845 heldout-rep 1.002
+FEV vrep0_a48 s7 mice2 b5: s1 fit 0.904 heldout-rep 0.816 | s2 fit 0.882 heldout-rep 0.809 | s3 fit 0.906 heldout-rep 0.779 | s4 fit 0.807 heldout-rep 1.012

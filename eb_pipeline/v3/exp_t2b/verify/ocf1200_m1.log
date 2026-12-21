@@ -1,0 +1,3 @@
+p_mice1_3_blind3.npz T=2.0 | argmax: acc(all) 0.4239 OCF1200 54.20 +-1.13 (wrong-row mean 22.9) | mbr: acc(all) 0.4148 OCF1200 53.59 +-1.11 (wrong-row mean 23.7) (439s)
+proxy_mice1_s2.npz T=2.0 | argmax: acc(all) 0.4312 OCF1200 56.57 +-1.12 (wrong-row mean 24.2) | mbr: acc(all) 0.4287 OCF1200 56.75 +-1.11 (wrong-row mean 24.7) (502s)
+t2s_mice1_3_lf3.npz T=2.0 | argmax: acc(all) 0.3919 OCF1200 52.58 +-1.11 (wrong-row mean 23.5) | mbr: acc(all) 0.3912 OCF1200 52.50 +-1.10 (wrong-row mean 24.3) (534s)

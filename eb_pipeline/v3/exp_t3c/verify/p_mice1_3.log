@@ -1,0 +1,13 @@
+mice1 4 w4 kh  top1 0.0553 top20 0.3213 nll 5.9427
+mice1 4 w4 i   top1 0.0822 top20 0.3861 nll 5.7215
+mice1 4 w4 g   top1 0.0877 top20 0.3985 nll 5.7338
+mice1 4 w4 ig  top1 0.0877 top20 0.3930 nll 5.7562
+mice1 4 b5 kh  top1 0.0593 top20 0.3377 nll 5.9342
+mice1 4 b5 i   top1 0.0786 top20 0.4098 nll 5.7178
+mice1 4 b5 g   top1 0.0884 top20 0.4189 nll 5.7121
+mice1 4 b5 ig  top1 0.0884 top20 0.4108 nll 5.7243
+mice1 4 SET w4+b5 kh  top1 0.0622 top20 0.3475 nll 5.8497
+mice1 4 SET w4+b5 i   top1 0.0859 top20 0.4134 nll 5.6605
+mice1 4 SET w4+b5 g   top1 0.0953 top20 0.4210 nll 5.6771
+mice1 4 SET w4+b5 ig  top1 0.0943 top20 0.4134 nll 5.6981
+mice1 4 SET wrong-truth control i top1 0.0004 top20 0.0087 nll 9.2451

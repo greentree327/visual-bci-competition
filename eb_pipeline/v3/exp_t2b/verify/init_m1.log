@@ -1,0 +1,8 @@
+[v init mice1 s4 orig: enc2=cf w=(0.5,0.25,0.25) grid pos (+1.30,+0.27) ridge pos (+3.27,-1.04) PERMUTED rows] init: argmax 0.3341 hung 0.3657 sk-argmax(T=2.0) 0.3799 maxP 0.176 (65s)
+[v init mice1 s4 in3: enc2=in w=(0.5,0.25,0.25) grid pos (+2.11,-0.52) ridge pos (+3.27,-1.04) PERMUTED rows] init: argmax 0.3886 hung 0.4345 sk-argmax(T=2.0) 0.4421 maxP 0.188 (188s)
+[v init mice1 s4 blind3: enc2=blind w=(0.5,0.25,0.25) grid pos (+3.00,-0.62) ridge pos (+3.27,-1.04) PERMUTED rows] init: argmax 0.3450 hung 0.3865 sk-argmax(T=2.0) 0.3872 maxP 0.176 (323s)
+[v init mice1 s4 blind2: enc2=blind w=(0.5,0.0,0.50) grid pos (+2.39,-0.37) ridge pos (+3.27,-1.04) PERMUTED rows] init: argmax 0.3268 hung 0.3595 sk-argmax(T=2.0) 0.3715 maxP 0.182 (453s)
+[v init mice1 s4 ridge: enc2=cf w=(0.0,0.0,1.00) grid pos (+1.30,+0.27) ridge pos (+3.27,-1.04) PERMUTED rows] init: argmax 0.2391 hung 0.2507 sk-argmax(T=2.0) 0.2697 maxP 0.176 (516s)
+[v init mice1 s4 blind1: enc2=blind w=(1.0,0.0,0.00) grid pos (+2.17,-0.44) ridge pos (+3.27,-1.04) PERMUTED rows] init: argmax 0.3326 hung 0.3508 sk-argmax(T=2.0) 0.3657 maxP 0.198 (614s)
+[v init mice1 s4 in1: enc2=in w=(1.0,0.0,0.00) grid pos (+1.59,-0.34) ridge pos (+3.27,-1.04) PERMUTED rows] init: argmax 0.4239 hung 0.4563 sk-argmax(T=2.0) 0.4745 maxP 0.224 (719s)
+[v init mice1 s4 cf1: enc2=cf w=(1.0,0.0,0.00) grid pos (+1.30,+0.27) ridge pos (+3.27,-1.04) PERMUTED rows] init: argmax 0.3333 hung 0.3483 sk-argmax(T=2.0) 0.3683 maxP 0.198 (774s)

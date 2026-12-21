@@ -1,0 +1,7 @@
+[evalp t2s_mice1_3_lf3.npz] T=1.0: NLL 3.101 sinkhorn-argmax acc 0.3923 mean maxP 0.565 (calibration gap +0.173)
+[evalp t2s_mice1_3_lf3.npz] T=1.5: NLL 2.685 sinkhorn-argmax acc 0.3963 mean maxP 0.448 (calibration gap +0.051)
+[evalp t2s_mice1_3_lf3.npz] T=2.0: NLL 2.660 sinkhorn-argmax acc 0.3923 mean maxP 0.357 (calibration gap -0.036)
+[evalp t2s_mice1_3_lf3.npz] T=3.0: NLL 2.957 sinkhorn-argmax acc 0.3916 mean maxP 0.234 (calibration gap -0.158)
+[evalp t2s_mice1_3_lf3.npz] T=4.0: NLL 3.357 sinkhorn-argmax acc 0.3799 mean maxP 0.160 (calibration gap -0.220)
+[evalp t2s_mice1_3_lf3.npz] T=6.0: NLL 4.085 sinkhorn-argmax acc 0.3643 mean maxP 0.082 (calibration gap -0.282)
+[evalp t2s_mice1_3_lf3.npz] NLL-best T=2.0 | hung: acc 0.3734 OCF300 53.19 | argmax: acc 0.3919 OCF300 54.12 | mbr: acc 0.3912 OCF300 55.49 | mbr_hung: acc 0.3781 OCF300 53.93 | rawargmax: acc 0.3785 OCF300 53.71

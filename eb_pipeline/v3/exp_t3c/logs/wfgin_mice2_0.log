@@ -1,0 +1,6 @@
+mice2 1 w4 gall,m5                top1 0.0986 top5 0.2671 top20 0.5014 nll 4.6154 @1.5 psk 0.0312 6s
+mice2 1 w4 o:gall,m5              top1 0.1019 top5 0.2751 top20 0.5044 nll 4.6060 @1.5 psk 0.0305 9s
+mice2 1 b5 gall,m5                top1 0.1099 top5 0.2791 top20 0.5175 nll 4.5456 @1.5 psk 0.0369 6s
+mice2 1 b5 o:gall,m5              top1 0.1092 top5 0.2842 top20 0.5284 nll 4.5322 @1.5 psk 0.0363 10s
+mice2 1 SET w4+b5 gall,m5                top1 0.1092 top5 0.2886 top20 0.5211 nll 4.5380 @1.5 psk 0.0346
+mice2 1 SET w4+b5 o:gall,m5              top1 0.1088 top5 0.2904 top20 0.5309 nll 4.5345 @1.5 psk 0.0339

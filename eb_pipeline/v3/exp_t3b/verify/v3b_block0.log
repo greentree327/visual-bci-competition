@@ -1,0 +1,4 @@
+mice1 2 rep 1 r1equiv_stack_w4b5               top1 0.1867 top5 0.4145 top20 0.6481 nll 4.0824 @1.5 psk 0.0745 148s
+mice1 2 rep 1 new_cnn1_w4b5                    top1 0.2096 top5 0.4403 top20 0.6641 nll 3.9911 @1.5 psk 0.0871 149s
+mice1 2 rep 1 new_cnn2_w4b5                    top1 0.2274 top5 0.4498 top20 0.6747 nll 3.9131 @1.5 psk 0.0953 150s
+mice1 2 rep 1 new_cnn2_6views(delivered cfg)   top1 0.2209 top5 0.4530 top20 0.6783 nll 3.9103 @1.5 psk 0.0957 151s

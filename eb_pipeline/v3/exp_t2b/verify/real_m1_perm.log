@@ -1,0 +1,5 @@
+[final mice1 s5] label-free target position (dx,dy) = (+0.53,+0.83); source positions [[-4.09, 1.04], [-1.09, 1.55], [3.35, -2.13], [1.83, -0.46]]
+      session-deviation weights (median over units): [-0.079  0.048 -0.085  0.022], mean |c| [0.112 0.129 0.119 0.128]
+[v real mice1 []] LL_init: max|diff| 8.524e+00 (LL scale sd 14.78); row-argmax equal 0.8774
+[v real mice1 []] LL: max|diff| 8.969e+00 (LL scale sd 20.34); row-argmax equal 0.8963
+[v real mice1] shift [0.535 0.834] vs saved [0.535 0.834] (794s)

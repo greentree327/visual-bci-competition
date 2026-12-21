@@ -1,0 +1,10 @@
+mice2 4 b5 EB-h (templates_h)       top1 0.0298 top5 0.0997 top20 0.2194 nll 6.4542 @1.5 psk 0.0068
+mice2 4 b5 pair=False (same model)   top1 0.0291 top5 0.1008 top20 0.2198 nll 6.4543 @1.5 psk 0.0068
+   pair scalars c_kl: [[1.0, 0.51, 0.94, 0.87], [0.51, 1.0, 1.27, 1.18], [0.94, 1.27, 1.0, 1.23], [0.87, 1.18, 1.23, 1.0]]
+mice2 4 b5 pair-specific c_kl        top1 0.0309 top5 0.0986 top20 0.2194 nll 6.4548 @1.5 psk 0.0069
+mice2 4 b5 pair-specific c_kl^0.5    top1 0.0302 top5 0.1001 top20 0.2202 nll 6.4543 @1.5 psk 0.0068
+mice2 1 b5 EB-h (templates_h)       top1 0.0404 top5 0.1146 top20 0.2485 nll 6.1554 @1.5 psk 0.0097
+mice2 1 b5 pair=False (same model)   top1 0.0400 top5 0.1139 top20 0.2478 nll 6.1550 @1.5 psk 0.0097
+   pair scalars c_kl: [[1.0, 0.51, 0.94, 0.87], [0.51, 1.0, 1.27, 1.18], [0.94, 1.27, 1.0, 1.23], [0.87, 1.18, 1.23, 1.0]]
+mice2 1 b5 pair-specific c_kl        top1 0.0418 top5 0.1124 top20 0.2478 nll 6.1581 @1.5 psk 0.0097
+mice2 1 b5 pair-specific c_kl^0.5    top1 0.0415 top5 0.1117 top20 0.2496 nll 6.1562 @1.5 psk 0.0097

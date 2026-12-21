@@ -1,0 +1,9 @@
+mice1 seed 0 fit A test B: corr same-session @0 0.225; cross-session @0 0.169 -> @best 0.180; own-session peak (should be 0,0): (+0.10,-0.00) (-0.03,-0.13) (-0.02,-0.17) (-0.15,-0.10)
+   positions (dx,dy) rel. mean: s1 (-3.35,+0.54) s2 (-1.16,+1.85) s3 (+2.95,-2.31) s4 (+1.56,-0.08)  max pairwise inconsistency 0.60px
+   test-char half 0: s1 (-3.30,+0.59) s2 (-1.25,+1.77) s3 (+2.99,-2.29) s4 (+1.57,-0.06)
+   test-char half 1: s1 (-3.41,+0.52) s2 (-1.05,+1.91) s3 (+2.89,-2.33) s4 (+1.57,-0.09)
+mice1 seed 0 fit B test A: corr same-session @0 0.219; cross-session @0 0.163 -> @best 0.175; own-session peak (should be 0,0): (-0.10,-0.03) (+0.10,+0.09) (+0.09,+0.12) (+0.21,+0.08)
+   positions (dx,dy) rel. mean: s1 (-3.40,+0.64) s2 (-1.17,+1.88) s3 (+2.98,-2.39) s4 (+1.59,-0.13)  max pairwise inconsistency 0.63px
+   test-char half 0: s1 (-3.42,+0.66) s2 (-1.14,+1.87) s3 (+2.98,-2.34) s4 (+1.58,-0.19)
+   test-char half 1: s1 (-3.37,+0.61) s2 (-1.16,+1.89) s3 (+2.95,-2.46) s4 (+1.58,-0.05)
+mice1 T1 block minus train block of the same session (dx,dy), Gabor KRR fitted on half the train chars: s1 (+3.67,-1.66) corr 0.348 vs @0 0.326 | s2 (+0.24,-1.25) corr 0.403 vs @0 0.397 | s3 (-0.58,-1.61) corr 0.403 vs @0 0.395 | s4 (+1.15,-1.84) corr 0.418 vs @0 0.406

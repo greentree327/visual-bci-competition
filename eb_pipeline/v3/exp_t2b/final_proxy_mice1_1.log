@@ -1,0 +1,3 @@
+[final mice1 s2] label-free target position (dx,dy) = (-1.02,+1.39); source positions [[-4.05, 1.39], [2.59, -1.38], [1.45, -0.01]]
+      session-deviation weights (median over units): [ 0.076 -0.046  0.13 ], mean |c| [0.147 0.142 0.209]
+[final proxy mice1 s2 wcnn2=0.5 wcnn=0.25] init top1 0.3497 | top1/round [0.3497, 0.3905, 0.4021, 0.4054, 0.4043, 0.4036, 0.4025, 0.4025, 0.4014, 0.4014, 0.4021] | hungarian 0.4108 sinkhorn-argmax(T=2.0) 0.4312 mean maxP 0.394 (701s)

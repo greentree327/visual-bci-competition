@@ -1,0 +1,2 @@
+/home/user/work/exp_t3b rows 2802 top1 0.402 top5 0.772 top20 0.956 assign-agree 0.384 | mice1 top1 0.388 mice2 top1 0.453 | mean maxp mice1 0.0679 mice2 0.0224
+/home/user/work/exp_t3c rows 2802 top1 0.445 top5 0.827 top20 0.977 assign-agree 0.434 | mice1 top1 0.436 mice2 top1 0.481 | mean maxp mice1 0.0735 mice2 0.0231

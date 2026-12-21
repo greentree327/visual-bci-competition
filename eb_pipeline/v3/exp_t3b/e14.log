@@ -1,0 +1,124 @@
+mice1 1 ck_w4 top1 0.1339 top5 0.3195 top20 0.5575 nll 4.4194 @1.5 psk 0.0517
+mice1 1 ck_ens1 top1 0.1339 top5 0.3195 top20 0.5575 nll 4.4194 @1.5 psk 0.0517
+mice1 1 k_w4_2748 top1 0.0477 top5 0.1481 top20 0.2875 nll 6.0773 @1.5 psk 0.0130
+mice1 1 k_ens1_2748 top1 0.0477 top5 0.1481 top20 0.2875 nll 6.0773 @1.5 psk 0.0130
+mice1 1 ck_b5 top1 0.1390 top5 0.3351 top20 0.5840 nll 4.3648 @1.5 psk 0.0612
+mice1 1 ck_ens2 top1 0.1492 top5 0.3446 top20 0.5906 nll 4.3045 @1.5 psk 0.0581
+mice1 1 k_b5_2748 top1 0.0531 top5 0.1514 top20 0.2988 nll 6.0405 @1.5 psk 0.0164
+mice1 1 k_ens2_2748 top1 0.0568 top5 0.1590 top20 0.3159 nll 5.9518 @1.5 psk 0.0151
+mice1 1 ck_c6 top1 0.1365 top5 0.3311 top20 0.5655 nll 4.4137 @1.6 psk 0.0605
+mice1 1 ck_ens3 top1 0.1488 top5 0.3446 top20 0.5895 nll 4.2943 @1.5 psk 0.0599
+mice1 1 k_c6_2748 top1 0.0477 top5 0.1408 top20 0.2889 nll 6.0972 @2 psk 0.0163
+mice1 1 k_ens3_2748 top1 0.0546 top5 0.1579 top20 0.3126 nll 5.9476 @1.5 psk 0.0158
+mice1 1 ck_c3 top1 0.1412 top5 0.3337 top20 0.5775 nll 4.3476 @1.5 psk 0.0536
+mice1 1 ck_ens4 top1 0.1499 top5 0.3504 top20 0.5946 nll 4.2783 @1.5 psk 0.0590
+mice1 1 k_c3_2748 top1 0.0531 top5 0.1488 top20 0.2977 nll 5.9863 @1.5 psk 0.0142
+mice1 1 k_ens4_2748 top1 0.0564 top5 0.1630 top20 0.3151 nll 5.9215 @1.5 psk 0.0156
+mice1 1 ck_s5 top1 0.1383 top5 0.3319 top20 0.5782 nll 4.3928 @1.5 psk 0.0601
+mice1 1 ck_ens5 top1 0.1528 top5 0.3512 top20 0.5964 nll 4.2738 @1.5 psk 0.0597
+mice1 1 k_s5_2748 top1 0.0491 top5 0.1488 top20 0.2864 nll 6.0739 @1.5 psk 0.0158
+mice1 1 k_ens5_2748 top1 0.0582 top5 0.1598 top20 0.3159 nll 5.9182 @1.5 psk 0.0158
+mice1 1 ck_e4 top1 0.1372 top5 0.3381 top20 0.5790 nll 4.3685 @1.5 psk 0.0555
+mice1 1 ck_ens6 top1 0.1539 top5 0.3486 top20 0.6011 nll 4.2672 @1.5 psk 0.0595
+mice1 1 k_e4_2748 top1 0.0524 top5 0.1492 top20 0.2966 nll 6.0276 @1.5 psk 0.0144
+mice1 1 k_ens6_2748 top1 0.0600 top5 0.1612 top20 0.3184 nll 5.9097 @1.5 psk 0.0158
+time 356.7619581222534
+mice1 4 ck_w4 top1 0.1718 top5 0.3784 top20 0.6128 nll 4.2441 @1.5 psk 0.0646
+mice1 4 ck_ens1 top1 0.1718 top5 0.3784 top20 0.6128 nll 4.2441 @1.5 psk 0.0646
+mice1 4 k_w4_2748 top1 0.0644 top5 0.1736 top20 0.3304 nll 5.9142 @1.5 psk 0.0173
+mice1 4 k_ens1_2748 top1 0.0644 top5 0.1736 top20 0.3304 nll 5.9142 @1.5 psk 0.0173
+mice1 4 ck_b5 top1 0.1670 top5 0.3908 top20 0.6237 nll 4.2340 @1.5 psk 0.0699
+mice1 4 ck_ens2 top1 0.1750 top5 0.4057 top20 0.6375 nll 4.1681 @1.5 psk 0.0691
+mice1 4 k_b5_2748 top1 0.0630 top5 0.1674 top20 0.3377 nll 5.9231 @1.5 psk 0.0199
+mice1 4 k_ens2_2748 top1 0.0688 top5 0.1889 top20 0.3493 nll 5.8231 @1.5 psk 0.0193
+mice1 4 ck_c6 top1 0.1667 top5 0.3788 top20 0.6161 nll 4.2712 @1.6 psk 0.0729
+mice1 4 ck_ens3 top1 0.1765 top5 0.4079 top20 0.6354 nll 4.1622 @1.5 psk 0.0714
+mice1 4 k_c6_2748 top1 0.0546 top5 0.1652 top20 0.3337 nll 5.9634 @2 psk 0.0211
+mice1 4 k_ens3_2748 top1 0.0713 top5 0.1914 top20 0.3533 nll 5.8189 @1.5 psk 0.0202
+mice1 4 ck_c3 top1 0.1707 top5 0.3948 top20 0.6223 nll 4.2231 @1.5 psk 0.0639
+mice1 4 ck_ens4 top1 0.1809 top5 0.4137 top20 0.6368 nll 4.1539 @1.5 psk 0.0701
+mice1 4 k_c3_2748 top1 0.0655 top5 0.1838 top20 0.3504 nll 5.8629 @1.5 psk 0.0180
+mice1 4 k_ens4_2748 top1 0.0702 top5 0.1889 top20 0.3588 nll 5.7984 @1.5 psk 0.0199
+mice1 4 ck_s5 top1 0.1652 top5 0.3854 top20 0.6117 nll 4.2603 @1.5 psk 0.0706
+mice1 4 ck_ens5 top1 0.1765 top5 0.4141 top20 0.6397 nll 4.1527 @1.5 psk 0.0706
+mice1 4 k_s5_2748 top1 0.0651 top5 0.1714 top20 0.3282 nll 5.9413 @1.5 psk 0.0202
+mice1 4 k_ens5_2748 top1 0.0706 top5 0.1969 top20 0.3606 nll 5.7964 @1.5 psk 0.0201
+mice1 4 ck_e4 top1 0.1685 top5 0.3835 top20 0.6135 nll 4.2517 @1.5 psk 0.0657
+mice1 4 ck_ens6 top1 0.1790 top5 0.4130 top20 0.6412 nll 4.1514 @1.5 psk 0.0702
+mice1 4 k_e4_2748 top1 0.0673 top5 0.1776 top20 0.3417 nll 5.9111 @1.5 psk 0.0185
+mice1 4 k_ens6_2748 top1 0.0728 top5 0.1969 top20 0.3668 nll 5.7919 @1.5 psk 0.0200
+time 363.7350776195526
+mice2 1 ck_w4 top1 0.0892 top5 0.2376 top20 0.4600 nll 4.7364 @1.5 psk 0.0260
+mice2 1 ck_ens1 top1 0.0892 top5 0.2376 top20 0.4600 nll 4.7364 @1.5 psk 0.0260
+mice2 1 k_w4_2748 top1 0.0298 top5 0.0870 top20 0.2074 nll 6.3867 @1.5 psk 0.0062
+mice2 1 k_ens1_2748 top1 0.0298 top5 0.0870 top20 0.2074 nll 6.3867 @1.5 psk 0.0062
+mice2 1 ck_b5 top1 0.0913 top5 0.2445 top20 0.4763 nll 4.6884 @1.5 psk 0.0302
+mice2 1 ck_ens2 top1 0.0968 top5 0.2507 top20 0.4865 nll 4.6611 @1.5 psk 0.0286
+mice2 1 k_b5_2748 top1 0.0338 top5 0.0975 top20 0.2092 nll 6.3503 @1.5 psk 0.0073
+mice2 1 k_ens2_2748 top1 0.0338 top5 0.0997 top20 0.2242 nll 6.3044 @1.5 psk 0.0069
+mice2 1 ck_c6 top1 0.0895 top5 0.2431 top20 0.4796 nll 4.6724 @1.5 psk 0.0308
+mice2 1 ck_ens3 top1 0.0983 top5 0.2562 top20 0.4880 nll 4.6377 @1.5 psk 0.0296
+mice2 1 k_c6_2748 top1 0.0298 top5 0.0950 top20 0.2063 nll 6.3422 @1.5 psk 0.0075
+mice2 1 k_ens3_2748 top1 0.0353 top5 0.1015 top20 0.2271 nll 6.2824 @1.5 psk 0.0071
+mice2 1 ck_c3 top1 0.0837 top5 0.2420 top20 0.4654 nll 4.7253 @1.5 psk 0.0268
+mice2 1 ck_ens4 top1 0.0986 top5 0.2573 top20 0.4891 nll 4.6416 @1.5 psk 0.0291
+mice2 1 k_c3_2748 top1 0.0302 top5 0.0862 top20 0.2114 nll 6.3664 @1.5 psk 0.0065
+mice2 1 k_ens4_2748 top1 0.0368 top5 0.1048 top20 0.2216 nll 6.2808 @1.5 psk 0.0070
+mice2 1 ck_s5 top1 0.0910 top5 0.2434 top20 0.4771 nll 4.6957 @1.5 psk 0.0294
+mice2 1 ck_ens5 top1 0.1001 top5 0.2580 top20 0.4960 nll 4.6363 @1.5 psk 0.0293
+mice2 1 k_s5_2748 top1 0.0320 top5 0.0946 top20 0.2132 nll 6.3547 @1.5 psk 0.0075
+mice2 1 k_ens5_2748 top1 0.0360 top5 0.1077 top20 0.2260 nll 6.2752 @1.5 psk 0.0071
+mice2 1 ck_e4 top1 0.0866 top5 0.2489 top20 0.4803 nll 4.6896 @1.5 psk 0.0281
+mice2 1 ck_ens6 top1 0.1001 top5 0.2591 top20 0.4967 nll 4.6330 @1.5 psk 0.0292
+mice2 1 k_e4_2748 top1 0.0302 top5 0.0902 top20 0.2136 nll 6.3331 @1.5 psk 0.0068
+mice2 1 k_ens6_2748 top1 0.0357 top5 0.1063 top20 0.2267 nll 6.2693 @1.5 psk 0.0071
+time 295.74709963798523
+mice2 4 ck_w4 top1 0.0844 top5 0.2187 top20 0.4269 nll 4.9755 @1.3 psk 0.0197
+mice2 4 ck_ens1 top1 0.0844 top5 0.2187 top20 0.4269 nll 4.9755 @1.3 psk 0.0197
+mice2 4 k_w4_2748 top1 0.0237 top5 0.0779 top20 0.1892 nll 6.6233 @1.5 psk 0.0047
+mice2 4 k_ens1_2748 top1 0.0237 top5 0.0779 top20 0.1892 nll 6.6233 @1.5 psk 0.0047
+mice2 4 ck_b5 top1 0.0761 top5 0.2191 top20 0.4385 nll 4.9118 @1.5 psk 0.0234
+mice2 4 ck_ens2 top1 0.0866 top5 0.2427 top20 0.4451 nll 4.8743 @1.1 psk 0.0219
+mice2 4 k_b5_2748 top1 0.0211 top5 0.0852 top20 0.1929 nll 6.5526 @1.5 psk 0.0059
+mice2 4 k_ens2_2748 top1 0.0280 top5 0.0902 top20 0.2140 nll 6.5272 @1 psk 0.0054
+mice2 4 ck_c6 top1 0.0822 top5 0.2264 top20 0.4363 nll 4.9099 @1.5 psk 0.0247
+mice2 4 ck_ens3 top1 0.0935 top5 0.2431 top20 0.4480 nll 4.8575 @1.3 psk 0.0230
+mice2 4 k_c6_2748 top1 0.0273 top5 0.0822 top20 0.1994 nll 6.5532 @1.5 psk 0.0066
+mice2 4 k_ens3_2748 top1 0.0273 top5 0.0950 top20 0.2165 nll 6.5072 @1.5 psk 0.0059
+mice2 4 ck_c3 top1 0.0815 top5 0.2202 top20 0.4331 nll 4.9522 @1.1 psk 0.0199
+mice2 4 ck_ens4 top1 0.0957 top5 0.2431 top20 0.4523 nll 4.8492 @1.0 psk 0.0224
+mice2 4 k_c3_2748 top1 0.0266 top5 0.0881 top20 0.2005 nll 6.5956 @1.5 psk 0.0050
+mice2 4 k_ens4_2748 top1 0.0302 top5 0.0979 top20 0.2169 nll 6.4939 @1 psk 0.0057
+mice2 4 ck_s5 top1 0.0812 top5 0.2271 top20 0.4341 nll 4.9281 @1.5 psk 0.0233
+mice2 4 ck_ens5 top1 0.0913 top5 0.2427 top20 0.4516 nll 4.8437 @1.0 psk 0.0227
+mice2 4 k_s5_2748 top1 0.0226 top5 0.0866 top20 0.2038 nll 6.5645 @1.5 psk 0.0058
+mice2 4 k_ens5_2748 top1 0.0291 top5 0.0972 top20 0.2223 nll 6.4867 @1 psk 0.0057
+mice2 4 ck_e4 top1 0.0786 top5 0.2158 top20 0.4298 nll 4.9503 @1.4 psk 0.0213
+mice2 4 ck_ens6 top1 0.0928 top5 0.2427 top20 0.4538 nll 4.8388 @1.0 psk 0.0226
+mice2 4 k_e4_2748 top1 0.0233 top5 0.0844 top20 0.1932 nll 6.5895 @1.5 psk 0.0054
+mice2 4 k_ens6_2748 top1 0.0277 top5 0.0953 top20 0.2216 nll 6.4797 @1 psk 0.0057
+time 228.30011463165283
+MEAN ck_w4 top1 0.1198 top5 0.2886 top20 0.5143 nll 4.5939 @1.45 psk 0.0405
+MEAN ck_ens1 top1 0.1198 top5 0.2886 top20 0.5143 nll 4.5939 @1.45 psk 0.0405
+MEAN k_w4_2748 top1 0.0414 top5 0.1216 top20 0.2536 nll 6.2504 @1.5 psk 0.0103
+MEAN k_ens1_2748 top1 0.0414 top5 0.1216 top20 0.2536 nll 6.2504 @1.5 psk 0.0103
+MEAN ck_b5 top1 0.1184 top5 0.2974 top20 0.5307 nll 4.5497 @1.5 psk 0.0462
+MEAN ck_ens2 top1 0.1269 top5 0.3109 top20 0.5399 nll 4.5020 @1.4 psk 0.0444
+MEAN k_b5_2748 top1 0.0428 top5 0.1254 top20 0.2596 nll 6.2166 @1.5 psk 0.0124
+MEAN k_ens2_2748 top1 0.0469 top5 0.1345 top20 0.2758 nll 6.1516 @1.375 psk 0.0117
+MEAN ck_c6 top1 0.1187 top5 0.2948 top20 0.5244 nll 4.5668 @1.55 psk 0.0472
+MEAN ck_ens3 top1 0.1293 top5 0.3129 top20 0.5402 nll 4.4879 @1.45 psk 0.0460
+MEAN k_c6_2748 top1 0.0398 top5 0.1208 top20 0.2571 nll 6.2390 @1.75 psk 0.0129
+MEAN k_ens3_2748 top1 0.0471 top5 0.1365 top20 0.2774 nll 6.1390 @1.5 psk 0.0123
+MEAN ck_c3 top1 0.1193 top5 0.2977 top20 0.5246 nll 4.5620 @1.4 psk 0.0411
+MEAN ck_ens4 top1 0.1313 top5 0.3161 top20 0.5432 nll 4.4808 @1.375 psk 0.0451
+MEAN k_c3_2748 top1 0.0439 top5 0.1267 top20 0.2650 nll 6.2028 @1.5 psk 0.0109
+MEAN k_ens4_2748 top1 0.0484 top5 0.1386 top20 0.2781 nll 6.1237 @1.375 psk 0.0120
+MEAN ck_s5 top1 0.1189 top5 0.2969 top20 0.5253 nll 4.5692 @1.5 psk 0.0458
+MEAN ck_ens5 top1 0.1302 top5 0.3165 top20 0.5459 nll 4.4766 @1.375 psk 0.0456
+MEAN k_s5_2748 top1 0.0422 top5 0.1254 top20 0.2579 nll 6.2336 @1.5 psk 0.0123
+MEAN k_ens5_2748 top1 0.0485 top5 0.1404 top20 0.2812 nll 6.1191 @1.375 psk 0.0122
+MEAN ck_e4 top1 0.1177 top5 0.2966 top20 0.5256 nll 4.5650 @1.475 psk 0.0426
+MEAN ck_ens6 top1 0.1315 top5 0.3159 top20 0.5482 nll 4.4726 @1.375 psk 0.0454
+MEAN k_e4_2748 top1 0.0433 top5 0.1254 top20 0.2613 nll 6.2153 @1.5 psk 0.0113
+MEAN k_ens6_2748 top1 0.0490 top5 0.1399 top20 0.2834 nll 6.1127 @1.375 psk 0.0122

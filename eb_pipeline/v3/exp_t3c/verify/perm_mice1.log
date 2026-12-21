@@ -1,0 +1,2 @@
+mice1 3 permuted-rows LL vs delivered LL[perm]: max abs diff 0.000e+00 ; vs delivered LL unpermuted (should be large) 1.687e+02
+mice1 3 mbr_hung(permuted) == delivered assign[perm]: 1.0000 ; == delivered assign unpermuted (chance): 0.0004 ; frac perm fixed points 0.0004

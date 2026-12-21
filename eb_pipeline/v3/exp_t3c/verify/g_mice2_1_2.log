@@ -1,0 +1,6 @@
+mice2 2 rep 2 LL done 67s
+mice2 2 rep 2 B top1 0.0953 nll(T1.5) 4.8595 true-post 0.0240 | acc mbr_hung 0.0873 argmax 0.1015
+mice2 2 rep 2 C top1 0.1008 nll(T1.5) 4.7884 true-post 0.0265 | acc mbr_hung 0.0979 argmax 0.1128
+mice2 2 rep 2 mbr_hung  official(600) B(t3b) 21.75+-0.98  C(t3c) 23.78+-1.08  paired C-B +2.03 +- 0.77 | assign agree B/C all rows 0.494
+mice2 2 rep 2 argmax    official(600) B(t3b) 23.35+-1.08  C(t3c) 24.18+-1.12  paired C-B +0.83 +- 0.75 | assign agree B/C all rows 0.606
+mice2 2 rep 2 wrong-truth control acc 0.0011 (chance within fold 0.0018)

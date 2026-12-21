@@ -1,0 +1,11 @@
+mice1 all models ['all_a48_s0', 'all_a48_s100', 'all_a48_s2', 'all_b64_s0', 'all_b64_s1']
+ mice1 learned session transforms rel. to mean of active: [[-3.5399999618530273, 0.4300000071525574, -0.09000000357627869], [-1.100000023841858, 1.7899999618530273, -0.0], [3.059999942779541, -2.2699999809265137, 0.05000000074505806], [1.5800000429153442, 0.03999999910593033, 0.03999999910593033]]
+ fixed delta (from an earlier fit, see README) [0.0, 1.625, 0.029999999329447746]
+ mice1 grid dy -3 39s
+ mice1 grid dy -2 78s
+ mice1 grid dy -1 120s
+ mice1 grid dy 0 169s
+ mice1 grid dy 1 249s
+ mice1 grid dy 2 332s
+ mice1 grid dy 3 411s
+done

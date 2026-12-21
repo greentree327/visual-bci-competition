@@ -1,0 +1,14 @@
+[e2 mice1 s4 in1] delta [2.25, -0.25, 0.04] mean G 0.047
+   gain only round 0: top1 0.3402
+   gain only round 1: top1 0.3384
+   gain only round 2: top1 0.3410
+   gain only round 3: top1 0.3410
+   gain only round 4: top1 0.3410
+   gain only round 5: top1 0.3410
+   gain only round 6: top1 0.3410
+[e2 mice1 in1 st] gain only: hist [0.3402, 0.3384, 0.341, 0.341, 0.341, 0.341, 0.341] | top1 0.3410 sk1.0 0.3836 nll1.0 3.0221 sk1.5 0.3857 nll1.5 2.7455 sk2.0 0.3810 nll2.0 2.8089 sk3.0 0.3712 nll3.0 3.2005 (374s)
+   gain + A(devs,res) round 0: top1 0.3402
+   gain + A(devs,res) round 1: top1 0.2948
+   gain + A(devs,res) round 2: top1 0.3206
+   gain + A(devs,res) round 3: top1 0.3104
+   gain + A(devs,res) round 4: top1 0.3130

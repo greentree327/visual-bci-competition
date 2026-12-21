@@ -1,0 +1,9 @@
+pLL_mice1_3_i-r3_0-r3e60_1-r3_2-enc3-rep3_a48_0-enc3-rep3_b6 hung         acc_all 0.0873 official(400) 26.00+-1.26 wrong-row mean 18.91 est 25.99 | true-post mean 0.0268
+pLL_mice1_3_i-r3_0-r3e60_1-r3_2-enc3-rep3_a48_0-enc3-rep3_b6 argmax1.5    acc_all 0.0910 official(400) 25.25+-1.27 wrong-row mean 18.08 est 25.53 | true-post mean 0.0268
+pLL_mice1_3_i-r3_0-r3e60_1-r3_2-enc3-rep3_a48_0-enc3-rep3_b6 mbr_hung1.5  acc_all 0.0844 official(400) 24.61+-1.18 wrong-row mean 18.50 est 25.38 | true-post mean 0.0268
+pLL_mice1_3_k_v6.npy hung         acc_all 0.0655 official(400) 21.67+-1.04 wrong-row mean 17.11 est 22.54 | true-post mean 0.0187
+pLL_mice1_3_k_v6.npy argmax1.5    acc_all 0.0706 official(400) 21.55+-0.99 wrong-row mean 17.42 est 23.25 | true-post mean 0.0187
+pLL_mice1_3_k_v6.npy mbr_hung1.5  acc_all 0.0666 official(400) 22.18+-0.99 wrong-row mean 18.30 est 23.74 | true-post mean 0.0187
+paired A-B hung +4.33 +- 1.19
+paired A-B argmax1.5 +3.69 +- 1.05
+paired A-B mbr_hung1.5 +2.44 +- 1.09

@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/home/user/work/exp_t2c/comb.py", line 3, in <module>
+    m, tag = sys.argv[1], sys.argv[2]; a = np.load(D_ + f"proxy_{m}_s4_{tag}.npz"); b = np.load(D_ + f"proxy_{m}_s4_{tag}_w4.npz"); truth = a["truth"]; assert (truth == b["truth"]).all()
+                                                                                        ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 471, in load
+    ret = NpzFile(fid, own_fid=own_fid, allow_pickle=allow_pickle,
+                  pickle_kwargs=pickle_kwargs,
+                  max_header_size=max_header_size)
+  File "/usr/local/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 197, in __init__
+    _zip = zipfile_factory(fid)
+  File "/usr/local/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/zipfile/__init__.py", line 1432, in __init__
+    self._RealGetContents()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/zipfile/__init__.py", line 1499, in _RealGetContents
+    raise BadZipFile("File is not a zip file")
+zipfile.BadZipFile: File is not a zip file

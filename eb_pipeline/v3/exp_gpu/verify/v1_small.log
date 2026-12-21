@@ -1,0 +1,115 @@
+== pred mice1 ['b5_cnn2_cand', 'b5_cnn2_candT1', 'b5_cnn2_cf', 'b5_cnn2_cf_a48', 'b5_cnn2_cf_b64', 'b5_edges', 'b5_mu', 'b5_offset', 'b5_sd', 'b5_stack2_cand', 'b5_stack2_cf', 'blend_krr', 'folds', 'models', 'th_sessions', 'w4_cnn2_cand', 'w4_cnn2_candT1', 'w4_cnn2_cf', 'w4_cnn2_cf_a48', 'w4_cnn2_cf_b64', 'w4_edges', 'w4_mu', 'w4_offset', 'w4_sd', 'w4_stack2_cand', 'w4_stack2_cf']
+OK  folds int64 (2748,) finite=True 
+OK  models <U12 (40,) finite=True 
+OK  blend_krr float64 () finite=True 0.1
+OK  th_sessions float32 (4, 3) finite=True [[-3.5139012336730957, 0.4094810485839844, -0.2241174280643463], [-0.9657870531082153, 1.906343698501587, -0.12292780727148056], [3.587141752243042, -2.334629774093628, -0.07955910265445709], [1.9165599346160889, 0.1179751604795456, -0.08220118284225464]]
+OK  b5_cnn2_cf float32 (4, 2748, 670) finite=True absmax=6.301 sd=0.141
+OK  b5_cnn2_cf_a48 float16 (4, 2748, 670) finite=True absmax=6.266 sd=0.143
+OK  b5_cnn2_cf_b64 float16 (4, 2748, 670) finite=True absmax=6.340 sd=0.141
+OK  b5_cnn2_cand float32 (4, 340, 670) finite=True absmax=4.137 sd=0.163
+OK  b5_cnn2_candT1 float32 (4, 340, 670) finite=True absmax=3.969 sd=0.189
+OK  b5_stack2_cf float32 (4, 2748, 670) finite=True absmax=5.904 sd=0.139
+OK  b5_stack2_cand float32 (4, 340, 670) finite=True absmax=3.894 sd=0.162
+OK  b5_mu float32 (4, 670) finite=True absmax=1.974 sd=0.233
+OK  b5_sd float32 (4, 670) finite=True absmax=0.657 sd=0.124
+OK  b5_edges int64 (6,) finite=True [8, 16, 25, 33, 42, 50]
+OK  b5_offset float64 () finite=True 0.375
+OK  w4_cnn2_cf float32 (4, 2748, 536) finite=True absmax=6.426 sd=0.149
+OK  w4_cnn2_cf_a48 float16 (4, 2748, 536) finite=True absmax=6.387 sd=0.150
+OK  w4_cnn2_cf_b64 float16 (4, 2748, 536) finite=True absmax=6.469 sd=0.149
+OK  w4_cnn2_cand float32 (4, 340, 536) finite=True absmax=4.191 sd=0.172
+OK  w4_cnn2_candT1 float32 (4, 340, 536) finite=True absmax=4.051 sd=0.200
+OK  w4_stack2_cf float32 (4, 2748, 536) finite=True absmax=6.004 sd=0.147
+OK  w4_stack2_cand float32 (4, 340, 536) finite=True absmax=3.941 sd=0.170
+OK  w4_mu float32 (4, 536) finite=True absmax=2.019 sd=0.393
+OK  w4_sd float32 (4, 536) finite=True absmax=0.845 sd=0.164
+OK  w4_edges int64 (5,) finite=True [9, 19, 29, 39, 50]
+BAD w4_offset float64 () finite=True 0.0
+== pred mice2 ['b5_cnn2_cand', 'b5_cnn2_candT1', 'b5_cnn2_cf', 'b5_cnn2_cf_a48', 'b5_cnn2_cf_b64', 'b5_edges', 'b5_mu', 'b5_offset', 'b5_sd', 'b5_stack2_cand', 'b5_stack2_cf', 'blend_krr', 'folds', 'models', 'th_sessions', 'w4_cnn2_cand', 'w4_cnn2_candT1', 'w4_cnn2_cf', 'w4_cnn2_cf_a48', 'w4_cnn2_cf_b64', 'w4_edges', 'w4_mu', 'w4_offset', 'w4_sd', 'w4_stack2_cand', 'w4_stack2_cf']
+OK  folds int64 (2748,) finite=True 
+OK  models <U12 (40,) finite=True 
+OK  blend_krr float64 () finite=True 0.1
+OK  th_sessions float32 (4, 3) finite=True [[0.9975805282592773, -2.1757400035858154, -0.11564193665981293], [-1.4716575145721436, 2.934957504272461, -0.062933050096035], [0.3590697646141052, -0.10312341153621674, -0.10413622856140137], [-0.3370082974433899, 0.4130994379520416, -0.06733108311891556]]
+OK  b5_cnn2_cf float32 (4, 2748, 390) finite=True absmax=4.641 sd=0.145
+OK  b5_cnn2_cf_a48 float16 (4, 2748, 390) finite=True absmax=5.035 sd=0.146
+OK  b5_cnn2_cf_b64 float16 (4, 2748, 390) finite=True absmax=4.246 sd=0.145
+OK  b5_cnn2_cand float32 (4, 340, 390) finite=True absmax=4.258 sd=0.188
+OK  b5_cnn2_candT1 float32 (4, 340, 390) finite=True absmax=4.105 sd=0.201
+OK  b5_stack2_cf float32 (4, 2748, 390) finite=True absmax=4.361 sd=0.143
+OK  b5_stack2_cand float32 (4, 340, 390) finite=True absmax=4.072 sd=0.186
+OK  b5_mu float32 (4, 390) finite=True absmax=3.106 sd=0.293
+OK  b5_sd float32 (4, 390) finite=True absmax=1.260 sd=0.135
+OK  b5_edges int64 (6,) finite=True [8, 16, 25, 33, 42, 50]
+OK  b5_offset float64 () finite=True 0.375
+OK  w4_cnn2_cf float32 (4, 2748, 312) finite=True absmax=3.727 sd=0.151
+OK  w4_cnn2_cf_a48 float16 (4, 2748, 312) finite=True absmax=3.920 sd=0.153
+OK  w4_cnn2_cf_b64 float16 (4, 2748, 312) finite=True absmax=3.533 sd=0.151
+OK  w4_cnn2_cand float32 (4, 340, 312) finite=True absmax=3.559 sd=0.196
+OK  w4_cnn2_candT1 float32 (4, 340, 312) finite=True absmax=3.381 sd=0.209
+OK  w4_stack2_cf float32 (4, 2748, 312) finite=True absmax=3.487 sd=0.150
+OK  w4_stack2_cand float32 (4, 340, 312) finite=True absmax=3.368 sd=0.194
+OK  w4_mu float32 (4, 312) finite=True absmax=3.300 sd=0.447
+OK  w4_sd float32 (4, 312) finite=True absmax=1.558 sd=0.158
+OK  w4_edges int64 (5,) finite=True [9, 19, 29, 39, 50]
+BAD w4_offset float64 () finite=True 0.0
+== in mice1 ['b5_cand', 'b5_candT1', 'b5_in', 'b5_in_a48', 'b5_in_b64', 'models', 'nmodels', 'th_sessions', 'w4_cand', 'w4_candT1', 'w4_in', 'w4_in_a48', 'w4_in_b64']
+OK  models <U14 (20,) finite=True 
+OK  nmodels int64 () finite=True 20
+OK  th_sessions float32 (4, 3) finite=True [[-3.586894989013672, 0.28299111127853394, -0.21890342235565186], [-0.7345108389854431, 1.772160530090332, -0.1268700510263443], [3.979468822479248, -2.513972520828247, -0.08671049028635025], [2.2564804553985596, -0.07706042379140854, -0.09110614657402039]]
+OK  b5_in float32 (4, 2748, 670) finite=True absmax=6.094 sd=0.143
+OK  b5_in_a48 float16 (4, 2748, 670) finite=True absmax=6.105 sd=0.144
+OK  b5_in_b64 float16 (4, 2748, 670) finite=True absmax=6.078 sd=0.143
+OK  b5_cand float32 (4, 340, 670) finite=True absmax=4.113 sd=0.164
+OK  b5_candT1 float32 (4, 340, 670) finite=True absmax=3.893 sd=0.190
+OK  w4_in float32 (4, 2748, 536) finite=True absmax=6.219 sd=0.151
+OK  w4_in_a48 float16 (4, 2748, 536) finite=True absmax=6.230 sd=0.152
+OK  w4_in_b64 float16 (4, 2748, 536) finite=True absmax=6.207 sd=0.151
+OK  w4_cand float32 (4, 340, 536) finite=True absmax=4.137 sd=0.173
+OK  w4_candT1 float32 (4, 340, 536) finite=True absmax=3.943 sd=0.201
+== in mice2 ['b5_cand', 'b5_candT1', 'b5_in', 'b5_in_a48', 'b5_in_b64', 'models', 'nmodels', 'th_sessions', 'w4_cand', 'w4_candT1', 'w4_in', 'w4_in_a48', 'w4_in_b64']
+OK  models <U14 (20,) finite=True 
+OK  nmodels int64 () finite=True 20
+OK  th_sessions float32 (4, 3) finite=True [[1.1265857219696045, -2.0857315063476562, -0.1573847532272339], [-1.6952178478240967, 2.9880309104919434, -0.09492801129817963], [0.35589301586151123, 0.05288878083229065, -0.14435863494873047], [-0.4194786548614502, 0.46772223711013794, -0.09872384369373322]]
+OK  b5_in float32 (4, 2748, 390) finite=True absmax=4.641 sd=0.146
+OK  b5_in_a48 float16 (4, 2748, 390) finite=True absmax=4.680 sd=0.147
+OK  b5_in_b64 float16 (4, 2748, 390) finite=True absmax=4.598 sd=0.146
+OK  b5_cand float32 (4, 340, 390) finite=True absmax=4.254 sd=0.189
+OK  b5_candT1 float32 (4, 340, 390) finite=True absmax=4.043 sd=0.202
+OK  w4_in float32 (4, 2748, 312) finite=True absmax=3.664 sd=0.153
+OK  w4_in_a48 float16 (4, 2748, 312) finite=True absmax=3.676 sd=0.154
+OK  w4_in_b64 float16 (4, 2748, 312) finite=True absmax=3.652 sd=0.153
+OK  w4_cand float32 (4, 340, 312) finite=True absmax=3.480 sd=0.196
+OK  w4_candT1 float32 (4, 340, 312) finite=True absmax=3.260 sd=0.210
+== rep3blind mice1 ['b5_in', 'b5_in_a48', 'b5_in_b64', 'heldout_repeat', 'horep_fev_b5', 'models', 'nmodels', 'th_sessions', 'w4_in', 'w4_in_a48', 'w4_in_b64']
+OK  models <U15 (8,) finite=True ['rep3_a48_f-1_s0', 'rep3_a48_f-1_s1', 'rep3_a48_f-1_s2', 'rep3_a48_f-1_s3', 'rep3_b64_f-1_s0', 'rep3_b64_f-1_s1', 'rep3_b64_f-1_s2', 'rep3_b64_f-1_s3']
+OK  nmodels int64 () finite=True 8
+OK  heldout_repeat int64 () finite=True 3
+OK  horep_fev_b5 float32 (4,) finite=True [0.9493515491485596, 0.9859806299209595, 0.27941834926605225, 0.7206926345825195]
+OK  th_sessions float32 (4, 3) finite=True [[-3.5586934089660645, 0.15813538432121277, -0.23842287063598633], [-0.9809247851371765, 1.6830989122390747, -0.13718649744987488], [3.6528749465942383, -2.5503909587860107, -0.0952833890914917], [1.957454800605774, -0.20586858689785004, -0.0985419973731041]]
+OK  b5_in float32 (4, 2748, 670) finite=True absmax=6.070 sd=0.144
+OK  b5_in_a48 float16 (4, 2748, 670) finite=True absmax=6.125 sd=0.145
+OK  b5_in_b64 float16 (4, 2748, 670) finite=True absmax=6.012 sd=0.144
+OK  w4_in float32 (4, 2748, 536) finite=True absmax=6.129 sd=0.152
+OK  w4_in_a48 float16 (4, 2748, 536) finite=True absmax=6.191 sd=0.153
+OK  w4_in_b64 float16 (4, 2748, 536) finite=True absmax=6.062 sd=0.152
+== rep3blind mice2 ['b5_in', 'b5_in_a48', 'b5_in_b64', 'heldout_repeat', 'horep_fev_b5', 'models', 'nmodels', 'th_sessions', 'w4_in', 'w4_in_a48', 'w4_in_b64']
+OK  models <U15 (8,) finite=True ['rep3_a48_f-1_s0', 'rep3_a48_f-1_s1', 'rep3_a48_f-1_s2', 'rep3_a48_f-1_s3', 'rep3_b64_f-1_s0', 'rep3_b64_f-1_s1', 'rep3_b64_f-1_s2', 'rep3_b64_f-1_s3']
+OK  nmodels int64 () finite=True 8
+OK  heldout_repeat int64 () finite=True 3
+OK  horep_fev_b5 float32 (4,) finite=True [0.9093599915504456, 0.9466761350631714, 0.8872665762901306, 0.5243489146232605]
+OK  th_sessions float32 (4, 3) finite=True [[1.0632222890853882, -2.212162971496582, -0.16403211653232574], [-1.600512981414795, 2.896416425704956, -0.10017869621515274], [0.3696986436843872, -0.061283793300390244, -0.14580154418945312], [-0.2638019919395447, 0.3767007291316986, -0.11504998803138733]]
+OK  b5_in float32 (4, 2748, 390) finite=True absmax=4.531 sd=0.147
+OK  b5_in_a48 float16 (4, 2748, 390) finite=True absmax=4.652 sd=0.148
+OK  b5_in_b64 float16 (4, 2748, 390) finite=True absmax=4.414 sd=0.147
+OK  w4_in float32 (4, 2748, 312) finite=True absmax=3.654 sd=0.154
+OK  w4_in_a48 float16 (4, 2748, 312) finite=True absmax=3.658 sd=0.155
+OK  w4_in_b64 float16 (4, 2748, 312) finite=True absmax=3.650 sd=0.154
+== in_seeds mice1 ['b5_in_seeds', 'models', 'w4_in_seeds']
+OK  models <U14 (20,) finite=True 
+OK  w4_in_seeds float16 (20, 4, 2748, 536) finite=True absmax=6.543 sd=0.155
+OK  b5_in_seeds float16 (20, 4, 2748, 670) finite=True absmax=6.434 sd=0.147
+== in_seeds mice2 ['b5_in_seeds', 'models', 'w4_in_seeds']
+OK  models <U14 (20,) finite=True 
+OK  w4_in_seeds float16 (20, 4, 2748, 312) finite=True absmax=3.932 sd=0.157
+OK  b5_in_seeds float16 (20, 4, 2748, 390) finite=True absmax=4.980 sd=0.150
+TOTAL BAD 2

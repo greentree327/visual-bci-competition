@@ -1,0 +1,9 @@
+p2_mice1_1_i_w4b5.npy hung         acc_all 0.1117 official(300) 26.54+-1.57 wrong-row mean 17.77 est 26.95 | true-post mean 0.0390
+p2_mice1_1_i_w4b5.npy argmax1.5    acc_all 0.1226 official(300) 26.48+-1.60 wrong-row mean 17.08 est 27.25 | true-post mean 0.0390
+p2_mice1_1_i_w4b5.npy mbr_hung1.5  acc_all 0.1146 official(300) 27.29+-1.61 wrong-row mean 17.99 est 27.39 | true-post mean 0.0390
+p2_mice1_1_g_w4b5.npy hung         acc_all 0.1183 official(300) 26.38+-1.55 wrong-row mean 17.89 est 27.61 | true-post mean 0.0472
+p2_mice1_1_g_w4b5.npy argmax1.5    acc_all 0.1361 official(300) 27.99+-1.68 wrong-row mean 17.55 est 28.77 | true-post mean 0.0472
+p2_mice1_1_g_w4b5.npy mbr_hung1.5  acc_all 0.1223 official(300) 26.30+-1.51 wrong-row mean 18.41 est 28.39 | true-post mean 0.0472
+paired A-B hung +0.16 +- 1.20
+paired A-B argmax1.5 -1.51 +- 0.81
+paired A-B mbr_hung1.5 +0.99 +- 1.09

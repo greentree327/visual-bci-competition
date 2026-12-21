@@ -1,0 +1,34 @@
+mice1 cell dy,dx 0 3
+ fisher evals top/median/min [239158.01   9939.17   2588.19]
+ plain Mahalanobis      HONEST top1 0.4294 sinkhorn 0.4916 util 60.86 | in-sample top1 0.4294 sinkhorn 0.4916 (T 1.0) util 60.86
+ v40 full-rank k=0.5    HONEST top1 0.4258 sinkhorn 0.4982 util 61.19 | in-sample top1 0.4374 sinkhorn 0.5080 (T 1.0) util 62.03
+ v40 full-rank k=1.0    HONEST top1 0.4294 sinkhorn 0.4956 util 61.21 | in-sample top1 0.4392 sinkhorn 0.5113 (T 1.0) util 62.42
+ fisher r=10 k=0.5      HONEST top1 0.1619 sinkhorn 0.1838 util 33.85 | in-sample top1 0.1608 sinkhorn 0.1845 (T 1.5) util 33.74
+ fisher r=20 k=0.5      HONEST top1 0.2598 sinkhorn 0.2886 util 43.93 | in-sample top1 0.2613 sinkhorn 0.2860 (T 1.0) util 43.78
+ fisher r=40 k=0.5      HONEST top1 0.3206 sinkhorn 0.3472 util 48.72 | in-sample top1 0.3221 sinkhorn 0.3508 (T 1.0) util 48.83
+ fisher r=60 k=0.5      HONEST top1 0.3282 sinkhorn 0.3595 util 49.80 | in-sample top1 0.3308 sinkhorn 0.3603 (T 1.0) util 50.15
+ fisher r=60 k=1.0      HONEST top1 0.3246 sinkhorn 0.3588 util 50.03 | in-sample top1 0.3304 sinkhorn 0.3603 (T 1.0) util 50.11
+ fisher r=80 k=0.5      HONEST top1 0.3344 sinkhorn 0.3759 util 51.22 | in-sample top1 0.3377 sinkhorn 0.3777 (T 1.0) util 51.63
+ fisher r=120 k=0.5     HONEST top1 0.3523 sinkhorn 0.3923 util 52.51 | in-sample top1 0.3577 sinkhorn 0.3930 (T 1.0) util 52.69
+ fisher r=160 k=0.5     HONEST top1 0.3675 sinkhorn 0.4101 util 53.42 | in-sample top1 0.3737 sinkhorn 0.4181 (T 1.0) util 54.66
+ fisher r=240 k=0.5     HONEST top1 0.3894 sinkhorn 0.4312 util 55.70 | in-sample top1 0.3981 sinkhorn 0.4410 (T 1.0) util 56.78
+ fisher r=320 k=0.5     HONEST top1 0.3912 sinkhorn 0.4436 util 56.94 | in-sample top1 0.4068 sinkhorn 0.4589 (T 1.0) util 57.91
+ fisher r=670 k=0.5     HONEST top1 0.4258 sinkhorn 0.4884 util 60.15 | in-sample top1 0.4425 sinkhorn 0.5018 (T 1.0) util 61.54
+ fisher r=670 k=1.0     HONEST top1 0.4214 sinkhorn 0.4840 util 60.19 | in-sample top1 0.4425 sinkhorn 0.5015 (T 1.0) util 60.97
+mice2 cell dy,dx 1 -1
+ fisher evals top/median/min [321278.66  10132.55   3718.92]
+ plain Mahalanobis      HONEST top1 0.1517 sinkhorn 0.1896 util 34.55 | in-sample top1 0.1517 sinkhorn 0.1892 (T 1.0) util 34.23
+ v40 full-rank k=0.5    HONEST top1 0.1572 sinkhorn 0.1860 util 34.10 | in-sample top1 0.1645 sinkhorn 0.1921 (T 1.0) util 35.02
+ v40 full-rank k=1.0    HONEST top1 0.1605 sinkhorn 0.1838 util 33.95 | in-sample top1 0.1656 sinkhorn 0.1943 (T 1.0) util 34.90
+ fisher r=10 k=0.5      HONEST top1 0.0666 sinkhorn 0.0808 util 24.73 | in-sample top1 0.0666 sinkhorn 0.0819 (T 1.0) util 25.17
+ fisher r=20 k=0.5      HONEST top1 0.0986 sinkhorn 0.1219 util 28.89 | in-sample top1 0.1030 sinkhorn 0.1226 (T 1.0) util 28.83
+ fisher r=40 k=0.5      HONEST top1 0.1179 sinkhorn 0.1448 util 30.57 | in-sample top1 0.1219 sinkhorn 0.1481 (T 1.0) util 30.92
+ fisher r=60 k=0.5      HONEST top1 0.1372 sinkhorn 0.1532 util 31.79 | in-sample top1 0.1412 sinkhorn 0.1598 (T 1.0) util 32.18
+ fisher r=60 k=1.0      HONEST top1 0.1372 sinkhorn 0.1543 util 31.25 | in-sample top1 0.1426 sinkhorn 0.1579 (T 1.0) util 32.04
+ fisher r=80 k=0.5      HONEST top1 0.1412 sinkhorn 0.1583 util 31.66 | in-sample top1 0.1459 sinkhorn 0.1630 (T 1.0) util 32.41
+ fisher r=120 k=0.5     HONEST top1 0.1485 sinkhorn 0.1681 util 32.47 | in-sample top1 0.1528 sinkhorn 0.1718 (T 1.0) util 33.43
+ fisher r=160 k=0.5     HONEST top1 0.1481 sinkhorn 0.1739 util 33.27 | in-sample top1 0.1536 sinkhorn 0.1798 (T 1.0) util 33.52
+ fisher r=240 k=0.5     HONEST top1 0.1550 sinkhorn 0.1805 util 33.53 | in-sample top1 0.1608 sinkhorn 0.1892 (T 1.0) util 34.53
+ fisher r=320 k=0.5     HONEST top1 0.1525 sinkhorn 0.1820 util 33.62 | in-sample top1 0.1608 sinkhorn 0.1961 (T 1.0) util 35.02
+ fisher r=390 k=0.5     HONEST top1 0.1561 sinkhorn 0.1830 util 33.70 | in-sample top1 0.1707 sinkhorn 0.1940 (T 1.0) util 34.76
+ fisher r=390 k=1.0     HONEST top1 0.1532 sinkhorn 0.1841 util 33.67 | in-sample top1 0.1710 sinkhorn 0.1961 (T 1.0) util 35.07

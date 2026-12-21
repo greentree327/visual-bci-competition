@@ -1,0 +1,29 @@
+[mveb mice1 s4] scalar-EB template top1 0.2162 | encoder only 0.1638 | pooled means only 0.0444
+   whitened residual-signal cov eigenvalues (noise=1/trial): top12 [0.172, 0.149, 0.142, 0.136, 0.133, 0.129, 0.126, 0.126, 0.124, 0.124, 0.122, 0.122], #>1/12 = 64, #>0.02 = 247, min -0.150
+   a_n=1.0 noise-scale c=1.0 kmax=670: top1 0.1423
+   a_n=1.0 noise-scale c=1.0 kmax=100: top1 0.1408
+   a_n=1.0 noise-scale c=1.0 kmax=40: top1 0.1477
+   a_n=1.0 noise-scale c=0.5 kmax=670: top1 0.1095
+   a_n=1.0 noise-scale c=0.5 kmax=100: top1 0.1150
+   a_n=1.0 noise-scale c=0.5 kmax=40: top1 0.1299
+   a_n=1.0 noise-scale c=2.0 kmax=670: top1 0.1772
+   a_n=1.0 noise-scale c=2.0 kmax=100: top1 0.1739
+   a_n=1.0 noise-scale c=2.0 kmax=40: top1 0.1670
+   a_n=0.7 noise-scale c=1.0 kmax=670: top1 0.1463
+   a_n=0.7 noise-scale c=1.0 kmax=100: top1 0.1485
+   a_n=0.7 noise-scale c=1.0 kmax=40: top1 0.1601
+   a_n=0.7 noise-scale c=0.5 kmax=670: top1 0.1161
+   a_n=0.7 noise-scale c=0.5 kmax=100: top1 0.1277
+   a_n=0.7 noise-scale c=0.5 kmax=40: top1 0.1390
+   a_n=0.7 noise-scale c=2.0 kmax=670: top1 0.1801
+   a_n=0.7 noise-scale c=2.0 kmax=100: top1 0.1790
+   a_n=0.7 noise-scale c=2.0 kmax=40: top1 0.1783
+   a_n=0.5 noise-scale c=1.0 kmax=670: top1 0.1496
+   a_n=0.5 noise-scale c=1.0 kmax=100: top1 0.1561
+   a_n=0.5 noise-scale c=1.0 kmax=40: top1 0.1652
+   a_n=0.5 noise-scale c=0.5 kmax=670: top1 0.1175
+   a_n=0.5 noise-scale c=0.5 kmax=100: top1 0.1303
+   a_n=0.5 noise-scale c=0.5 kmax=40: top1 0.1383
+   a_n=0.5 noise-scale c=2.0 kmax=670: top1 0.1820
+   a_n=0.5 noise-scale c=2.0 kmax=100: top1 0.1856
+   a_n=0.5 noise-scale c=2.0 kmax=40: top1 0.1801
