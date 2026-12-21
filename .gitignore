@@ -30,3 +30,4 @@ __pycache__/
 *.key
 *.pem
 credentials*.json
+__pycache__/

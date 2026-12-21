@@ -1,0 +1,29 @@
+{
+ "rows": 30200,
+ "unique_ids": 30200,
+ "all_64x64_L": true,
+ "pixel_values": [
+  0,
+  255
+ ],
+ "per_task": {
+  "task1": 2720,
+  "task2": 5496,
+  "task3": 21984
+ },
+ "same_id_set_as_reference_file": true,
+ "same_row_order_as_reference_file": true,
+ "reference_pixel_values": [
+  0,
+  255
+ ],
+ "fraction_rows_changed_vs_reference": {
+  "task1": 0.17683823529411766,
+  "task2": 0.7225254730713246,
+  "task3": 0.8229621542940321
+ },
+ "ink_fraction": {
+  "new": 0.1931587997335472,
+  "reference": 0.19321599492963576
+ }
+}
