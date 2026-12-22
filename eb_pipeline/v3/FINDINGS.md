@@ -163,6 +163,6 @@ Session-4 proxy, decoder included, cross-fitted weights, one-to-one top-1; v5 = 
   Alone it beats the older 10-model decoder (0.357 against 0.321, 0.141 against 0.134).
 - **Same decoder on Task 3** (`exp_syn/syn3.py`, `comb3.py`, 6 models, proxy sessions 1 and 4): no gain. Added to pipeline + old decoder, one-to-one accuracy changes by
   -0.0007, -0.0004 (mice1) and +0.0007, -0.0011 (mice2), each with SE 0.001-0.003; NLL improves slightly (up to 0.04). Production scores for the real Task-3 rows and session 5 are saved locally, unused.
-- **v8** (`v8/`): v7 with the real-trial b5 decoder added to the mice1 Task 2 scores (10.2% of those answers change). Tasks 1 and 3 and mice2 as in v7. Proxy gain +0.0066 +- 0.0036 on one of six cells, about 0.1 LB. Rendering on GPU.
+- **v8** (`v8/`): v7 with the real-trial b5 decoder added to the mice1 Task 2 scores (10.2% of those answers change). Tasks 1 and 3 and mice2 as in v7. Proxy gain +0.0066 +- 0.0036 on one of six cells, about 0.1 LB. Built and checked: 446 Task 2 rows differ from v7, Tasks 1 and 3 identical. Not scored yet.
 - **Rules check**: section 6 of the competition rules allows external data and pretrained models that are public and free to all, if they are declared. Hand labeling of test records is not allowed.
 - **Status**: every model trained on the competition data alone now levels off at about 0.58 / 0.24 on the Task 2 proxy.
