@@ -161,4 +161,6 @@ Session-4 proxy, decoder included, cross-fitted weights, one-to-one top-1; v5 = 
   80% synthetic 0.263 / 0.095. Nothing is gained when they are added to v7.
 - **Real-trial b5 decoder added to v7** (`exp_syn/comb2.py`): +0.0066 +- 0.0036 (mice1), -0.0029 +- 0.0019 (mice2); with learned matching +0.0087 +- 0.0041 / -0.0029 +- 0.0019.
   Alone it beats the older 10-model decoder (0.357 against 0.321, 0.141 against 0.134).
-- **Same decoder for Task 3 and production** (`exp_syn/syn3.py`): running on GPU, no result yet.
+- **Same decoder on Task 3** (`exp_syn/syn3.py`, `comb3.py`, 6 models, proxy sessions 1 and 4): no gain. Added to pipeline + old decoder, one-to-one accuracy changes by
+  -0.0007, -0.0004 (mice1) and +0.0007, -0.0011 (mice2), each with SE 0.001-0.003; NLL improves slightly (up to 0.04). Production scores for the real Task-3 rows and session 5 are saved locally, unused.
+- **Status**: every model trained on the competition data alone now levels off at about 0.58 / 0.24 on the Task 2 proxy.
