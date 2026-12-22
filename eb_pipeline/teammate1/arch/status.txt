@@ -1,2 +1,3 @@
 Kernel: erewtfgd/siclink-enc-arch-1 (version 1, private), script from commit da9e2b4, unmodified
 Status at 2026-12-22 about 16:36 UTC: complete, but truncated by the script's time budget. See summary.txt.
+NOTE: ran on CPU only (log: gpus 0), although pushed with enableGpu=true. Needs a rerun on GPU to compare architectures.

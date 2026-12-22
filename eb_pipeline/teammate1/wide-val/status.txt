@@ -1,2 +1,3 @@
 Kernel: erewtfgd/siclink-enc-wide-val (version 1, private)
 Status at 2026-12-22 about 16:15 UTC: complete. See summary.txt, results.json, kernel.log, models/.
+NOTE: ran on CPU only (log: torch 2.11.0+cpu, gpus 0), although pushed with enableGpu=true. This explains the long run time.
