@@ -1,0 +1,19 @@
+GPU: NO GPU | stage: smoke
+data folder: /home/user/data/official/ ['LICENSE', 'README.md', 'catalog.json', 'index', 'preview.parquet', 'test', 'train']
+torch 2.16.0+cu132 numpy 2.5.3 gpus 0 [] cpus 4
+prep mice1 17s
+prep mice2 29s
+prep checks vs local cache: 32/32 match; slice maxdiff {'Z_mice1_w4_slice_maxdiff': 0.0, 'Z_mice1_b5_slice_maxdiff': 0.0, 'Z_mice2_w4_slice_maxdiff': 0.0, 'Z_mice2_b5_slice_maxdiff': 0.0}
+prep done 29s
+[w1] val_a96_f0_s0_e1 ep 0 loss 0.2228 trainchar 0.2626 53s th [[-0.03,-0.03,-0.11], [-0.03,-0.03,-0.11], [-0.03,-0.03,-0.11], [-0.03,-0.03,-0.11], [-0.03,-0.03,-0.1 ], [-0.06,-0.06,-0.1 ], [-0.03,-0.03,-0.1 ], [-0.03,-0.03,-0.1 ]]
+[w2] all_a96_f-1_s0 ep 0 loss 0.2274 trainchar 0.2610 64s th [[-0.03,-0.03,-0.11], [-0.03,-0.03,-0.11], [-0.03,-0.03,-0.11], [-0.03,-0.03,-0.11], [-0.03,-0.04, 0.1 ], [-0.03,-0.04, 0.1 ], [-0.03,-0.05, 0.1 ], [-0.03,-0.05, 0.1 ]]
+[w1] RES val_a96_f0_s0_e1 53s fev_mice1_b5 -0.0098 [-0.021 -0.011 -0.000 -0.008] | fev_mice2_b5 0.0814 [0.127 0.070 0.084 0.044]
+[w0] nos4_b128_f-1_s0 ep 0 loss 0.2372 trainchar 0.2708 123s th [[-0.03,-0.03,-0.1 ], [-0.03,-0.04,-0.1 ], [-0.03,-0.04,-0.1 ], [ 0.  , 0.  , 0.  ], [-0.03,-0.03,-0.1 ], [-0.04,-0.03,-0.1 ], [-0.04,-0.03,-0.1 ], [ 0.  , 0.  , 0.  ]]
+[w2] RES all_a96_f-1_s0 64s fit_mice1_b5 0.0210 [0.016 0.019 0.024 0.025] | fit_mice2_b5 0.1288 [0.182 0.114 0.124 0.096]
+[w0] RES nos4_b128_f-1_s0 123s fit_mice1_b5 0.0037 [0.005 0.012 0.010 -0.012] | fit_mice2_b5 0.0777 [0.113 0.085 0.100 0.012]
+training done 474s, return codes [0, 0, 0]
+TABLE ('all', 'a96', 1, -1) fit_mice1_b5 0.0210 fit_mice1_w4 0.0302 fit_mice2_b5 0.1288 fit_mice2_w4 0.1212 sec 63.8919 n=1
+TABLE ('nos4', 'b128', 1, -1) fit_mice1_b5 0.0037 fit_mice1_w4 0.0058 fit_mice2_b5 0.0777 fit_mice2_w4 0.0903 sec 123.2953 n=1
+TABLE ('val', 'a96', 1, 0) fev_mice1_b5 -0.0098 fev_mice1_w4 -0.0046 fev_mice2_b5 0.0814 fev_mice2_w4 0.0839 sec 53.3618 n=1
+ALL DONE 474s total wall
+/home/user/work/exp_colab/run/smokezip.zip 13.8 MB
