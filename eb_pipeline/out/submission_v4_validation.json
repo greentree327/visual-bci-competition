@@ -1,0 +1,27 @@
+{
+ "t2_mice1_same_as_v3": 0.6058951965065502,
+ "t2_mice1_unique": 2387,
+ "t3_mice1_1_same_as_v3": 0.42139737991266374,
+ "t3_mice1_2_same_as_v3": 0.43085880640465796,
+ "t3_mice1_3_same_as_v3": 0.4203056768558952,
+ "t3_mice1_4_same_as_v3": 0.4279475982532751,
+ "t2_mice2_same_as_v3": 0.4039301310043668,
+ "t2_mice2_unique": 2032,
+ "t3_mice2_1_same_as_v3": 0.4745269286754003,
+ "t3_mice2_2_same_as_v3": 0.4985443959243086,
+ "t3_mice2_3_same_as_v3": 0.49163027656477437,
+ "t3_mice2_4_same_as_v3": 0.5403930131004366,
+ "rows": 30200,
+ "unique": 30200,
+ "same_order_as_v3": true,
+ "pixel_values": [
+  0,
+  255
+ ],
+ "t1_identical": true,
+ "counts": {
+  "task1": 2720,
+  "task2": 5496,
+  "task3": 21984
+ }
+}
