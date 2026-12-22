@@ -1,0 +1,74 @@
+prep mice1
+prep mice2
+prep done 18s gpus 0
+R42_mice2_s0 {"ep": 6, "ce": 6.224, "top1": [0.0127, 0.0102, 0.0149, 0.008], "nll": [6.722, 6.902, 6.739, 6.928], "top5": [0.0455, 0.0375, 0.0455, 0.036], "ls": 10.4, "t": 6575}
+R42_mice2_s1 {"ep": 6, "ce": 6.247, "top1": [0.0106, 0.0109, 0.0113, 0.0095], "nll": [6.765, 6.889, 6.762, 6.916], "top5": [0.0451, 0.0375, 0.0488, 0.0375], "ls": 10.25, "t": 6757}
+R42_mice1_s1 {"ep": 6, "ce": 5.915, "top1": [0.0164, 0.0328, 0.0204, 0.0266], "nll": [6.582, 6.204, 6.524, 6.337], "top5": [0.0724, 0.1095, 0.0721, 0.0859], "ls": 10.85, "t": 7275}
+R42_mice1_s0 {"ep": 6, "ce": 5.883, "top1": [0.0218, 0.0378, 0.0207, 0.0269], "nll": [6.516, 6.132, 6.525, 6.299], "top5": [0.0757, 0.1157, 0.0717, 0.0913], "ls": 11.0, "t": 7356}
+R42_mice1_s1 {"ep": 7, "ce": 5.819, "top1": [0.0244, 0.0357, 0.0215, 0.0313], "nll": [6.477, 6.091, 6.472, 6.259], "top5": [0.0771, 0.1252, 0.0819, 0.107], "ls": 11.18, "t": 8488}
+R42_mice1_s0 {"ep": 7, "ce": 5.801, "top1": [0.0222, 0.0415, 0.0189, 0.0338], "nll": [6.465, 6.073, 6.461, 6.249], "top5": [0.0775, 0.1361, 0.0739, 0.1026], "ls": 11.28, "t": 8565}
+R42_mice2_s0 {"ep": 8, "ce": 6.154, "top1": [0.0138, 0.0084, 0.0142, 0.0109], "nll": [6.695, 6.842, 6.698, 6.858], "top5": [0.0477, 0.0444, 0.048, 0.0422], "ls": 10.72, "t": 8664}
+R42_mice2_s1 {"ep": 8, "ce": 6.153, "top1": [0.0109, 0.0098, 0.0138, 0.0084], "nll": [6.688, 6.848, 6.681, 6.858], "top5": [0.0495, 0.0378, 0.0484, 0.0397], "ls": 10.59, "t": 8682}
+workers pass 0 [0, 0, 0, 0] 8730s
+SUMMARY R42 mice1 ep 6 top1 0.0255 nll 6.39 top5 0.0868 per_session_top1 [0.0191, 0.0353, 0.0206, 0.0268] seeds [0.0268, 0.0241] params 3949892 secs [8587, 8509]
+SUMMARY R42 mice1 ep 7 top1 0.0287 nll 6.318 top5 0.0976 per_session_top1 [0.0233, 0.0386, 0.0202, 0.0325] seeds [0.0291, 0.0282] params 3949892 secs [8587, 8509]
+SUMMARY-ERROR R42 mice1 seed0: truncated: time budget
+SUMMARY-ERROR R42 mice1 seed1: truncated: time budget
+SUMMARY R42 mice2 ep 6 top1 0.011 nll 6.828 top5 0.0417 per_session_top1 [0.0116, 0.0106, 0.0131, 0.0088] seeds [0.0115, 0.0106] params 3662948 secs [8686, 8704]
+SUMMARY R42 mice2 ep 8 top1 0.0113 nll 6.771 top5 0.0447 per_session_top1 [0.0124, 0.0091, 0.014, 0.0096] seeds [0.0118, 0.0107] params 3662948 secs [8686, 8704]
+SUMMARY-ERROR R42 mice2 seed0: truncated: time budget
+SUMMARY-ERROR R42 mice2 seed1: truncated: time budget
+SUMMARY-ERROR E_tmpl mice1 seed0: skipped: time budget
+SUMMARY-ERROR E_tmpl mice1 seed1: skipped: time budget
+SUMMARY-ERROR E_tmpl mice2 seed0: skipped: time budget
+SUMMARY-ERROR E_tmpl mice2 seed1: skipped: time budget
+SUMMARY-ERROR G_tmplxs mice1 seed0: skipped: time budget
+SUMMARY-ERROR G_tmplxs mice1 seed1: skipped: time budget
+SUMMARY-ERROR G_tmplxs mice2 seed0: skipped: time budget
+SUMMARY-ERROR G_tmplxs mice2 seed1: skipped: time budget
+SUMMARY-ERROR F_proto mice1 seed0: skipped: time budget
+SUMMARY-ERROR F_proto mice1 seed1: skipped: time budget
+SUMMARY-ERROR F_proto mice2 seed0: skipped: time budget
+SUMMARY-ERROR F_proto mice2 seed1: skipped: time budget
+SUMMARY-ERROR Rfin42 mice1 seed0: skipped: time budget
+SUMMARY-ERROR Rfin42 mice1 seed1: skipped: time budget
+SUMMARY-ERROR Rfin42 mice2 seed0: skipped: time budget
+SUMMARY-ERROR Rfin42 mice2 seed1: skipped: time budget
+SUMMARY-ERROR D_pair mice1 seed0: skipped: time budget
+SUMMARY-ERROR D_pair mice1 seed1: skipped: time budget
+SUMMARY-ERROR D_pair mice2 seed0: skipped: time budget
+SUMMARY-ERROR D_pair mice2 seed1: skipped: time budget
+SUMMARY-ERROR A_fac mice1 seed0: skipped: time budget
+SUMMARY-ERROR A_fac mice1 seed1: skipped: time budget
+SUMMARY-ERROR A_fac mice2 seed0: skipped: time budget
+SUMMARY-ERROR A_fac mice2 seed1: skipped: time budget
+SUMMARY-ERROR C_tfu mice1 seed0: skipped: time budget
+SUMMARY-ERROR C_tfu mice1 seed1: skipped: time budget
+SUMMARY-ERROR C_tfu mice2 seed0: skipped: time budget
+SUMMARY-ERROR C_tfu mice2 seed1: skipped: time budget
+SUMMARY-ERROR B_tcn mice1 seed0: skipped: time budget
+SUMMARY-ERROR B_tcn mice1 seed1: skipped: time budget
+SUMMARY-ERROR B_tcn mice2 seed0: skipped: time budget
+SUMMARY-ERROR B_tcn mice2 seed1: skipped: time budget
+SUMMARY-ERROR R25 mice1 seed0: skipped: time budget
+SUMMARY-ERROR R25 mice1 seed1: skipped: time budget
+SUMMARY-ERROR R25 mice2 seed0: skipped: time budget
+SUMMARY-ERROR R25 mice2 seed1: skipped: time budget
+SUMMARY-ERROR E2_siam mice1 seed0: skipped: time budget
+SUMMARY-ERROR E2_siam mice1 seed1: skipped: time budget
+SUMMARY-ERROR E2_siam mice2 seed0: skipped: time budget
+SUMMARY-ERROR E2_siam mice2 seed1: skipped: time budget
+SUMMARY-ERROR C_tfs mice1 seed0: skipped: time budget
+SUMMARY-ERROR C_tfs mice1 seed1: skipped: time budget
+SUMMARY-ERROR C_tfs mice2 seed0: skipped: time budget
+SUMMARY-ERROR C_tfs mice2 seed1: skipped: time budget
+SUMMARY-ERROR Rfin25 mice1 seed0: skipped: time budget
+SUMMARY-ERROR Rfin25 mice1 seed1: skipped: time budget
+SUMMARY-ERROR Rfin25 mice2 seed0: skipped: time budget
+SUMMARY-ERROR Rfin25 mice2 seed1: skipped: time budget
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __script__.ipynb to html
+[NbConvertApp] Writing 332954 bytes to __results__.html

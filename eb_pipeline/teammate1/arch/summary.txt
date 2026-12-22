@@ -1,0 +1,59 @@
+siclink-enc-arch-1 (erewtfgd, version 1): kernel status complete, but the comparison did NOT run to completion.
+Only arm R42 ran, cut off by the time budget (last eval ep 7 mice1, ep 8 mice2). All other arms were skipped.
+
+SUMMARY R42 mice1 ep 6 top1 0.0255 nll 6.39 top5 0.0868 per_session_top1 [0.0191, 0.0353, 0.0206, 0.0268] seeds [0.0268, 0.0241] params 3949892 secs [8587, 8509]
+SUMMARY R42 mice1 ep 7 top1 0.0287 nll 6.318 top5 0.0976 per_session_top1 [0.0233, 0.0386, 0.0202, 0.0325] seeds [0.0291, 0.0282] params 3949892 secs [8587, 8509]
+SUMMARY-ERROR R42 mice1 seed0: truncated: time budget
+SUMMARY-ERROR R42 mice1 seed1: truncated: time budget
+SUMMARY R42 mice2 ep 6 top1 0.011 nll 6.828 top5 0.0417 per_session_top1 [0.0116, 0.0106, 0.0131, 0.0088] seeds [0.0115, 0.0106] params 3662948 secs [8686, 8704]
+SUMMARY R42 mice2 ep 8 top1 0.0113 nll 6.771 top5 0.0447 per_session_top1 [0.0124, 0.0091, 0.014, 0.0096] seeds [0.0118, 0.0107] params 3662948 secs [8686, 8704]
+SUMMARY-ERROR R42 mice2 seed0: truncated: time budget
+SUMMARY-ERROR R42 mice2 seed1: truncated: time budget
+SUMMARY-ERROR E_tmpl mice1 seed0: skipped: time budget
+SUMMARY-ERROR E_tmpl mice1 seed1: skipped: time budget
+SUMMARY-ERROR E_tmpl mice2 seed0: skipped: time budget
+SUMMARY-ERROR E_tmpl mice2 seed1: skipped: time budget
+SUMMARY-ERROR G_tmplxs mice1 seed0: skipped: time budget
+SUMMARY-ERROR G_tmplxs mice1 seed1: skipped: time budget
+SUMMARY-ERROR G_tmplxs mice2 seed0: skipped: time budget
+SUMMARY-ERROR G_tmplxs mice2 seed1: skipped: time budget
+SUMMARY-ERROR F_proto mice1 seed0: skipped: time budget
+SUMMARY-ERROR F_proto mice1 seed1: skipped: time budget
+SUMMARY-ERROR F_proto mice2 seed0: skipped: time budget
+SUMMARY-ERROR F_proto mice2 seed1: skipped: time budget
+SUMMARY-ERROR Rfin42 mice1 seed0: skipped: time budget
+SUMMARY-ERROR Rfin42 mice1 seed1: skipped: time budget
+SUMMARY-ERROR Rfin42 mice2 seed0: skipped: time budget
+SUMMARY-ERROR Rfin42 mice2 seed1: skipped: time budget
+SUMMARY-ERROR D_pair mice1 seed0: skipped: time budget
+SUMMARY-ERROR D_pair mice1 seed1: skipped: time budget
+SUMMARY-ERROR D_pair mice2 seed0: skipped: time budget
+SUMMARY-ERROR D_pair mice2 seed1: skipped: time budget
+SUMMARY-ERROR A_fac mice1 seed0: skipped: time budget
+SUMMARY-ERROR A_fac mice1 seed1: skipped: time budget
+SUMMARY-ERROR A_fac mice2 seed0: skipped: time budget
+SUMMARY-ERROR A_fac mice2 seed1: skipped: time budget
+SUMMARY-ERROR C_tfu mice1 seed0: skipped: time budget
+SUMMARY-ERROR C_tfu mice1 seed1: skipped: time budget
+SUMMARY-ERROR C_tfu mice2 seed0: skipped: time budget
+SUMMARY-ERROR C_tfu mice2 seed1: skipped: time budget
+SUMMARY-ERROR B_tcn mice1 seed0: skipped: time budget
+SUMMARY-ERROR B_tcn mice1 seed1: skipped: time budget
+SUMMARY-ERROR B_tcn mice2 seed0: skipped: time budget
+SUMMARY-ERROR B_tcn mice2 seed1: skipped: time budget
+SUMMARY-ERROR R25 mice1 seed0: skipped: time budget
+SUMMARY-ERROR R25 mice1 seed1: skipped: time budget
+SUMMARY-ERROR R25 mice2 seed0: skipped: time budget
+SUMMARY-ERROR R25 mice2 seed1: skipped: time budget
+SUMMARY-ERROR E2_siam mice1 seed0: skipped: time budget
+SUMMARY-ERROR E2_siam mice1 seed1: skipped: time budget
+SUMMARY-ERROR E2_siam mice2 seed0: skipped: time budget
+SUMMARY-ERROR E2_siam mice2 seed1: skipped: time budget
+SUMMARY-ERROR C_tfs mice1 seed0: skipped: time budget
+SUMMARY-ERROR C_tfs mice1 seed1: skipped: time budget
+SUMMARY-ERROR C_tfs mice2 seed0: skipped: time budget
+SUMMARY-ERROR C_tfs mice2 seed1: skipped: time budget
+SUMMARY-ERROR Rfin25 mice1 seed0: skipped: time budget
+SUMMARY-ERROR Rfin25 mice1 seed1: skipped: time budget
+SUMMARY-ERROR Rfin25 mice2 seed0: skipped: time budget
+SUMMARY-ERROR Rfin25 mice2 seed1: skipped: time budget
