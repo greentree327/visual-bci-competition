@@ -157,4 +157,8 @@ Session-4 proxy, decoder included, cross-fitted weights, one-to-one top-1; v5 = 
 - **Decoder architecture comparison** (Teammate 2, branch claude/nice-feynman-4v3qrw, eb_pipeline/teammate2/arch): single trial, 2 seeds, top-1 mice1 / mice2.
   Current decoder `Rfin42` 0.0668 / 0.0274 is the best. Trial-pair loss 0.0581 / 0.0231 (its own reference R42: 0.0526 / 0.0199), siamese templates 0.0510 / 0.0180,
   25-ms bins 0.0532 / 0.0215, templates 0.043-0.046 / 0.016-0.019, factorised 0.038 / 0.017, temporal conv 0.032 / 0.013, prototypes 0.015 / 0.007, transformers below 0.01.
-- **Decoder with synthetic trials** (`exp_syn/`): running on GPU, no result yet.
+- **Decoder with synthetic trials** (`exp_syn/`, 3 models per arm): harmful. Decoder alone, one-to-one mice1 / mice2: real trials only 0.357 / 0.141, 50% synthetic 0.306 / 0.117,
+  80% synthetic 0.263 / 0.095. Nothing is gained when they are added to v7.
+- **Real-trial b5 decoder added to v7** (`exp_syn/comb2.py`): +0.0066 +- 0.0036 (mice1), -0.0029 +- 0.0019 (mice2); with learned matching +0.0087 +- 0.0041 / -0.0029 +- 0.0019.
+  Alone it beats the older 10-model decoder (0.357 against 0.321, 0.141 against 0.134).
+- **Same decoder for Task 3 and production** (`exp_syn/syn3.py`): running on GPU, no result yet.
