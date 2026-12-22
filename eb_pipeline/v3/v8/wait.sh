@@ -1,0 +1,1 @@
+for i in $(seq 1 100); do s=$(curl -s -m 30 "https://www.kaggle.com/api/v1/kernels/status?userName=heyyousum&kernelSlug=siclink-enc-img-t2v8" | grep -o '"status":"[A-Za-z]*"'); case "$s" in *complete*) break;; *error*|*cancel*) echo "$s"; exit 1;; esac; sleep 45; done; echo "$s"; bash /home/user/work/v8/finish.sh
