@@ -1,0 +1,16 @@
+siclink-enc-wide-val (erewtfgd, version 1): complete. Total wall time 19606 s (5 h 27 min).
+Held-out FEV per architecture, fold 0, seed 0, one run each (n=1). Names: val, arch, epochs, seed.
+
+TABLE ('val', 'a128', 120, 0) fev_mice1_b5 0.7592 fev_mice1_w4 0.7634 fev_mice2_b5 0.6510 fev_mice2_w4 0.6291 sec 18722.5130 n=1
+TABLE ('val', 'a48', 120, 0) fev_mice1_b5 0.8265 fev_mice1_w4 0.8316 fev_mice2_b5 0.8539 fev_mice2_w4 0.8453 sec 5102.3280 n=1
+TABLE ('val', 'a96', 90, 0) fev_mice1_b5 0.8256 fev_mice1_w4 0.8309 fev_mice2_b5 0.8240 fev_mice2_w4 0.8135 sec 9656.3698 n=1
+TABLE ('val', 'a96', 120, 0) fev_mice1_b5 0.7967 fev_mice1_w4 0.8006 fev_mice2_b5 0.7676 fev_mice2_w4 0.7550 sec 13154.2311 n=1
+TABLE ('val', 'b128', 45, 0) fev_mice1_b5 0.8161 fev_mice1_w4 0.8248 fev_mice2_b5 0.8295 fev_mice2_w4 0.8256 sec 6254.3957 n=1
+TABLE ('val', 'b128', 60, 0) fev_mice1_b5 0.8254 fev_mice1_w4 0.8320 fev_mice2_b5 0.8187 fev_mice2_w4 0.8144 sec 13157.1339 n=1
+
+[w0] RES val_a48_f0_s0_e120 5102s fev_mice1_b5 0.8265 [0.807 0.828 0.798 0.873] | fev_mice2_b5 0.8539 [0.887 0.828 0.885 0.816]
+[w1] RES val_a96_f0_s0_e120 13154s fev_mice1_b5 0.7967 [0.789 0.809 0.760 0.829] | fev_mice2_b5 0.7676 [0.802 0.725 0.801 0.742]
+[w3] RES val_b128_f0_s0_e60 13157s fev_mice1_b5 0.8254 [0.817 0.827 0.795 0.862] | fev_mice2_b5 0.8187 [0.855 0.790 0.849 0.781]
+[w0] RES val_a96_f0_s0_e90 9656s fev_mice1_b5 0.8256 [0.811 0.835 0.795 0.861] | fev_mice2_b5 0.8240 [0.859 0.789 0.857 0.791]
+[w2] RES val_a128_f0_s0_e120 18723s fev_mice1_b5 0.7592 [0.754 0.780 0.712 0.790] | fev_mice2_b5 0.6510 [0.712 0.612 0.698 0.582]
+[w1] RES val_b128_f0_s0_e45 6254s fev_mice1_b5 0.8161 [0.789 0.820 0.792 0.864] | fev_mice2_b5 0.8295 [0.869 0.798 0.865 0.786]

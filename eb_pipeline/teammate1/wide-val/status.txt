@@ -1,4 +1,2 @@
 Kernel: erewtfgd/siclink-enc-wide-val (version 1, private)
-Pushed: 2026-12-22 about 10:40 UTC
-Status at 2026-12-22 14:46 UTC: running (no failure message)
-No results yet. Run time is well over the 40-90 min estimate.
+Status at 2026-12-22 about 16:15 UTC: complete. See summary.txt, results.json, kernel.log, models/.
