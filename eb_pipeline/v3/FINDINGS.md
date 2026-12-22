@@ -140,3 +140,14 @@ Task 2 numbers are the session-4-blind proxy (n = 2,748 per mouse; SE about 0.01
 - **More shortcuts ruled out**: no test/train spike overlap above the background level, no scorer loophole with degenerate images.
 - **Ceiling study** (`exp_ceil_results.md`): simulated, assumes Gaussian noise on binned counts.
 - Architecture comparison (`exp_arch/`): not run yet. The first attempt had no GPU and was cut off after one arm.
+
+## 2026-12-22 (evening): third view, session adaptation, learned matching
+
+Session-4 proxy, decoder included, cross-fitted weights, one-to-one top-1; v5 = 0.5611 / 0.2358 (mice1 / mice2).
+
+- **Huber loss did not replicate** with 8 models per arm (`exp_hb/`): no better than the reference loss.
+- **21-ms view added to v5** (`exp_t2h/comb0.py`): +0.0098 +- 0.0043 / +0.0084 +- 0.0039, NLL 2.041 -> 1.997 and 3.836 -> 3.796. Used in v7 (`v7/t2v7.py`), without self-training of that view.
+- **Self-training the 21-ms view** (`exp_t2h/run.py`, `comb.py`): becomes overconfident and is no better than the plain view. A different model-error estimate did not change this.
+- **Session adaptation from the pipeline + decoder posterior** (`exp_t2h/joint.py`): no gain. With true labels (upper bound for this regression) only +0.008 +- 0.006 / +0.022 +- 0.006.
+- **Scorer check**: binarised glyphs (>= 128) score 100; the antialiased originals score about 70 against the binary reference.
+- **Learned matching** (`exp_lm/lm.py`): network correction of the Gaussian matching score, trained on real and synthetic trials. Test in progress, no conclusion yet.

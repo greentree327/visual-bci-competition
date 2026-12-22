@@ -1,0 +1,3 @@
+cd /home/user/work/v7; O=/home/user/visual-bci-competition/eb_pipeline/out
+for i in $(seq 1 60); do c=$(curl -s -m 100 -o out.json -w '%{http_code}' "https://www.kaggle.com/api/v1/kernels/output?userName=heyyousum&kernelSlug=siclink-enc-img-t2v7"); [ "$c" = 200 ] && break; sleep 120; done; echo http $c tries $i
+python3 -I fetch.py && python3 -I check.py && python3 -I ../render_job/make_submission.py $O/submission_v5.zip $O/submission_v7.zip --pictures /home/user/data/official/train/pictures.npz /home/user/work/exp_imggpu/out_t3_gpu.npz out_t2.npz > $O/submission_v7_validation.json && cat $O/submission_v7_validation.json && python3 -I diff.py; ls -la $O/submission_v7.zip
