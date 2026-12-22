@@ -1,0 +1,1 @@
+{"jobs": [{"tag": "loch", "groups": ["h"], "mouse": "mice2", "seed": 0, "ep": 1, "ev": 1, "sess": [0, 1, 2], "hold": 3, "tr": [0, 1, 2, 3], "te": 3, "enc": "mlp", "gch": 8, "maxsteps": 3, "ncand": 200, "aug": {"jit": 3, "roll": 3, "thin": 0.15, "crop": 0.3, "udrop": 0.1, "mix": 0.3, "gjit": 0.5}, "views": [[10, 0, 250], [40, 40, 240]]}], "nproc": 1, "export": 1, "base": 50}

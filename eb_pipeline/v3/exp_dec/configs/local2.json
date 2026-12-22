@@ -1,0 +1,1 @@
+{"jobs": [{"tag": "loc6", "groups": ["g"], "mouse": "mice2", "seed": 0, "ep": 1, "ev": 1, "tr": [0, 1], "te": 2, "enc": "mlp", "gch": 8, "maxsteps": 4, "ncand": 300, "res": 1, "aug": {"jit": 5, "roll": 5, "thin": 0.3, "crop": 0.5, "udrop": 0.2, "mix": 0.5, "noise": 0.3, "gjit": 1.0}, "views": [[10, 0, 250], [40, 40, 240]]}], "nproc": 1, "export": 0, "base": 50}
