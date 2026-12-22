@@ -80,3 +80,12 @@ the encoder prediction with the four real training trials of the same session (e
 
 - The public 59.31 release is used only as an external agreement yardstick, never as labels or outputs.
 - Proxies must use encoders blind to the held-out session/repeat, with target rows shuffled.
+
+## Leaderboard calibration (2026-12-22)
+| file | held-out estimate | public leaderboard |
+|---|---|---|
+| submission_v3.zip (T1 exp_t1, T2 exp_t2b, T3 exp_t3b) | 55–57 | 55.97279 |
+| submission_v4.zip (T1 exp_t1, T2 exp_t2c/t2gpu, T3 exp_t3c) | 57–59 | 58.38912 |
+
+Both scores fall inside the predicted ranges, so the session-4-blind proxy and the fresh-row Task 3 estimates can be used to rank methods.
+The v3 -> v4 gain is +2.42 mean = +14.5 cell points (predicted about +12 to +13 from the T2 and T3 proxies).
