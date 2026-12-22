@@ -88,6 +88,7 @@ the encoder prediction with the four real training trials of the same session (e
 | submission_v4.zip (T1 exp_t1, T2 exp_t2c/t2gpu, T3 exp_t3c) | 57–59 | 58.38912 |
 | submission_v5.zip (v4 + spikes-to-glyph decoder on T2 and T3) | 59.2–59.6 | 60.08155 |
 | submission_v6.zip (v5 + gated gray images) | about 61 | not submitted yet |
+| submission_v7.zip (v6 + 21-ms view on T2) | a little above v6, about 61 | not submitted yet |
 
 Both scores fall inside the predicted ranges, so the session-4-blind proxy and the fresh-row Task 3 estimates can be used to rank methods.
 The v3 -> v4 gain is +2.42 mean = +14.5 cell points (predicted about +12 to +13 from the T2 and T3 proxies).
@@ -150,4 +151,6 @@ Session-4 proxy, decoder included, cross-fitted weights, one-to-one top-1; v5 = 
 - **Self-training the 21-ms view** (`exp_t2h/run.py`, `comb.py`): becomes overconfident and is no better than the plain view. A different model-error estimate did not change this.
 - **Session adaptation from the pipeline + decoder posterior** (`exp_t2h/joint.py`): no gain. With true labels (upper bound for this regression) only +0.008 +- 0.006 / +0.022 +- 0.006.
 - **Scorer check**: binarised glyphs (>= 128) score 100; the antialiased originals score about 70 against the binary reference.
-- **Learned matching** (`exp_lm/lm.py`): network correction of the Gaussian matching score, trained on real and synthetic trials. Test in progress, no conclusion yet.
+- **Learned matching** (`exp_lm/lm.py`): network correction of the Gaussian matching score, trained on real and synthetic trials (template + real residuals of other
+  glyphs). First result, one 5-bin network (step 900): +0.0113 +- 0.0040 / +0.0073 +- 0.0028 over v5; over v7 (`stack.py`) +0.0069 +- 0.0025 on mice1 and 0 on mice2.
+  More seeds and the 4-window view (`lm2.py`) are being trained.
