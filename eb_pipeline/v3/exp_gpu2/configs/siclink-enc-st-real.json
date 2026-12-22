@@ -1,0 +1,1 @@
+{"nproc": 1, "verbose": 1, "kernel_sources": ["heyyousum/siclink-enc-all"], "runs": [{"name": "real_sh8", "mode": "real", "tags": ["all_a48_f-1_s0", "all_a48_f-1_s1", "all_a48_f-1_s2", "all_a48_f-1_s3", "all_b64_f-1_s0", "all_b64_f-1_s1", "all_b64_f-1_s2", "all_b64_f-1_s3"], "rounds": 3, "ep": 20, "temp": 1.0, "unfreeze": "shared", "save": 1}]}

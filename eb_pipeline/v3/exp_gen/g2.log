@@ -1,0 +1,4 @@
+mice1 s1 pipeline top1 0.0822 nll 5.922 || decoder_own alone 0.0138 | combined w=0 top1 0.0822 nll 5.922 || decoder_all4 alone 0.0080 | combined w=0 top1 0.0822 nll 5.922
+mice1 s4 pipeline top1 0.0881 nll 6.019 || decoder_own alone 0.0036 | combined w=0 top1 0.0881 nll 6.019 || decoder_all4 alone 0.0102 | combined w=0 top1 0.0881 nll 6.019
+mice2 s1 pipeline top1 0.0393 nll 6.205 || decoder_own alone 0.0036 | combined w=0 top1 0.0393 nll 6.205 || decoder_all4 alone 0.0029 | combined w=0 top1 0.0393 nll 6.205
+mice2 s4 pipeline top1 0.0393 nll 6.375 || decoder_own alone 0.0058 | combined w=0 top1 0.0393 nll 6.375 || decoder_all4 alone 0.0044 | combined w=0.003 top1 0.0371 nll 6.374

@@ -89,3 +89,28 @@ the encoder prediction with the four real training trials of the same session (e
 
 Both scores fall inside the predicted ranges, so the session-4-blind proxy and the fresh-row Task 3 estimates can be used to rank methods.
 The v3 -> v4 gain is +2.42 mean = +14.5 cell points (predicted about +12 to +13 from the T2 and T3 proxies).
+
+## Session-5 self-training ceiling (exp_gpu2, 2026-12-22)
+
+In-network EM self-training of the Task 2 encoders (pseudo-labels from the Sinkhorn posterior, session-5 readout slot,
+optionally shared readout or core unfrozen). Session-4-blind proxy, 8 models, mean(b5,w4), Sinkhorn T=1.5 argmax:
+
+| | mice1 | mice2 |
+|---|---|---|
+| no self-training | 0.485 | 0.168 |
+| in-network EM, best setting (tuned on the proxy) | 0.513 | 0.210 |
+| same, row cross-fitted | 0.499 | 0.204 |
+| oracle: fine-tune on TRUE labels of 75% of rows, cross-fitted | 0.523 | 0.231 |
+| exp_t2c closed-form self-training (in submission v4) | 0.519 | 0.210 |
+
+- No gain over exp_t2c. Even perfect labels reach only 0.523 / 0.231, so session adaptation is nearly exhausted;
+  the remaining Task 2 error is per-character template error and trial noise.
+- Temperature 4 (the public recipe's value) is destructive on our calibrated likelihood; T <= 1 with 2-3 short rounds is best.
+- Full tables: `exp_gpu2/results.md`.
+
+## Spikes-to-glyph decoder, quick CPU test (exp_gen/g2.py, 2026-12-22)
+
+MLP from single-trial features to a 256-dim glyph embedding (cross-entropy over the 2,748 glyphs + MSE), trained on
+repeats 0-2 and tested on repeat 3, alone and added to the exp_t3c likelihood with a weight chosen by NLL.
+Decoder alone 0.3-1.4% top-1 against 3.9-8.8% for the matching pipeline; the fitted weight was 0 in 7 of 8 cases.
+A GPU version with richer input, augmentation and multi-window views is being tested in exp_dec.

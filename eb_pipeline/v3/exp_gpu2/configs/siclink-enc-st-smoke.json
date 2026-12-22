@@ -1,0 +1,5 @@
+{"nproc":2,"verbose":1,"kernel_sources":["heyyousum/siclink-enc-blind","heyyousum/siclink-enc-all"],
+ "runs":[{"name":"smkP","mode":"proxy","tags":["nos4_a48_f-1_s0","nos4_b64_f-1_s0"],"rounds":2,"ep":5,"temp":1.0,"unfreeze":"core","save":1},
+         {"name":"smkR","mode":"real","tags":["all_a48_f-1_s0","all_b64_f-1_s0"],"rounds":2,"ep":5,"temp":1.0,"unfreeze":"slot+th","save":1},
+         {"name":"smkL","mode":"proxy","tags":["nos4_a48_f-1_s0","nos4_b64_f-1_s0"],"rounds":2,"ep":5,"temp":1.0,"unfreeze":"slot+th","chain":"loto"},
+         {"name":"smkB8","mode":"proxy","tags":["nos4_a48_f-1_s0","nos4_a48_f-1_s1","nos4_a48_f-1_s2","nos4_a48_f-1_s3","nos4_b64_f-1_s0","nos4_b64_f-1_s1","nos4_b64_f-1_s2","nos4_b64_f-1_s3"],"rounds":0}]}
