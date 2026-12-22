@@ -3,6 +3,10 @@
 import os, sys, json, time, subprocess, math
 import numpy as np, torch, torch.nn as nn, torch.nn.functional as F
 ROOT = os.environ.get('SIC_DATA', '/kaggle/input/competitions/siclink-mouse-visual-reconstruction-bci-challenge/siclink_chinese_character_decoding_dataset/')
+if not os.path.exists(ROOT + 'train/pictures.npz'):      # mount path differs between Kaggle sessions: search for the dataset
+    _hit = [dp for dp, dn, fn in os.walk('/kaggle/input') if 'pictures.npz' in fn and os.path.basename(dp) == 'train']
+    if _hit: ROOT = os.path.dirname(_hit[0]) + '/'
+    else: print('DATA NOT FOUND; /kaggle/input holds:', [os.path.join(dp, d) for dp, dn, fn in os.walk('/kaggle/input') for d in dn][:60], flush=True)
 WK = os.environ.get('SIC_WORK', '/kaggle/working/'); TMP = os.environ.get('SIC_TMP', '/tmp/sicdec/')
 MICE = {'mice1': 134, 'mice2': 78}; N = 2748
 # known per-session glyph displacement (dx right, dy down, px of 64) from FINDINGS.md, used as INIT of the learnable session transform

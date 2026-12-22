@@ -1,0 +1,18 @@
+{
+ "t2_mice1_same_as_v4": 0.7321688500727802,
+ "t2_mice2_same_as_v4": 0.5400291120815138,
+ "rows": 30200,
+ "unique": 30200,
+ "same_order": true,
+ "pixel_values": [
+  0,
+  255
+ ],
+ "t1_identical": true,
+ "t3_identical_to_v5a": true,
+ "counts": {
+  "task1": 2720,
+  "task2": 5496,
+  "task3": 21984
+ }
+}
