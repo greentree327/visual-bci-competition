@@ -23,11 +23,11 @@ def _row(a):
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('jobs'); ap.add_argument('out'); ap.add_argument('--pictures', required=True); ap.add_argument('--baseline', required=True)
     ap.add_argument('--workers', type=int, default=16); ap.add_argument('--limit', type=int, default=0); a = ap.parse_args()
-    G = (np.load(a.pictures, allow_pickle=False)['images'] >= 128).astype(np.float32); J = np.load(a.jobs, allow_pickle=False); n = len(J['crisp'])
+    G = (np.load(a.pictures, allow_pickle=False)['images'] >= 128).astype(np.float32); J = dict(np.load(a.jobs, allow_pickle=False))   # read fully: lazy reads from two threads can fail; n = len(J['crisp'])
     opt = np.zeros((n, 64, 64), np.uint8); Eo = np.full(n, np.nan); Ec = np.full(n, np.nan)
     if os.path.exists(a.out):
-        d = np.load(a.out, allow_pickle=False)
-        if np.array_equal(d['crisp'], J['crisp']): opt, Eo, Ec = d['opt'], d['Eo'], d['Ec']
+        with np.load(a.out, allow_pickle=False) as d:      # close the file: Windows cannot replace an open file
+            if np.array_equal(d['crisp'], J['crisp']): opt, Eo, Ec = d['opt'].copy(), d['Eo'].copy(), d['Ec'].copy()
     todo = [r for r in range(n) if J['maxp'][r] < SKIP_ABOVE and np.isnan(Eo[r])]
     if a.limit: todo = todo[:a.limit]
     print('rows', n, 'to do', len(todo), 'workers', a.workers, flush=True)

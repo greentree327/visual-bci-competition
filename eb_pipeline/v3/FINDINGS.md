@@ -7,8 +7,8 @@ The earlier, runnable pipeline is `eb_pipeline/v2/`.
 
 ## Score status
 
-**No file from this method has been scored on the real leaderboard yet.** All numbers are held-out
-estimates from the training data.
+Best scored file: submission_v5.zip, **60.08155** (see "Leaderboard calibration"). The table below holds the
+estimates made before the first submission.
 
 | Cell | Our estimate | Public 59.31 method | Status |
 |---|---|---|---|
@@ -51,12 +51,12 @@ the encoder prediction with the four real training trials of the same session (e
 
 ## Things that did not help (do not repeat)
 
-- 10×21 ms bins, Poisson likelihood, drift covariance, per-trial gain.
+- 10×21 ms bins (superseded: they help with GPU encoders, see the 2026-12-22 section), Poisson likelihood, drift covariance, per-trial gain.
 - Per-direction calibrated likelihood (slope/intercept/model-error variance per eigen-direction): neutral.
 - **Fisher (E⁻¹H) reduced-rank likelihood**: every truncated rank is worse than full rank with our templates
   (mice1 Sinkhorn top-1 0.49 full → 0.36 at r=60, 0.43 at r=240). Fitting and scoring the calibration on the
   same proxy rows inflates results by ~1–1.5 points. `exp_fisher/fz.py`, `exp_fisher/fz.log`.
-- Gray / hedged output images: never beat a crisp guess at our confidence levels.
+- Gray / hedged output images without registration in the objective (superseded: the registration-aware, gated version helps, see below).
 - MBR vs Sinkhorn-argmax for Task 2: neutral on fresh rows.
 - More than one self-training round, or soft targets at T=4: hurts.
 - Adding in-sample CNNs on top of the GPU cross-fitted ensemble for Task 3: slightly worse.
@@ -86,6 +86,8 @@ the encoder prediction with the four real training trials of the same session (e
 |---|---|---|
 | submission_v3.zip (T1 exp_t1, T2 exp_t2b, T3 exp_t3b) | 55–57 | 55.97279 |
 | submission_v4.zip (T1 exp_t1, T2 exp_t2c/t2gpu, T3 exp_t3c) | 57–59 | 58.38912 |
+| submission_v5.zip (v4 + spikes-to-glyph decoder on T2 and T3) | 59.2–59.6 | 60.08155 |
+| submission_v6.zip (v5 + gated gray images) | about 61 | not submitted yet |
 
 Both scores fall inside the predicted ranges, so the session-4-blind proxy and the fresh-row Task 3 estimates can be used to rank methods.
 The v3 -> v4 gain is +2.42 mean = +14.5 cell points (predicted about +12 to +13 from the T2 and T3 proxies).
@@ -114,3 +116,27 @@ MLP from single-trial features to a 256-dim glyph embedding (cross-entropy over 
 repeats 0-2 and tested on repeat 3, alone and added to the exp_t3c likelihood with a weight chosen by NLL.
 Decoder alone 0.3-1.4% top-1 against 3.9-8.8% for the matching pipeline; the fitted weight was 0 in 7 of 8 cases.
 A GPU version with richer input, augmentation and multi-window views is being tested in exp_dec.
+
+## 2026-12-22: decoder, gray images, sweeps, ceiling
+
+Task 2 numbers are the session-4-blind proxy (n = 2,748 per mouse; SE about 0.010 mice1, 0.007 mice2).
+
+- **Decoder** (`exp_dec/`): contrastive spikes-to-glyph network added to the matching score. One-to-one accuracy
+  0.519 -> 0.561 (mice1), 0.210 -> 0.236 (mice2), weights cross-fitted (`exp_dec/comb_t2f.py`).
+- **Gray images** (`exp_img/`, `render_job/`): registration-aware expected-score optimisation, used only where it beats the crisp glyph
+  by 2 points. On 780 held-out rows: T3 +2.2 / +1.6, T2 +0.5 / +2.3 OCF. Weights over the top 32 glyphs are rescaled to sum to 1
+  (they hold 0.47 / 0.31 of the T3 probability); the held-out test used the same rescaling. Not tested: more candidates.
+- **21-ms bins with GPU encoders** (`exp_b10/`, 4 models): b10+w4 against b5+w4, one-to-one (T=1.5) 0.471 -> 0.479 and 0.167 -> 0.179,
+  NLL 2.34 -> 2.29 and 4.37 -> 4.27. The three views together: 0.482 / 0.187. Consistent on both mice, each about 1-2 SE.
+- **Encoder training sweep** (`exp_aug/table.md`, 13 arms x 4 models): image shifts, trial mixing, mixup, dropout, gain jitter, EMA/SWA/snapshots
+  and distillation do not help; Poisson loss is much worse. Only the Huber loss improves NLL on both mice (-0.02..-0.03 / -0.08).
+  Doubling the ensemble gives +0.016..0.019 (mice1), about 0 (mice2).
+- **Task 2 likelihood / shrinkage / stacking variants**: no established gain.
+- **Wider encoders** (one run each, CPU): 96 and 128 channels are worse than 48 at these epoch counts.
+- **Fine timing** (`exp_fine/`): with weights estimated without the held-out trial, bins below 25 ms identify worse, down to chance at 1 ms.
+  Computing the weights with the held-out trial included gives a false gain at 1 ms. Co-firing, latency and burst features were compared
+  only with that leaky version, and even there did not beat counts.
+- **Pre-onset (0-40 ms) regression**: explains 4-7% of trial noise; almost no gain once the full noise covariance is used.
+- **More shortcuts ruled out**: no test/train spike overlap above the background level, no scorer loophole with degenerate images.
+- **Ceiling study** (`exp_ceil_results.md`): simulated, assumes Gaussian noise on binned counts.
+- Architecture comparison (`exp_arch/`): not run yet. The first attempt had no GPU and was cut off after one arm.

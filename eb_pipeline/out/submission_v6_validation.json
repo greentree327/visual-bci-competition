@@ -1,0 +1,19 @@
+{
+ "out_t3_gpu.npz": {
+  "rows": 21984,
+  "optimised": 21772,
+  "gray_used": 9454,
+  "gray_fraction": 0.43
+ },
+ "out_t2.npz": {
+  "rows": 5496,
+  "optimised": 3463,
+  "gray_used": 844,
+  "gray_fraction": 0.1536
+ },
+ "rows": 30200,
+ "unique": 30200,
+ "same_ids_and_order_as_base": true,
+ "all_64x64_gray_png": true,
+ "unchanged_task1": true
+}
