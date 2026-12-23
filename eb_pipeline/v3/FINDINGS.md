@@ -347,3 +347,10 @@ This corrects the earlier conclusion that the order is not usable; the character
 - LESSON: the neutral evidence can rise for character-level look-alikes that repeat in all recordings. Terms must also pass the held-out Task 2 / Task 3 test before use.
 - Removing from 0-40 ms what the character's own later response explains (DB=60): worse, mice1 86.24 -> 84.23; mice2 nll 3.4127 top1 0.2951 OCF 43.38 (before: nll 3.363, OCF 44.79). That part is useful signal.
 - Not in any submission yet. TB=.07 for Task 2 only is worth about +0.1 on the leaderboard; bundle it with the next real gain.
+
+### Feedback, tempering and passes (v16)
+
+- Feeding the better Task-3 guesses back into the order (ptn.py; guesses regenerated without the held-out session): WORSE. mice1 86.24 -> 85.88 (full order) / 85.46 (own links left out); mice2 44.79 -> 44.23 / 44.10. The order gets sharper (sum p^2 1600 -> 1835) but less right. Keep the v9 guesses.
+- Tempering the order evidence (temper.py): x.7, .85, 1.2, separate factors per mouse, prior +-.7: none better in likelihood than 1/1/0.
+- More passes answers -> neighbour evidence -> answers (passes.py, TB=.07, one network): mice1 86.77, 86.70, 86.80, 86.94, 86.83, 86.67; mice2 44.93, 44.83, 45.25, 45.01, 45.32, 45.35. Best likelihood at pass 3-5. Baseline v15 setting (2 passes, no TB): 86.13 / 44.95. Differences of a few tenths are close to the noise.
+- v16 = v15 + Task 2 with TB=.07 and three passes with their own weights (real11.py). Task 1 and Task 3 unchanged. Expected about +0.1 to +0.15.
