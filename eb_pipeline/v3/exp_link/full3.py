@@ -24,6 +24,8 @@ def links(c,mm,NET=None):
         for f_ in L_: d=torch.load(f'{f_}_{mm}.pt'); p=X@d['w']; u=mlp('f',torch.cat([X,rt(X,nh),p],1)); v=mlp('g',torch.cat([B,rt(B,ny)],1)); q=.5*(((B@iS)*B).sum(1)-((B@iR)*B).sum(1)); Q=Q+(d['a']*((p@iR)@B.T-.5*((p@iR)*p).sum(1)[:,None]+q)+u[:,:-1]@v[:,:-1].T/4+v[:,-1])*(TS[mm]/len(L_))
     else: p=X@w; Q=(T(p@iR)@T(B).T+T(-.5*((p@iR)*p).sum(1))[:,None]+T(-.5*((B@iR)*B).sum(1)+.5*((B@iS)*B).sum(1)))*TS[mm]
     if RHO>0: Q[:4*N,:4*N]+=late(c,mm)*TS[mm]
+    if _os.environ.get('MASK','1')=='1':   # a trial never follows itself, nor another repeat of its own character
+        i_=torch.arange(n); Q[i_,i_]=-40.; o_=torch.arange(4); b_=torch.arange(min(n//4,N)); Q[(4*b_[:,None,None]+o_[None,:,None]),(4*b_[:,None,None]+o_[None,None,:])]=-40.
     r=torch.zeros(n)
     for _ in range(4): k=torch.logsumexp(Q+r[:,None],0); r=-torch.logsumexp(Q-k,1)
     return (Q+r[:,None]-k+np.log(n)).clamp(max=12).to(torch.float16)

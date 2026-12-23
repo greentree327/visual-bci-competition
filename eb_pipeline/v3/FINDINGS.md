@@ -297,3 +297,12 @@ This corrects the earlier conclusion that the order is not usable; the character
 - Task 3 proxy, carry-over evaluated per candidate character (`t3p.py`): mice1 s4 +2.82 +- 0.43, s1 +1.35 +- 0.39; mice2 s4 +0.40 +- 0.26, s1 +0.51 +- 0.26 over v9.
 - v12 = this model for Task 2 and Task 3 (`full3.py real`, `t3r.py`), images reused where they still fit.
 - Richer carry-over terms (`full4.py`, one network, mice1): base 82.96, whole trial i 82.34, four history windows 80.32, plus three windows of trial j 80.10. The simple base term stays.
+
+### Carry-over: self-match bug, clean control, label-free order metric
+
+- Metric: evidence of one recording for the order estimated from the other seven, sum log(1-P+P*LR). No labels needed; much less noisy than OCF. Characters of the order permuted = control.
+- Bug (in v12 too): a trial could be matched with itself in the Sinkhorn step, and the carry-over term gives that pair a huge score. Fixed in `full3.py` (MASK). Held-out Task 2 hardly moves: mice1 83.59 -> 83.30, mice2 43.19 -> 43.38 (nll slightly better in both).
+- With the fix the carry-over adds evidence +1221 +- 38 on 7852 (mice1) and +305 +- 17 on 3190 (mice2); before the fix it looked like +40 +- 39 for mice1. rho .6 is a little better than .45 (+137 +- 14, +49 +- 6).
+- `did.py`: supported minus unsupported pairs at equal link score, links without late activity: +2.16 +- 0.12 (mice1), +0.89 +- 0.11 (mice2); permuted order -0.25 +- 0.16, -0.22 +- 0.14. A first version included pairs of a character with itself and gave a false positive in the control.
+- Covariance learned from real links (`ll.py`): far worse than the assumed shape, but measured before the self-match fix, so not a valid comparison yet.
+- Chain message passing with a state carried along the chain (`bp2.py`): evidence of the unused recording 2444 -> 2546 after 3 rounds, then falls to 2284 after 18 (overconfident). No Task 2 gain (83.2, and 81.5 after 18 rounds).
