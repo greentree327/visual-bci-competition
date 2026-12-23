@@ -277,3 +277,8 @@ This corrects the earlier conclusion that the order is not usable; the character
 - Refitting the linear model on probable real links, anchored to the surrogate (`em2.py`): mice1 worse (76.1-78.6), mice2 41.5-42.4 vs 42.24, no gain. Mean late response of the preceding character (`tp.py`): +0.09 / +0.07 nats inside trials, not used.
 - Two steps ahead (a->b->c) also carries evidence, too few pairs to use (`st.py`).
 - v11 = network links for Task 2; Task 3 = geometric mean of the linear and network runs (the mean itself was not validated separately).
+
+### Contrastive decoder variants (siclink-enc-nc-a1, `exp_nc3/cmp_*.log`): no gain
+
+- Five training variants (avg, xday, tmpl, bs, all; two seeds each) are all weaker alone than the base recipe at two seeds (top-1 mice1 0.27-0.33 vs 0.33, mice2 0.10-0.12 vs 0.13).
+- Added to the v9 blend on held-out session 4: mice1 +0.14 to +0.40 (+- ~0.2), mice2 -0.29 to +0.08 (+- ~0.2). Best of ten comparisons, so no reliable gain; the base recipe stays.

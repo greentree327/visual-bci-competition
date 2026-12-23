@@ -1,0 +1,34 @@
+mice1 v9 blend (6 nets)          nll 1.6916 OCF 72.21 (+0.00 +- 0.00) w [0.44, 0.13, 0.37]
+mice1 blend, base x2             nll 1.7328 OCF 71.92 (-0.29 +- 0.33) w [0.46, 0.17, 0.29]
+mice1   alone base x2            nll 2.8950 top1 0.3261
+mice1   alone base x6            nll 2.6145 top1 0.3679
+mice1   alone avg gaze           nll 2.9364 top1 0.3268
+mice1   alone avg mem            nll 3.3754 top1 0.2558
+mice1   alone avg m4             nll 3.7873 top1 0.2158
+mice1 blend, avg x2              nll 1.7571 OCF 71.10 (-1.12 +- 0.42) w [0.46, 0.19, 0.25]
+mice1 v9 + avg x2                nll 1.6887 OCF 72.35 (+0.14 +- 0.19) w [0.43, 0.13, 0.32, 0.06]
+mice1 v9 + avg mem x2            nll 1.6911 OCF 72.44 (+0.22 +- 0.18) w [0.44, 0.13, 0.34, 0.12]
+mice1   alone xday gaze          nll 3.0127 top1 0.3057
+mice1   alone xday mem           nll 3.5525 top1 0.2260
+mice1   alone xday m4            nll 4.0753 top1 0.1707
+mice1 blend, xday x2             nll 1.7487 OCF 71.47 (-0.75 +- 0.40) w [0.46, 0.19, 0.29]
+mice1 v9 + xday x2               nll 1.6871 OCF 72.62 (+0.40 +- 0.22) w [0.44, 0.13, 0.3, 0.08]
+mice1 v9 + xday mem x2           nll 1.6875 OCF 72.38 (+0.16 +- 0.22) w [0.44, 0.13, 0.32, 0.37]
+mice1   alone tmpl gaze          nll 3.2399 top1 0.2842
+mice1   alone tmpl mem           nll 3.5518 top1 0.2344
+mice1   alone tmpl m4            nll 4.1223 top1 0.1710
+mice1 blend, tmpl x2             nll 1.7534 OCF 71.68 (-0.53 +- 0.43) w [0.47, 0.22, 0.23]
+mice1 v9 + tmpl x2               nll 1.6818 OCF 72.44 (+0.22 +- 0.28) w [0.43, 0.13, 0.29, 0.08]
+mice1 v9 + tmpl mem x2           nll 1.6911 OCF 72.21 (-0.01 +- 0.15) w [0.44, 0.13, 0.34, 0.14]
+mice1   alone bs gaze            nll 3.0428 top1 0.3009
+mice1   alone bs mem             nll 3.7811 top1 0.1965
+mice1   alone bs m4              nll 4.3356 top1 0.1467
+mice1 blend, bs x2               nll 1.7653 OCF 70.85 (-1.37 +- 0.44) w [0.47, 0.2, 0.33]
+mice1 v9 + bs x2                 nll 1.6868 OCF 72.57 (+0.35 +- 0.23) w [0.43, 0.13, 0.31, 0.09]
+mice1 v9 + bs mem x2             nll 1.6911 OCF 72.33 (+0.12 +- 0.13) w [0.44, 0.13, 0.35, 0.16]
+mice1   alone all gaze           nll 3.3427 top1 0.2660
+mice1   alone all mem            nll 3.5843 top1 0.2296
+mice1   alone all m4             nll 4.0857 top1 0.1867
+mice1 blend, all x2              nll 1.7713 OCF 71.04 (-1.17 +- 0.44) w [0.47, 0.25, 0.23]
+mice1 v9 + all x2                nll 1.6828 OCF 72.46 (+0.24 +- 0.23) w [0.43, 0.13, 0.31, 0.08]
+mice1 v9 + all mem x2            nll 1.6888 OCF 72.30 (+0.09 +- 0.20) w [0.44, 0.13, 0.33, 0.25]
