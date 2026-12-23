@@ -266,3 +266,5 @@ This corrects the earlier conclusion that the order is not usable; the character
 - Different order estimators (pairs, turbo, five-round clustering) agree within 0.03 NLL; feeding identities back does not snowball. The full order is not recovered: roughly 10 of the ~15 nats per link needed (rough estimate).
 - 0-40 ms is the best window at real boundaries (50 and 60 ms worse), averaging with the network adds nothing (`r6.py`, mice2 only).
 - `v10_build/`: v10a = new Task 2 and Task 3 answers; grey images reused from v8 / the v9 render where they still fit, new grey images are rendering.
+
+**Leaderboard: v10a (order method, partly reused images) = 64.17374**, up 2.95 from v8 (61.22609); the estimate before upload was about 64.
