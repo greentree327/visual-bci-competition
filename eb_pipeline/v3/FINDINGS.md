@@ -170,4 +170,5 @@ Session-4 proxy, decoder included, cross-fitted weights, one-to-one top-1; v5 = 
   Alone, ridge readout, unseen glyphs: FEV 0.704 / 0.759 (72 px) and 0.682 / 0.728 (112 px), against 0.397 / 0.467 for pixels and 0.827 / 0.821 for our encoder.
   Added to our encoder's errors it removes none of them (mice1 -0.002 +- 0.002, mice2 -0.008 +- 0.002 at 72 px). The best plain blend removes 0.7% (mice1) and 2.4% (mice2) of the error, too little to matter.
   Only the frozen core was tested, not a fine-tuned one.
-- **21-ms view on Task 3** (`exp_t3b20/`): running on CPU, no result yet.
+- **21-ms view on Task 3** (`exp_t3b20/`): no gain. Added to pipeline + decoder, one-to-one accuracy changes by -0.0015, +0.0007 (mice1 s1, s4) and +0.0004, -0.0007 (mice2), SE 0.001-0.002.
+  Without the decoder: +0.0011, +0.0007, +0.0036, +0.0018. Its encoder prior was mapped from the 42-ms and 50-ms heads; no 21-ms encoder blind to the held-out repeat exists.
