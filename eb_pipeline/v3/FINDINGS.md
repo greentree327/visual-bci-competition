@@ -316,3 +316,8 @@ This corrects the earlier conclusion that the order is not usable; the character
 - Links tied to the same round in all recordings, balanced within the round. Judged by a neutral test (left-out recording, 0-40 ms links only): order evidence +490 +- 37 on 7945 (mice1), +257 +- 23 on 3227 (mice2). WARNING: tests that include the clock or carry-over in the test recording give inflated gains (+38%, or far more with the shared clock), because two trials from the same time look alike without being neighbours.
 - Held-out Task 2, `full7.py`, one network, RHO .6: mice1 no clock 83.14 -> clock 86.08 (nll 1.249 -> 1.127); test clock reversed 77.63.
 - Network instead of the Gaussian for the carried-over state (`gate.py`): +3% (mice1), 0 (mice2). Not worth a GPU run.
+- Three networks with the clock, held-out Task 2: mice1 86.11, mice2 44.00 (one network 86.08, 43.95).
+- Task 3 proxy (`t3q.py`), new order without / with the session's own clock: mice1 s4 30.92 / 30.70, s1 26.86 / 27.01; mice2 s4 20.22 / 20.17, s1 21.61 / 21.80 (v12 method 30.16, 26.73, 20.12, 21.41). In that script the clock direction is flipped for mice1, so its "reversed" row is the right one there. Only 3 known repeats, so 2 rounds are missing in the proxy and 1 in the real data.
+- Loop of links and round assignments (`full8.py`): mice1 nll 1.127 -> 0.98-1.00 but OCF does not rise (85.2-86.1); mice2 falls to about 43. Not used.
+- Test sessions (`clk_s5.py`): mice1 session 5 has a weak clock (direction clear: order score 1.19 vs 0.26 reversed), mice2 session 5 none, so the Task 2 gain on the test data should be smaller than held out.
+- v13 = `real9.py` for Tasks 2 and 3; images reused where they still fit (exact scoring for all Task 2 rows, overlap rule for most Task 3 rows).
