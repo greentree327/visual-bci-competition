@@ -1,0 +1,19 @@
+{
+ "r_fb_t3.npz": {
+  "rows": 21984,
+  "optimised": 8367,
+  "gray_used": 8367,
+  "gray_fraction": 0.3806
+ },
+ "r_fb_t2.npz": {
+  "rows": 5496,
+  "optimised": 858,
+  "gray_used": 479,
+  "gray_fraction": 0.0872
+ },
+ "rows": 30200,
+ "unique": 30200,
+ "same_ids_and_order_as_base": true,
+ "all_64x64_gray_png": true,
+ "unchanged_task1": true
+}
