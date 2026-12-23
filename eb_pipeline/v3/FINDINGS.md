@@ -236,6 +236,7 @@ NLL improves in all four cells (5.44 -> 5.32, 5.26 -> 4.98, 5.97 -> 5.84, 6.23 -
   Real, but far too weak to use. Without the equal-use constraint a few "popular" pictures give a false overlap of about 0.09.
 - One trial tells about the next: at most about 2.6 nats (mice1) and 0.85-1.85 nats (mice2), measured inside trials (`exp_prev/g1.py`), i.e. optimistic. Recovering five round orders plus the unknown round of every trial needs roughly
   as much as all recordings contain, so recovery is not realistic with these methods.
-- **Task 3 is not one round**: its mean activity does not differ from the training trials of the same session, also not along the slow session clock (shift -0.03 to 0.04 sd, SE 0.021, `dr.py`).
+- **No evidence that Task 3 is one separate round, but not ruled out.** Its mean activity does not differ from the training trials of the same session (chi2/df 0.75-1.12), also not along the slow session clock
+  (shift -0.03 to 0.04 sd, SE 0.021, `dr.py`). Limits: the clock is clearly detectable only in mice2 session 4 and weakly in mice1 sessions 1-2, and a round in the middle of a session would show no shift.
   A similarity test had looked positive (z 10-50); that was trial-wise excitability, not order (`tt*.py`; do not reuse those z values).
 - Learned re-ranker on the blend (`exp_nc3/rr.py`): +0.4 / -0.2 at best, not used. More copies of the same network: 1 -> 6 nets gives +1.4 / +0.9 OCF in the blend, flattening.
