@@ -166,3 +166,5 @@ Session-4 proxy, decoder included, cross-fitted weights, one-to-one top-1; v5 = 
 - **v8** (`v8/`): v7 with the real-trial b5 decoder added to the mice1 Task 2 scores (10.2% of those answers change). Tasks 1 and 3 and mice2 as in v7. Proxy gain +0.0066 +- 0.0036 on one of six cells, about 0.1 LB. Built and checked: 446 Task 2 rows differ from v7, Tasks 1 and 3 identical. Not scored yet.
 - **Rules check**: section 6 of the competition rules allows external data and pretrained models that are public and free to all, if they are declared. Hand labeling of test records is not allowed.
 - **Status**: every model trained on the competition data alone now levels off at about 0.58 / 0.24 on the Task 2 proxy.
+- **Pretrained mouse visual cortex model** (`exp_fm/feat.py`): candidate is the MICrONS digital twin core (Wang et al., Nature 2025; code cajal/fnn, MIT; weights on the public bossdb bucket).
+  Weights downloaded, checksum matches. First run stopped on a batch-size cache error in our script; fixed, not rerun yet. No result.
