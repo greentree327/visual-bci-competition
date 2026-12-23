@@ -330,3 +330,11 @@ This corrects the earlier conclusion that the order is not usable; the character
 - Held-out Task 2, one network, clock on: mice1 86.08 -> 86.24 (nll 1.127 -> 1.090), mice2 43.95 -> 44.79 (nll 3.400 -> 3.363). Strength .15 and relearning from the better order: no better (`ordsave2.py`).
 - Task 3 proxy, session 4 (`t3s.py`): mice1 30.70 -> 31.30, mice2 20.17 -> 20.45. The map was learned with the held-out repeat's session in the data (5 directions only), so a small optimistic bias is possible.
 - v14 = `real10.py`. Same image reuse as v13.
+
+### After v14: what the previous-character signal is, and images
+
+- Clean check (left-out recording scored with 0-40 ms links only): orders built with the previous-character term are better, mice1 8435 -> 8958 (+523 +- 29), mice2 3484 -> 3766 (+282 +- 21). Caveat: the shared rank-5 map had seen the left-out recording's probable links.
+- `adapt.py`: pair-specific adaptation per neuron (response to b scaled by the response to a): no gain, mice1 -14 +- 8, mice2 -83 +- 16.
+- `pic.py`: picture of the previous character instead of its mean response: equal, not better (mice1 +323 vs +347, mice2 +926 vs +960). INK AMOUNT ALONE (one number) gives most of it: mice1 +272 to +349, mice2 +857 to +901. Response + picture at .06 each: mice1 +439, mice2 +943. The orders used here already contain the term, so these totals are larger than in the neutral test and only their ranking matters. The signal mostly says how heavy the previous character was, so it saturates.
+- Images: freshly optimised Task-3 images are NOT better than the images v14 picks (+0.02 +- 0.21 on 160 rows, scored on 48 characters sampled from the posterior). The earlier estimate of +0.2 to +0.4 was wrong; no GPU render needed. Spreading the optimisation over sampled unlikely characters is worse (-0.97 +- 0.13 vs the top 32).
+- Scoring all 11,467 reusable images exactly (`exact.py`, `combine.py`): 1,854 rows change, about +0.09 on the leaderboard by our own posterior. v15 = v14 answers with this choice.
