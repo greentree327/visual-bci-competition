@@ -287,3 +287,12 @@ This corrects the earlier conclusion that the order is not usable; the character
 
 - v11_full: all grey images rendered for the order-aware answers. Task 3 images were made for the v10a posterior; on 640 sampled rows, scored under the v11 posterior, they add +1.28 +- 0.10 over the reused images (this assumes the posterior is right).
 - `tm2/linknet_gpu.py`: links above 0.9 per design 578-611 (gru best), average of all six 542, scrambled 9-18. No design pins down more of the order than the linear model (629; scrambled 13-22), so bigger networks on the same inputs do not look like the way to the full order.
+
+### State carry-over between consecutive trials (correction, works)
+
+- CORRECTION: activity after 40 ms DOES share state with the previous trial. Pairs supported by the order from the other seven recordings vs pairs with the same link score that it rules out (`clk2.py`): whitened residual similarity 40-250 ms +1.4 to +2.0 (mice1, SE 0.32) and +0.6 to +0.8 (mice2, SE 0.23-0.25), in all 8 recordings. The earlier "0.005" note was wrong.
+- Used as a Gaussian term in the link score (`late()` in `full3.py`; cross-covariance = RHO x within-trial early/late covariance; RHO tried .3, .45, .6 on these rows).
+- Held-out Task 2 (v9 -> network links -> + carry-over): mice1 72.21 -> 80.37 -> 83.59 (+11.37 +- 0.60), mice2 40.23 -> 42.6 -> 43.19 (+2.96 +- 0.51).
+- Control with trials shuffled separately per recording: 77.97 against 80.29 without the term (one network), i.e. worse, as expected. One shuffle shared by all recordings is NOT a valid control (81.68): it keeps the recordings aligned.
+- Task 3 proxy, carry-over evaluated per candidate character (`t3p.py`): mice1 s4 +2.82 +- 0.43, s1 +1.35 +- 0.39; mice2 s4 +0.40 +- 0.26, s1 +0.51 +- 0.26 over v9.
+- v12 = this model for Task 2 and Task 3 (`full3.py real`, `t3r.py`), images reused where they still fit.

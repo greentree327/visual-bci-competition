@@ -1,0 +1,19 @@
+{
+ "r_t3.npz": {
+  "rows": 21984,
+  "optimised": 11090,
+  "gray_used": 10967,
+  "gray_fraction": 0.4989
+ },
+ "r_t2.npz": {
+  "rows": 5496,
+  "optimised": 706,
+  "gray_used": 487,
+  "gray_fraction": 0.0886
+ },
+ "rows": 30200,
+ "unique": 30200,
+ "same_ids_and_order_as_base": true,
+ "all_64x64_gray_png": true,
+ "unchanged_task1": true
+}
