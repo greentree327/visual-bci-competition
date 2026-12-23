@@ -166,7 +166,8 @@ Session-4 proxy, decoder included, cross-fitted weights, one-to-one top-1; v5 = 
 - **v8** (`v8/`): v7 with the real-trial b5 decoder added to the mice1 Task 2 scores (10.2% of those answers change). Tasks 1 and 3 and mice2 as in v7. Proxy gain +0.0066 +- 0.0036 on one of six cells, about 0.1 LB. Built and checked: 446 Task 2 rows differ from v7, Tasks 1 and 3 identical. Not scored yet.
 - **Rules check**: section 6 of the competition rules allows external data and pretrained models that are public and free to all, if they are declared. Hand labeling of test records is not allowed.
 - **Status**: every model trained on the competition data alone now levels off at about 0.58 / 0.24 on the Task 2 proxy.
-- **Pretrained mouse visual cortex model** (`exp_fm/feat.py`): candidate is the MICrONS digital twin core (Wang et al., Nature 2025; code cajal/fnn, MIT; weights on the public bossdb bucket).
-  Weights downloaded, checksum matches. First run stopped on a batch-size cache error in our script; fixed, and the core runs. Features for all
-  2,748 glyphs are being computed at two display sizes (72 and 112 px on the 144x256 monitor). `exp_fm/test.py` then asks if they predict the errors of our cross-fitted encoder
-  (FEV 0.827 / 0.821 on the 16-trial means). Baseline: raw pixels remove none of that error (-0.004 +- 0.001 / -0.003 +- 0.001).
+- **Pretrained mouse visual cortex model** (`exp_fm/`): MICrONS digital twin core (Wang et al., Nature 2025; code cajal/fnn, MIT), frozen, glyphs at 72 and 112 px on its 144x256 monitor. Not useful.
+  Alone, ridge readout, unseen glyphs: FEV 0.704 / 0.759 (72 px) and 0.682 / 0.728 (112 px), against 0.397 / 0.467 for pixels and 0.827 / 0.821 for our encoder.
+  Added to our encoder's errors it removes none of them (mice1 -0.002 +- 0.002, mice2 -0.008 +- 0.002 at 72 px). The best plain blend removes 0.7% (mice1) and 2.4% (mice2) of the error, too little to matter.
+  Only the frozen core was tested, not a fine-tuned one.
+- **21-ms view on Task 3** (`exp_t3b20/`): running on CPU, no result yet.

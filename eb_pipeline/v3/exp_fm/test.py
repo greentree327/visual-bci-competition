@@ -1,5 +1,5 @@
 # do the pretrained features predict what our cross-fitted encoder gets wrong? ridge on kernels, same character folds as the encoder; everything out of fold.
-import numpy as np,sys,os,torch; torch.set_num_threads(4); m=sys.argv[1]; FE=sys.argv[2:]; N=2748; T=os.environ['SIC_TMP']
+import numpy as np,sys,os,torch; torch.set_num_threads(2); m=sys.argv[1]; FE=sys.argv[2:]; N=2748; T=os.environ['SIC_TMP']
 Z=np.load(T+f'Z_{m}_b5.npy').astype(np.float64); d=np.load(f'/home/user/work/exp_gpu/pred_{m}.npz',allow_pickle=False); E=d['b5_cnn2_cf'].astype(np.float64); fo=d['folds'].astype(int)
 c=lambda a:a-a.mean(-2,keepdims=True); Y=c(Z.mean(2)); E=c(E); y=Y.mean(0); e=E.mean(0); nv=(Z.var(2,ddof=1).mean(1)/4).mean(0)/4; R=y-e        # session mean of 16 trials
 err0=((R**2).mean(0)-nv); sv=y.var(0)-nv; print(m,'encoder alone: FEV %.4f'%(1-err0.sum()/sv.sum()),flush=True)
