@@ -246,3 +246,14 @@ NLL improves in all four cells (5.44 -> 5.32, 5.26 -> 4.98, 5.97 -> 5.84, 6.23 -
 - `exp_all/s1.py`, Task 2 held-out session 4, OCF over the v9 blend: learned matching +0.05 +- 0.18 / 0.00, real-trial decoder 0 / 0, no-gaze pipeline -0.39 +- 0.12 / 0.00 (mice1 / mice2).
 - Reminder from `exp_ceil_results.md` (simulated, not measured, +-5 points on Task 2): matching trials to PERFECT templates gives about 65 on the leaderboard, about 68 with 21-ms bins. It has no per-trial gaze, which may raise it.
   On this estimate better templates alone do not reach 70.
+
+## 2026-12-23: presentation order from single-trial links (`exp_link/`) - works
+
+Host: inferring the order solely from the released recordings is permitted (thread 770969). Idea: the end of one trial continues into the start of the next, so score every pair of trials for "j directly follows i".
+This corrects the earlier conclusion that the order is not usable; the character-average approach (`exp_ord2`) was too weak.
+
+- Link score: linear-Gaussian model, history before a cut -> next 40 ms, trained on cuts INSIDE trials (no labels). Held-out information about 2.6 / 1.4 nats per link (mice1 / mice2).
+- Applied to real trial boundaries, all 28 pairs of recordings (4 days x 2 mice) agree on which character follows which: z 16-93; reversed direction and scrambled characters -2 to 3.6.
+- Eight recordings combined: 629 links above 0.9 (scrambled 22), 179 above 0.99 (scrambled 0) of about 13,700. A linked pair is adjacent in exactly one of the five rounds.
+- Held-out Task 3 (repeat 4, own labels and trials excluded), OCF gain over the v9 blend: mice1 s4 +1.93 +- 0.39, s1 +0.67 +- 0.33, mice2 s4 +0.27 +- 0.24, s1 +0.27 +- 0.25; scrambled -0.23 to +0.12 (`t3o.py`).
+- Did not help: training on the probable real links (`em1.py`, overfits); the residual after the first 40 ms (`r4.py`: large gain inside trials, none at real boundaries).
