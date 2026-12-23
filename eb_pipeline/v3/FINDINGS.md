@@ -167,4 +167,6 @@ Session-4 proxy, decoder included, cross-fitted weights, one-to-one top-1; v5 = 
 - **Rules check**: section 6 of the competition rules allows external data and pretrained models that are public and free to all, if they are declared. Hand labeling of test records is not allowed.
 - **Status**: every model trained on the competition data alone now levels off at about 0.58 / 0.24 on the Task 2 proxy.
 - **Pretrained mouse visual cortex model** (`exp_fm/feat.py`): candidate is the MICrONS digital twin core (Wang et al., Nature 2025; code cajal/fnn, MIT; weights on the public bossdb bucket).
-  Weights downloaded, checksum matches. First run stopped on a batch-size cache error in our script; fixed, not rerun yet. No result.
+  Weights downloaded, checksum matches. First run stopped on a batch-size cache error in our script; fixed, and the core runs. Features for all
+  2,748 glyphs are being computed at two display sizes (72 and 112 px on the 144x256 monitor). `exp_fm/test.py` then asks if they predict the errors of our cross-fitted encoder
+  (FEV 0.827 / 0.821 on the 16-trial means). Baseline: raw pixels remove none of that error (-0.004 +- 0.001 / -0.003 +- 0.001).
