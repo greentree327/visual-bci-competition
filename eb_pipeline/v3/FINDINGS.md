@@ -221,3 +221,8 @@ The real-trial decoder (`exp_syn`) gets weight 0 once the network is in and is d
 
 Alone it ranks the right character first for 0-0.15% of rows (chance 0.04%); top 20: 0.8-1.6% (chance 0.7%). It adds about +1.1 OCF to one of six
 cells. Knowing the true order would be worth about +6.5 LB points in our Task 3 simulation, still far from 90. How the top teams score 77-96 is not known to us.
+
+### Contrastive network on Task 3 (held-out repeat 3, networks trained on repeats 0-2, 6 nets per mouse, `exp_nc/blend_t3_net.log`)
+
+OCF change against v8, crisp images: mice1 s1 +1.34 +- 0.34, s4 +0.83 +- 0.40 (including per-trial gaze, +0.69 / +0.64 of it); mice2 s1 +0.08 +- 0.29, s4 +0.46 +- 0.25.
+NLL improves in all four cells (5.44 -> 5.32, 5.26 -> 4.98, 5.97 -> 5.84, 6.23 -> 6.14). Used in v9 (weights `v9_build/w3.json`).

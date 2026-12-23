@@ -1,0 +1,2 @@
+set -e; cd /home/user/work/v9; O=/home/user/visual-bci-competition/eb_pipeline/out; python3 -I split.py
+for v in v9 early; do n=$([ $v = v9 ] && echo submission_v9 || echo submission_v9_fingerprint); python3 -I make_submission.py $O/submission_v8.zip $O/$n.zip --pictures /home/user/data/official/train/pictures.npz out_v9t3.npz r_t2_$v.npz > $O/${n}_validation.json; cat $O/${n}_validation.json; done; ls -la $O/submission_v9*
