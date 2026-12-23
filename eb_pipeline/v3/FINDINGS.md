@@ -354,3 +354,9 @@ This corrects the earlier conclusion that the order is not usable; the character
 - Tempering the order evidence (temper.py): x.7, .85, 1.2, separate factors per mouse, prior +-.7: none better in likelihood than 1/1/0.
 - More passes answers -> neighbour evidence -> answers (passes.py, TB=.07, one network): mice1 86.77, 86.70, 86.80, 86.94, 86.83, 86.67; mice2 44.93, 44.83, 45.25, 45.01, 45.32, 45.35. Best likelihood at pass 3-5. Baseline v15 setting (2 passes, no TB): 86.13 / 44.95. Differences of a few tenths are close to the noise.
 - v16 = v15 + Task 2 with TB=.07 and three passes with their own weights (real11.py). Task 1 and Task 3 unchanged. Expected about +0.1 to +0.15.
+
+### Millisecond timing and real-boundary correction (after v16)
+
+- `isi.py`: per-unit table of (time since last spike, time to first spike) in 1-ms steps, tested inside trials of session 4 at 200/210 ms: adds +0.06 to +0.08 nats for mice1 (network alone 3.7 nats above chance), 0 for mice2. Refractory/burst rules are weak in these units. Closed.
+- `fitc.py`: low-rank (5) correction from the previous TRIAL to the next 0-40 ms, learned on probable real links. Directions repeat across recordings (z 5 to 28 in left-out ones, one direction of mice2 session 4 flips). Strength .1 (TCS=.1, with TB=.07): Task 2 third pass mice1 86.80 -> 86.79 (nll .981 -> .976), mice2 45.25 -> 45.67; Task 3 proxy session 4 mice1 31.36 -> 31.45, mice2 20.42 -> 20.62 (v14: 31.30 / 20.45). Strength .25: worse. Worth about +0.1; not in a submission yet.
+- Kaggle read access works again. Latest scored submission is still v10a (64.17374); v11-v16 were never uploaded. No new public notebook above 63.04.

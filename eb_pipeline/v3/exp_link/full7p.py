@@ -41,6 +41,7 @@ def deown(B,c,mm):   # remove from the first 40 ms what the character's OWN visu
     U=UN[mm]; n4_=4*N; b=B[:n4_].view(N,4,-1).mean(1); f=lambda a,z:np.sqrt(c[:n4_][...,z]-c[:n4_][...,a]+.375).astype(np.float32).reshape(N,4,U).mean(1); x=T(np.concatenate([f(40,60),f(60,90),f(90,130),f(130,250)],1)); x=(x-x.mean(0))/(x.std(0)+1e-3); _,_,vt=torch.linalg.svd(x,full_matrices=False); x=x@vt[:DB].T; x=x/x.std(0)
     W=torch.linalg.solve(x.T@x+30*torch.eye(DB),x.T@(b-b.mean(0))); p=x@W; q=torch.randperm(N,generator=torch.Generator().manual_seed(3)); Wq=torch.linalg.solve(x.T@x+30*torch.eye(DB),x[q].T@(b-b.mean(0))); print('    own response explains %.4f of the group-mean variance of 0-40 ms (shuffled %.4f)'%((p**2).sum()/((b-b.mean(0))**2).sum(),((x[q]@Wq)**2).sum()/((b-b.mean(0))**2).sum()),flush=True)
     B=B.clone(); B[:n4_]-=p.repeat_interleave(4,0); return B
+TCS=float(_os.environ.get('TCS','0'))
 def links(c,mm,NET=None):
     z=np.load(f'MA_{mm}.npz'); w,iR,iS=z['w'],z['iR'],z['iS']; X,B=F(c,250,list(z['eh']),-1),F(c,0,list(z['ey']),1); X=(X-X.mean(0))/(X.std(0)+.05); B=(B-B.mean(0))/(B.std(0)+.05); n=len(X); Un=UN[mm]
     if NET:
@@ -48,6 +49,8 @@ def links(c,mm,NET=None):
         Q=0; L_=NET.split(',')
         for f_ in L_: d=torch.load(f'{f_}_{mm}.pt'); p=X@d['w']; u=mlp('f',torch.cat([X,rt(X,nh),p],1)); v=mlp('g',torch.cat([B,rt(B,ny)],1)); q=.5*(((B@iS)*B).sum(1)-((B@iR)*B).sum(1)); Q=Q+(d['a']*((p@iR)@B.T-.5*((p@iR)*p).sum(1)[:,None]+q)+u[:,:-1]@v[:,:-1].T/4+v[:,-1])*(TS[mm]/len(L_))
     else: p=X@w; Q=(T(p@iR)@T(B).T+T(-.5*((p@iR)*p).sum(1))[:,None]+T(-.5*((B@iR)*B).sum(1)+.5*((B@iS)*B).sum(1)))*TS[mm]
+    if NET and TCS>0:
+        o_=torch.load(f"TC_{mm}_{'123' if (_mode=='proxy' and mm==pm) else '1234'}.pt"); d_=TCS*(X@o_['M']); g_=d_@o_['iR']; Q=Q+g_@B.T-(g_*(X@o_['w'])).sum(1)[:,None]-.5*(g_*d_).sum(1)[:,None]
     if NET and (TA>0 or TB>0): Q[:4*N]+=tailterm(X,B,mm)
     if RHO>0: Q[:4*N,:4*N]+=late(c,mm)*TS[mm]
     if PV>0: Q[:4*N,:4*N]+=prevterm(c,mm)*TS[mm]/.8
