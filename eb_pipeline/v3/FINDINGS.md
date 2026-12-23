@@ -172,3 +172,4 @@ Session-4 proxy, decoder included, cross-fitted weights, one-to-one top-1; v5 = 
   Only the frozen core was tested, not a fine-tuned one.
 - **21-ms view on Task 3** (`exp_t3b20/`): no gain. Added to pipeline + decoder, one-to-one accuracy changes by -0.0015, +0.0007 (mice1 s1, s4) and +0.0004, -0.0007 (mice2), SE 0.001-0.002.
   Without the decoder: +0.0011, +0.0007, +0.0036, +0.0018. Its encoder prior was mapped from the 42-ms and 50-ms heads; no 21-ms encoder blind to the held-out repeat exists.
+- **Trial-pair training of the best decoder** (`exp_syn/pair.py`, weights 0.5 and 1.0, 3 seeds each, against arm `real`): running on GPU, no result yet.
