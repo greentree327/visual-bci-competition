@@ -296,3 +296,4 @@ This corrects the earlier conclusion that the order is not usable; the character
 - Control with trials shuffled separately per recording: 77.97 against 80.29 without the term (one network), i.e. worse, as expected. One shuffle shared by all recordings is NOT a valid control (81.68): it keeps the recordings aligned.
 - Task 3 proxy, carry-over evaluated per candidate character (`t3p.py`): mice1 s4 +2.82 +- 0.43, s1 +1.35 +- 0.39; mice2 s4 +0.40 +- 0.26, s1 +0.51 +- 0.26 over v9.
 - v12 = this model for Task 2 and Task 3 (`full3.py real`, `t3r.py`), images reused where they still fit.
+- Richer carry-over terms (`full4.py`, one network, mice1): base 82.96, whole trial i 82.34, four history windows 80.32, plus three windows of trial j 80.10. The simple base term stays.
