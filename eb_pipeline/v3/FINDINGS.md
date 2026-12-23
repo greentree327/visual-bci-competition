@@ -307,3 +307,12 @@ This corrects the earlier conclusion that the order is not usable; the character
 - Covariance learned from real links (`ll.py`): far worse than the assumed shape, but measured before the self-match fix, so not a valid comparison yet.
 - Chain message passing with a state carried along the chain (`bp2.py`): evidence of the unused recording 2444 -> 2546 after 3 rounds, then falls to 2284 after 18 (overconfident). No Task 2 gain (83.2, and 81.5 after 18 rounds).
 - Tuning the carry-over term with the label-free metric (`ll3.py`, after the fix; about 18 settings compared on the same recordings, so the best ones are slightly optimistic): best changes are worth about 1% (raw 40-250 ms activity of the second trial: +83 +- 18 mice1, +23 +- 6 mice2; whole first trial +61 +- 15, +15 +- 8). Mixing in 10% of the covariance learned from real links helps mice1 (+96 +- 15) but not mice2 (-16 +- 8); 20% or more hurts both. The term is close to its limit in this form.
+
+### Session clock (new, works)
+
+- `clock.py`: slow drift leaves a mark without any order or label: along one direction of the activity the character means vary LESS than chance, because the repeats sit in different rounds. Held-out F (chance 1.00): mice1 .66 .53 .95 .72, mice2 .96 .82 .96 .49 (sessions 1-4). Trials shuffled: 0.97 to 1.03. Artificial drift reproduces it.
+- `clk8.py`: time posterior per trial (5 rounds x 3 positions), EM, cross-fitted over characters, strength calibrated on unseen characters. Earlier versions (`clk5`-`clk7`) were overfitted or used an approximate likelihood that rewarded shuffled data.
+- `jclk.py`: one position per character and round shared by all recordings: +2.5 nats per unseen character (early stopping is needed; it overfits after about 4 steps).
+- Links tied to the same round in all recordings, balanced within the round. Judged by a neutral test (left-out recording, 0-40 ms links only): order evidence +490 +- 37 on 7945 (mice1), +257 +- 23 on 3227 (mice2). WARNING: tests that include the clock or carry-over in the test recording give inflated gains (+38%, or far more with the shared clock), because two trials from the same time look alike without being neighbours.
+- Held-out Task 2, `full7.py`, one network, RHO .6: mice1 no clock 83.14 -> clock 86.08 (nll 1.249 -> 1.127); test clock reversed 77.63.
+- Network instead of the Gaussian for the carried-over state (`gate.py`): +3% (mice1), 0 (mice2). Not worth a GPU run.
