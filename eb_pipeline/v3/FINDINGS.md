@@ -338,3 +338,12 @@ This corrects the earlier conclusion that the order is not usable; the character
 - `pic.py`: picture of the previous character instead of its mean response: equal, not better (mice1 +323 vs +347, mice2 +926 vs +960). INK AMOUNT ALONE (one number) gives most of it: mice1 +272 to +349, mice2 +857 to +901. Response + picture at .06 each: mice1 +439, mice2 +943. The orders used here already contain the term, so these totals are larger than in the neutral test and only their ranking matters. The signal mostly says how heavy the previous character was, so it saturates.
 - Images: freshly optimised Task-3 images are NOT better than the images v14 picks (+0.02 +- 0.21 on 160 rows, scored on 48 characters sampled from the posterior). The earlier estimate of +0.2 to +0.4 was wrong; no GPU render needed. Spreading the optimisation over sampled unlikely characters is worse (-0.97 +- 0.13 vs the top 32).
 - Scoring all 11,467 reusable images exactly (`exact.py`, `combine.py`): 1,854 rows change, about +0.09 on the leaderboard by our own posterior. v15 = v14 answers with this choice.
+
+### Clean mean response of the previous character as predictor of the next 0-40 ms (tail.py): mostly a false gain
+
+- Neutral evidence on top of links + previous-character term: mice1 +574 +- 26 (+6%), mice2 +845 +- 50 (+16%, rank 5 x .1); wrong-character control about -1000. But inside trials the character mean adds nothing to the prediction (unexplained variance 0.6001 vs 0.6002).
+- Held-out Task 2 (TB=.07, one network): mice1 86.24 -> 86.77 (nll 1.090 -> 1.083), mice2 44.79 -> 44.93 (3.363 -> 3.349). Adding the inside-trial map (TA=.4): not better.
+- Task 3 proxy session 4, leak-free (t3u.py): order term only, mice1 31.30 -> 31.36, mice2 20.45 -> 20.42 (no gain); with the term scoring the candidate characters themselves, likelihood gets worse (4.720 -> 4.729, 6.002 -> 6.015). A real identity signal would have helped there.
+- LESSON: the neutral evidence can rise for character-level look-alikes that repeat in all recordings. Terms must also pass the held-out Task 2 / Task 3 test before use.
+- Removing from 0-40 ms what the character's own later response explains (DB=60): worse, mice1 86.24 -> 84.23; mice2 nll 3.4127 top1 0.2951 OCF 43.38 (before: nll 3.363, OCF 44.79). That part is useful signal.
+- Not in any submission yet. TB=.07 for Task 2 only is worth about +0.1 on the leaderboard; bundle it with the next real gain.

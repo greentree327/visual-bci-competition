@@ -26,13 +26,29 @@ def prevterm(c,mm):   # effect of the previous character on the response 40-110 
     f=M@o['V']; f=(f-f.mean(0))/f.std(0); Z=0
     for (B0,L,Bh),y in zip(o['win'],Y): w=torch.linalg.solve_triangular(L,(y-e0@B0).T,upper=False).T; p=PV*(f@Bh); Z=Z+p@w.T-.5*(p*p).sum(1)[:,None]
     return Z.repeat_interleave(4,0)
+TA=float(_os.environ.get('TA','0')); TB=float(_os.environ.get('TB','0')); TXF=float(_os.environ.get('TXF','.5')); MT={}
+def tailterm(X,B,mm):   # clean mean response of the previous character (other sessions) predicts the first 40 ms of the next trial; rows = first 4N trials (groups of 4), columns = every trial
+    tr=[1,2,3] if (_mode=='proxy' and mm==pm) else [1,2,3,4]; o=torch.load(f"TL_{mm}_{''.join(map(str,tr))}.pt"); n4_=4*N; sc=TXF
+    if CUR is not None and CUR[0]==mm and CUR[1] in tr:
+        for s_ in tr:
+            if (mm,s_) not in MT: a=F(cum(load(mm,s_)[0]),250,list(np.load(f'MA_{mm}.npz')['eh']),-1); MT[mm,s_]=T((a-a.mean(0))/(a.std(0)+.05)).view(N,4,-1).mean(1)
+        M=sum(MT[mm,s_] for s_ in tr if s_!=CUR[1])/(len(tr)-1); sc=1.
+    else: M=X[:n4_].view(N,4,-1).mean(1)
+    if sc==0: return 0.
+    M=M-M.mean(0); f=M@o['V'][:,:40]; f=f/f.std(0); d=sc*(TA*(X[:n4_]@o['dX']+(M@o['V']@o['dM']).repeat_interleave(4,0))+TB*(f@o['Bm']).repeat_interleave(4,0)); g=d@o['iR']; return g@B.T-(g*(X[:n4_]@o['w'])).sum(1)[:,None]-.5*(g*d).sum(1)[:,None]
+DB=int(_os.environ.get('DB','0'))
+def deown(B,c,mm):   # remove from the first 40 ms what the character's OWN visual response explains (own-response PCs of the group mean, ridge)
+    U=UN[mm]; n4_=4*N; b=B[:n4_].view(N,4,-1).mean(1); f=lambda a,z:np.sqrt(c[:n4_][...,z]-c[:n4_][...,a]+.375).astype(np.float32).reshape(N,4,U).mean(1); x=T(np.concatenate([f(40,60),f(60,90),f(90,130),f(130,250)],1)); x=(x-x.mean(0))/(x.std(0)+1e-3); _,_,vt=torch.linalg.svd(x,full_matrices=False); x=x@vt[:DB].T; x=x/x.std(0)
+    W=torch.linalg.solve(x.T@x+30*torch.eye(DB),x.T@(b-b.mean(0))); p=x@W; q=torch.randperm(N,generator=torch.Generator().manual_seed(3)); Wq=torch.linalg.solve(x.T@x+30*torch.eye(DB),x[q].T@(b-b.mean(0))); print('    own response explains %.4f of the group-mean variance of 0-40 ms (shuffled %.4f)'%((p**2).sum()/((b-b.mean(0))**2).sum(),((x[q]@Wq)**2).sum()/((b-b.mean(0))**2).sum()),flush=True)
+    B=B.clone(); B[:n4_]-=p.repeat_interleave(4,0); return B
 def links(c,mm,NET=None):
     z=np.load(f'MA_{mm}.npz'); w,iR,iS=z['w'],z['iR'],z['iS']; X,B=F(c,250,list(z['eh']),-1),F(c,0,list(z['ey']),1); X=(X-X.mean(0))/(X.std(0)+.05); B=(B-B.mean(0))/(B.std(0)+.05); n=len(X); Un=UN[mm]
     if NET:
-        X,B,iR,iS=T(X),T(B),T(iR),T(iS); nh,ny=X.shape[1]//Un,B.shape[1]//Un; ln=torch.nn.functional.linear; ge=torch.nn.functional.gelu; mlp=lambda p,x:ln(ge(ln(ge(ln(x,d[p+'.0.weight'],d[p+'.0.bias'])),d[p+'.3.weight'],d[p+'.3.bias'])),d[p+'.6.weight'],d[p+'.6.bias']); rt=lambda x,k:x.view(len(x),k,Un).mean(2)*3
+        X,B,iR,iS=T(X),T(B),T(iR),T(iS); B=deown(B,c,mm) if DB>0 else B; nh,ny=X.shape[1]//Un,B.shape[1]//Un; ln=torch.nn.functional.linear; ge=torch.nn.functional.gelu; mlp=lambda p,x:ln(ge(ln(ge(ln(x,d[p+'.0.weight'],d[p+'.0.bias'])),d[p+'.3.weight'],d[p+'.3.bias'])),d[p+'.6.weight'],d[p+'.6.bias']); rt=lambda x,k:x.view(len(x),k,Un).mean(2)*3
         Q=0; L_=NET.split(',')
         for f_ in L_: d=torch.load(f'{f_}_{mm}.pt'); p=X@d['w']; u=mlp('f',torch.cat([X,rt(X,nh),p],1)); v=mlp('g',torch.cat([B,rt(B,ny)],1)); q=.5*(((B@iS)*B).sum(1)-((B@iR)*B).sum(1)); Q=Q+(d['a']*((p@iR)@B.T-.5*((p@iR)*p).sum(1)[:,None]+q)+u[:,:-1]@v[:,:-1].T/4+v[:,-1])*(TS[mm]/len(L_))
     else: p=X@w; Q=(T(p@iR)@T(B).T+T(-.5*((p@iR)*p).sum(1))[:,None]+T(-.5*((B@iR)*B).sum(1)+.5*((B@iS)*B).sum(1)))*TS[mm]
+    if NET and (TA>0 or TB>0): Q[:4*N]+=tailterm(X,B,mm)
     if RHO>0: Q[:4*N,:4*N]+=late(c,mm)*TS[mm]
     if PV>0: Q[:4*N,:4*N]+=prevterm(c,mm)*TS[mm]/.8
     if _os.environ.get('MASK','1')=='1':   # a trial never follows itself, nor another repeat of its own character
