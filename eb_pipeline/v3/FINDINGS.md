@@ -226,3 +226,16 @@ cells. Knowing the true order would be worth about +6.5 LB points in our Task 3 
 
 OCF change against v8, crisp images: mice1 s1 +1.34 +- 0.34, s4 +0.83 +- 0.40 (including per-trial gaze, +0.69 / +0.64 of it); mice2 s1 +0.08 +- 0.29, s4 +0.46 +- 0.25.
 NLL improves in all four cells (5.44 -> 5.32, 5.26 -> 4.98, 5.97 -> 5.84, 6.23 -> 6.14). Used in v9 (weights `v9_build/w3.json`).
+
+## 2026-12-23 (morning): presentation order, second attempt
+
+- **Rule clarified.** Host, thread 770969: "inferring or reconstructing the stimulus presentation order solely from the released neural recordings is permitted"; unlabelled test recordings may be used for
+  normalisation, calibration, session parameters / EM and joint assignment. The host is also reviewing the recent high scores (thread 771660).
+- The previous character leaves a trace beyond 0-40 ms, up to about 130 ms, in both mice (`exp_ord2/a2.py`, same-character minus different-character control).
+- EM for the previous character (`em6.py`, cross-fitted over characters, every picture used equally often): the two mice name the same predecessor above chance (mice1 top-5 in mice2 top-20: 0.0132, scrambled 0.0060 +- 0.0005).
+  Real, but far too weak to use. Without the equal-use constraint a few "popular" pictures give a false overlap of about 0.09.
+- One trial tells about the next: at most about 2.6 nats (mice1) and 0.85-1.85 nats (mice2), measured inside trials (`exp_prev/g1.py`), i.e. optimistic. Recovering five round orders plus the unknown round of every trial needs roughly
+  as much as all recordings contain, so recovery is not realistic with these methods.
+- **Task 3 is not one round**: its mean activity does not differ from the training trials of the same session, also not along the slow session clock (shift -0.03 to 0.04 sd, SE 0.021, `dr.py`).
+  A similarity test had looked positive (z 10-50); that was trial-wise excitability, not order (`tt*.py`; do not reuse those z values).
+- Learned re-ranker on the blend (`exp_nc3/rr.py`): +0.4 / -0.2 at best, not used. More copies of the same network: 1 -> 6 nets gives +1.4 / +0.9 OCF in the blend, flattening.

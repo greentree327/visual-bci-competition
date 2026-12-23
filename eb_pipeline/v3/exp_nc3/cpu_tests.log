@@ -1,0 +1,16 @@
+mice1 1 nets alone nll 3.2532 top1 0.2725 | blend nll 1.7735 OCF 70.80
+mice1 2 nets alone nll 2.8611 top1 0.3315 | blend nll 1.7328 OCF 71.92
+mice1 4 nets alone nll 2.6925 top1 0.3559 | blend nll 1.7053 OCF 71.97
+mice1 6 nets alone nll 2.6145 top1 0.3679 | blend nll 1.6916 OCF 72.21
+mice2 1 nets alone nll 4.8835 top1 0.0998 | blend nll 3.6738 OCF 39.35
+mice2 2 nets alone nll 4.6036 top1 0.1236 | blend nll 3.6551 OCF 39.68
+mice2 4 nets alone nll 4.4579 top1 0.1383 | blend nll 3.6372 OCF 39.74
+mice2 6 nets alone nll 4.4174 top1 0.1430 | blend nll 3.6358 OCF 40.23
+mice1 fixed weights nll 1.6916 OCF 72.21
+mice1 reranker hid 16 wd 0.01: nll 1.3717 OCF 72.38 (+0.16 +- 0.23)
+mice1 reranker hid 32 wd 0.1: nll 1.3723 OCF 72.32 (+0.11 +- 0.24)
+mice1 reranker hid 0 wd 0.01: nll 1.3805 OCF 72.60 (+0.39 +- 0.24)
+mice2 fixed weights nll 3.6358 OCF 40.23
+mice2 reranker hid 16 wd 0.01: nll 3.4825 OCF 40.03 (-0.20 +- 0.26)
+mice2 reranker hid 32 wd 0.1: nll 3.4886 OCF 39.97 (-0.26 +- 0.25)
+mice2 reranker hid 0 wd 0.01: nll 3.8921 OCF 40.02 (-0.21 +- 0.28)
