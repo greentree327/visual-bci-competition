@@ -199,3 +199,20 @@ and average the likelihood over offsets with a Gaussian prior, instead of one gl
   but one-to-one accuracy unchanged (0.0873 vs 0.0866). Blend with the decoder not yet measured (`c3.py`).
 - `exp_k/`: grey image optimised over the top 192 glyphs (was 32), grey-or-crisp gate also scored over 192: Task 3 +0.93 +- 0.34
   (750 held-out rows, four cells), Task 2 mice2 +0.97 +- 0.31; with gate margin 0 +1.03 / +1.47. Best of about ten variants, so slightly optimistic.
+
+### Full blends on held-out session 4 (Task 2) and repeat 3 (Task 3), OCF, crisp images, weights cross-fitted
+
+| Task 2 recipe | mice1 | mice2 |
+|---|---|---|
+| v8 | 66.43 | 38.20 |
+| + per-trial gaze and gain in the pipeline | 69.00 (+2.57 +- 0.41) | 38.73 (+0.53 +- 0.30) |
+| + contrastive network of the v10 solution (6 nets) | 72.21 (+5.79 +- 0.55) | 40.23 (+2.04 +- 0.42) |
+| + 0-40 ms fingerprint | 73.31 (+6.86 +- 0.57) | 40.18 (no gain) |
+
+Gaze settings were chosen on the same rows (seven tried), so slightly optimistic. The network alone: about 0.33 / 0.12 one-to-one per net.
+The real-trial decoder (`exp_syn`) gets weight 0 once the network is in and is dropped.
+
+- Task 3 gaze (`exp_gaze/blend_t3.log`): mice1 +0.64 / +0.69 (sessions 4 / 1, SE 0.25); mice2 +0.07 / -0.02, so mice1 only.
+- Presentation order (`exp_prev/`): not recoverable from the spikes. Simulated Task 3 ceiling if the order were known: about +6.5 LB points.
+  By-product: 0-40 ms activity repeats per character across days, probably because the daily order repeats. Session 5 shows it too: score at the v8
+  character 0.13-0.15 nats on confident mice1 rows, scrambled -0.09 to -0.15. **The host has not said whether using the order is allowed**, so it is kept in a separate file.

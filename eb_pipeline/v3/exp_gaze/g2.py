@@ -1,6 +1,6 @@
 """Full Task-2 pipeline (self-trained b5 and w4 views + 21-ms view) with a per-trial gaze offset shared by the views. usage: g2.py view MOUSE T (HEAD env) | g2.py score MOUSE T
 T=3 proxy (session 4 unseen, encoders blind to it), T=4 real session 5. The view step saves whitened templates, whitened trials and the whitened template change for every offset."""
-import sys,os,time; sys.path.insert(0,'/home/user/work/exp_t2h'); sys.path.insert(0,'/home/user/work/exp_t2c'); GZ='/home/user/work/exp_gaze/'; P2='/home/user/work/exp_t2c/'
+import sys,os,time; sys.path.insert(0,'/home/user/work/exp_t2h' if os.environ.get('HEAD')=='b10' else '/home/user/work/exp_t2c'); GZ='/home/user/work/exp_gaze/'; P2='/home/user/work/exp_t2c/'
 mode,m,t=sys.argv[1],sys.argv[2],int(sys.argv[3]); grid=[(a,b) for a in range(-4,5) for b in range(-4,5) if a*a+b*b<=10.5]; t0=time.time()
 if mode=='view':
     from st2c import *

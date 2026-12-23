@@ -1,0 +1,12 @@
+T3 mice1 s1 base one-to-one 0.0731 OCF 24.05
+   + predecessor known one-to-one 0.2020 OCF 33.76
+   + predecessor and successor known one-to-one 0.3715 OCF 47.40
+T3 mice1 s4 base one-to-one 0.1019 OCF 26.51
+   + predecessor known one-to-one 0.2769 OCF 40.09
+   + predecessor and successor known one-to-one 0.4567 OCF 54.51
+T3 mice2 s1 base one-to-one 0.0451 OCF 20.77
+   + predecessor known one-to-one 0.0935 OCF 24.50
+   + predecessor and successor known one-to-one 0.1805 OCF 31.49
+T3 mice2 s4 base one-to-one 0.0309 OCF 19.26
+   + predecessor known one-to-one 0.1190 OCF 26.02
+   + predecessor and successor known one-to-one 0.2300 OCF 35.03
