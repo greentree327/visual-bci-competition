@@ -7,7 +7,7 @@ The earlier, runnable pipeline is `eb_pipeline/v2/`.
 
 ## Score status
 
-Best scored file: submission_v5.zip, **60.08155** (see "Leaderboard calibration"). The table below holds the
+Best scored file: submission_v8.zip, **61.22609** (see "Leaderboard calibration"). The table below holds the
 estimates made before the first submission.
 
 | Cell | Our estimate | Public 59.31 method | Status |
@@ -87,8 +87,9 @@ the encoder prediction with the four real training trials of the same session (e
 | submission_v3.zip (T1 exp_t1, T2 exp_t2b, T3 exp_t3b) | 55–57 | 55.97279 |
 | submission_v4.zip (T1 exp_t1, T2 exp_t2c/t2gpu, T3 exp_t3c) | 57–59 | 58.38912 |
 | submission_v5.zip (v4 + spikes-to-glyph decoder on T2 and T3) | 59.2–59.6 | 60.08155 |
-| submission_v6.zip (v5 + gated gray images) | about 61 | not submitted yet |
-| submission_v7.zip (v6 + 21-ms view on T2) | a little above v6, about 61 | not submitted yet |
+| submission_v6.zip (v5 + gated gray images) | about 61 | 60.86511 |
+| submission_v7.zip (v6 + 21-ms view on T2) | a little above v6, about 61 | 61.11144 |
+| submission_v8.zip (v7 + real-trial decoder, mice1 T2) | about v7 + 0.1 | 61.22609 |
 
 Both scores fall inside the predicted ranges, so the session-4-blind proxy and the fresh-row Task 3 estimates can be used to rank methods.
 The v3 -> v4 gain is +2.42 mean = +14.5 cell points (predicted about +12 to +13 from the T2 and T3 proxies).
@@ -163,7 +164,7 @@ Session-4 proxy, decoder included, cross-fitted weights, one-to-one top-1; v5 = 
   Alone it beats the older 10-model decoder (0.357 against 0.321, 0.141 against 0.134).
 - **Same decoder on Task 3** (`exp_syn/syn3.py`, `comb3.py`, 6 models, proxy sessions 1 and 4): no gain. Added to pipeline + old decoder, one-to-one accuracy changes by
   -0.0007, -0.0004 (mice1) and +0.0007, -0.0011 (mice2), each with SE 0.001-0.003; NLL improves slightly (up to 0.04). Production scores for the real Task-3 rows and session 5 are saved locally, unused.
-- **v8** (`v8/`): v7 with the real-trial b5 decoder added to the mice1 Task 2 scores (10.2% of those answers change). Tasks 1 and 3 and mice2 as in v7. Proxy gain +0.0066 +- 0.0036 on one of six cells, about 0.1 LB. Built and checked: 446 Task 2 rows differ from v7, Tasks 1 and 3 identical. Not scored yet.
+- **v8** (`v8/`): v7 with the real-trial b5 decoder added to the mice1 Task 2 scores (10.2% of those answers change). Tasks 1 and 3 and mice2 as in v7. Proxy gain +0.0066 +- 0.0036 on one of six cells, about 0.1 LB. Built and checked: 446 Task 2 rows differ from v7, Tasks 1 and 3 identical. Scored 61.22609.
 - **Rules check**: section 6 of the competition rules allows external data and pretrained models that are public and free to all, if they are declared. Hand labeling of test records is not allowed.
 - **Status**: every model trained on the competition data alone now levels off at about 0.58 / 0.24 on the Task 2 proxy.
 - **Pretrained mouse visual cortex model** (`exp_fm/`): MICrONS digital twin core (Wang et al., Nature 2025; code cajal/fnn, MIT), frozen, glyphs at 72 and 112 px on its 144x256 monitor. Not useful.
@@ -174,3 +175,14 @@ Session-4 proxy, decoder included, cross-fitted weights, one-to-one top-1; v5 = 
   Without the decoder: +0.0011, +0.0007, +0.0036, +0.0018. Its encoder prior was mapped from the 42-ms and 50-ms heads; no 21-ms encoder blind to the held-out repeat exists.
 - **Trial-pair training of the best decoder** (`exp_syn/pair.py`, weights 0.5 and 1.0, 3 seeds each, against arm `real`): no gain. Decoder alone, one-to-one mice1 / mice2: real 0.357 / 0.141, weight 0.5
   0.357 / 0.140, weight 1.0 0.347 / 0.136 (SE of the differences 0.007 / 0.005). Added to v7: +0.004 +- 0.004 on mice1, within 0.002 of zero on mice2, no better than the decoder already in v8.
+
+## 2026-12-23: presentation order carries over between sessions
+
+- Source of the idea: public thread 766622, where a participant reports that the character order looks the same in every session and in both mice. The host answered that the order is not in the
+  released dataset and welcomed further exploration within the rules. A direct yes/no question on using it (thread 770969) has no answer yet.
+- `exp_prev/t2.py`, training data only: activity at 0-40 ms (still the response to the previous character) covaries between trials of the same character in different sessions
+  (about 0.004 of the variance, both mice) and not between repeats in the same session (about -0.001). Shuffled characters give 0.000. This fits one order per repeat round, different between rounds, reused every day.
+- `exp_prev/t3.py`: decoding the previous character from 0-40 ms, the two mice agree above chance (top-5 of one mouse in the top 10 of the other: 0.0085, chance 0.0036, scrambled groups 0.0055). Weak, first version.
+- Not used in any submission.
+- `exp_k/`: test of 32, 96 and 192 candidates in the gray image optimiser on held-out rows; no result yet.
+- Public open solution at 63.03739 (shipeixing, v10): not run and not copied.
