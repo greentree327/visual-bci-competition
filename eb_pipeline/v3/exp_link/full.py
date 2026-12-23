@@ -1,0 +1,78 @@
+"""Joint inference: order p(a->b) <-> identities of unknown trials, all recordings. Modes: 'proxy MOUSE' (session 4 of MOUSE as Task 2; real Task-3 rows of the other recordings used through their posteriors) and 'real'."""
+import sys,time,numpy as np,torch; mode=sys.argv[1]; pm=sys.argv[2] if mode=='proxy' else None; t0=time.time(); N=2748
+if mode=='proxy': m=pm; sys.argv=['c2n.py',m]; exec(open('/home/user/work/exp_gaze/c2n.py').read().split("\nA={")[0]); V2={(m,4):[g,H,N2]}
+else: sys.path.insert(0,'/home/user/work/exp_t3'); import decide as DC
+torch.set_num_threads(4); from data import *; T=lambda q:torch.tensor(np.asarray(q,np.float32)); sq=lambda c,a,b:np.sqrt(c[...,b]-c[...,a]+.375).astype(np.float32); TS=dict(zip(('mice1','mice2'),map(float,__import__('os').environ.get('TS','.8,.8').split(','))))
+def F(c,t,e,sg): return np.concatenate([sq(c,min(t+sg*a,t+sg*b),max(t+sg*a,t+sg*b)) for a,b in zip(e[:-1],e[1:])],-1)
+def links(c,mm):
+    z=np.load(f'MA_{mm}.npz'); w,iR,iS=z['w'],z['iR'],z['iS']; X,B=F(c,250,list(z['eh']),-1),F(c,0,list(z['ey']),1); X=(X-X.mean(0))/(X.std(0)+.05); B=(B-B.mean(0))/(B.std(0)+.05); p=X@w; n=len(p); Q=(T(p@iR)@T(B).T+T(-.5*((p@iR)*p).sum(1))[:,None]+T(-.5*((B@iR)*B).sum(1)+.5*((B@iS)*B).sum(1)))*TS[mm]; r=torch.zeros(n)
+    for _ in range(4): k=torch.logsumexp(Q+r[:,None],0); r=-torch.logsumexp(Q-k,1)
+    return (Q+r[:,None]-k+np.log(n)).clamp(max=12).to(torch.float16)
+KS=[(a,b_) for a in('mice1','mice2') for b_ in(1,2,3,4)]; K=[k for k in KS if not(mode=='proxy' and k==(pm,4))]; X2=[(pm,4)] if mode=='proxy' else [('mice1',5),('mice2',5)]; L={}
+for k in K: L[k]=links(cum(np.concatenate([load(*k)[0],load(*k,'t3')[0]])),k[0])
+for k in X2: L[k]=links(cum(load(*k,'train' if k[1]==4 else 't2')[0]),k[0])
+print('links ready',f'{time.time()-t0:.0f}s',flush=True); PT={k:torch.tensor(np.load(f'/home/user/work/exp_ord2/PT3_{k[0]}_{k[1]-1}.npy').astype(np.float32)) for k in K}
+def G4(l):  # sum over the 4 rows of each group, exp
+    return torch.stack([l[4*a:4*a+4].float().exp().sum(0) for a in range(N)])
+FF={k:G4(L[k][:4*N]) for k in L}; BB={k:G4(L[k][:,:4*N].T) for k in L}   # FF[a,trial]: a (4 trials) before trial ; BB[c,trial]: trial before c
+g4=lambda M:M[:,:4*N].reshape(N,N,4).sum(2)
+base={k:g4(FF[k]) for k in L}; TT={k:L[k][4*N:,4*N:].float().exp() for k in K}; del L; print('groups',f'{time.time()-t0:.0f}s',flush=True); pri=np.log(5/N)
+def norm(p):
+    p=p.clone(); p.fill_diagonal_(0)
+    for _ in range(8): p=p*(5/p.sum(1,keepdim=True)); p=p*(5/p.sum(0,keepdim=True))
+    return p
+def terms(PT,P2,use3=True,use2=True):
+    A={};own={}
+    for k in K:
+        own[k]=torch.log(.36+.04*base[k])
+        if use3: q=PT[k]; A[k]=torch.log(.04*(base[k]+FF[k][:,4*N:]@q+(BB[k][:,4*N:]@q).T+q.T@TT[k]@q)+1e-3)
+        else: A[k]=own[k]
+    if use2:
+        for k in X2: q=P2[k]; A[k]=torch.log(.36+.04*(q.T@base[k]@q))
+    return A,own
+I_=torch.arange(N)
+def ev3(k,p,PT):  # Task-3 rows of recording k
+    q=PT[k]; t=TT[k].clone(); t[I_,I_]=0; Fx=.2*FF[k][:,4*N:]+.2*(q.T@t); Bx=.2*BB[k][:,4*N:]+.2*(q.T@t.T); return torch.log(1e-3+Fx.T@(p/5)),torch.log(1e-3+Bx.T@(p.T/5))
+def ev2(k,p,q):
+    o=[]
+    for M,pp in((FF[k],p/5),(BB[k],p.T/5)):
+        X=torch.zeros(N,N)
+        for j in range(4): Z=.2*M[:,j::4]; Z=Z.clone(); Z[I_,I_]=0; X+=torch.log(.2+(Z.T@q)@pp)
+        o.append(X)
+    return o
+c0_=lambda t:t-t.max(1,keepdim=True)[0]
+def sink(C): P=torch.tensor(np.asarray(DC.sinkhorn_posterior(C.numpy().astype(np.float32),T=1.0)),dtype=torch.float32); return P/P.sum(1,keepdim=True)
+W3={'mice1':(.9,.57),'mice2':(1.1,.63)}
+if mode=='proxy':
+    b=None; k2=(m,4)
+    def rep(lab,ms):
+        global b
+        C,w=cf(ms); a=DC.decide(C.numpy().astype(np.float32),G,mode='mbr_hung',T=1.0,U=U)['assign']; o=U[a,I]; b=o if b is None else b
+        print(m,f'{lab:36s} nll {nll(C):.4f} top1 {(a==I).mean():.4f} OCF {o.mean():.2f} ({(o-b).mean():+.2f} +- {(o-b).std()/2748**.5:.2f}) w',[round(x,2) for x in w.tolist()],f'{time.time()-t0:.0f}s',flush=True); return C
+    C0=rep('v9 blend',V2[k2]); q=sink(C0)
+    for lab,u3 in(('train trials only',False),('+ Task-3 rows, v9 posteriors',True)): A,own=terms(PT,None,u3,False); p=norm(torch.sigmoid(sum(A.values())+pri)); x,y=ev2(k2,p,q); C=rep(lab,V2[k2]+[c0(x),c0(y)])
+    LP={k:PT[k].clamp(min=1e-9).log() for k in K}; P2={k2:sink(C)}
+    for it in range(int(__import__('os').environ.get('NJ','1'))):
+        A,own=terms(PT,P2,True,True); S=sum(A.values()); new={}
+        for k in K: pk=norm(torch.sigmoid(S-A[k]+own[k]+pri)); x,y=ev3(k,pk,PT); w=W3[k[0]]; new[k]=sink(c0_(LP[k]+w[0]*x+w[1]*y))
+        print('   Task-3 mean max posterior',{k:round(v.max(1)[0].mean().item(),3) for k,v in new.items()}); PT=new
+        A,_=terms(PT,None,True,False); p=norm(torch.sigmoid(sum(A.values())+pri)); x,y=ev2(k2,p,P2[k2]); C=rep(f'joint round {it+1}',V2[k2]+[c0(x),c0(y)]); P2={k2:sink(C)}
+    np.savez(f'full_proxy_{m}.npz',C=C.numpy())
+if mode=='real':
+    sys.path.insert(0,'/home/user/work/exp_t3'); from decide import build_utility; from scipy.optimize import linear_sum_assignment
+    GI=np.load('/home/user/data/official/train/pictures.npz')['images']>=128; Ut=build_utility(GI,cache='/home/user/work/exp_t3/U.npy').astype(np.float32); np.fill_diagonal(Ut,100); cc_=lambda L:L-L.max(1,keepdims=True); GK={'mice1':'g1.5s','mice2':'g1'}; WB={'mice1':(.4379,.1332,.3654),'mice2':(.4868,.1934,.2443)}; W2={'mice1':(1.14,.83),'mice2':(1.42,1.10)}
+    def crisp(P): r,c=linear_sum_assignment(-(P.numpy()@Ut.T).astype(np.float64)); o=np.empty(N,int); o[r]=c; return o
+    B2={}
+    for mm in('mice1','mice2'):
+        w=WB[mm]; B2[mm]=T(w[0]*cc_(np.load(f'/home/user/work/exp_gaze/P_{mm}_4.npz')[GK[mm]].astype(np.float32))+w[1]*cc_(np.asarray(np.load(f'/home/user/work/exp_dec/dl/t2final/H5_{mm}.npy',allow_pickle=False)[0]))+w[2]*cc_(np.load(f'/home/user/work/exp_nc/dl/N_real_{mm}.npz',allow_pickle=False)['T2_gaze'].astype(np.float32)))
+    P2={(mm,5):sink(B2[mm]) for mm in B2}; Q0={k:v.clone() for k,v in P2.items()}; g_=torch.Generator().manual_seed(0); sc=torch.randperm(N,generator=g_)
+    for it in range(2):
+        A,own=terms(PT,P2,True,True); S=sum(A.values()); new={}
+        for k in X2:
+            p=norm(torch.sigmoid(S-A[k]+pri)); x,y=ev2(k,p,P2[k]); xs,ys=ev2(k,p[sc][:,sc],P2[k]); q=Q0[k]; h=q.max(1)[0]>.9; am=q.argmax(1); cen=lambda t:(t-t.mean(1,keepdim=True))[I_[h],am[h]].mean().item()
+            print(k,'round',it+1,f'order score at confident v9 characters ({h.sum().item()} rows): {cen(x):.2f} / {cen(y):.2f}, scrambled {cen(xs):.2f} / {cen(ys):.2f}'); w=W2[k[0]]; new[k]=sink(B2[k[0]]+w[0]*c0_(x)+w[1]*c0_(y))
+        P2=new; print('T2 mean max posterior',{k:(round(Q0[k].max(1)[0].mean().item(),3),round(v.max(1)[0].mean().item(),3)) for k,v in P2.items()},f'{time.time()-t0:.0f}s',flush=True)
+    A,own=terms(PT,P2,True,True); S=sum(A.values()); out={}
+    for k in K:
+        pk=norm(torch.sigmoid(S-A[k]+own[k]+pri)); x,y=ev3(k,pk,PT); w=W3[k[0]]; out[k]=sink(c0_(PT[k].clamp(min=1e-12).log())+w[0]*c0_(x)+w[1]*c0_(y)); print(k,'T3 mean max posterior %.3f -> %.3f'%(PT[k].max(1)[0].mean(),out[k].max(1)[0].mean()),flush=True)
+    for k,v in {**P2,**out}.items(): o=crisp(v); o0=crisp(Q0[k] if k in Q0 else PT[k]); eo=lambda a,V:(V.numpy()*Ut[a]).sum(1).mean(); print(k,'answers changed vs v9 %.3f | expected OCF under the new posterior: old answers %.2f, new answers %.2f'%((o!=o0).mean(),eo(o0,v),eo(o,v)),flush=True); np.savez(f'real_{k[0]}_{k[1]}.npz',P=v.numpy().astype(np.float32),crisp=o)

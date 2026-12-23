@@ -257,3 +257,12 @@ This corrects the earlier conclusion that the order is not usable; the character
 - Eight recordings combined: 629 links above 0.9 (scrambled 22), 179 above 0.99 (scrambled 0) of about 13,700. A linked pair is adjacent in exactly one of the five rounds.
 - Held-out Task 3 (repeat 4, own labels and trials excluded), OCF gain over the v9 blend: mice1 s4 +1.93 +- 0.39, s1 +0.67 +- 0.33, mice2 s4 +0.27 +- 0.24, s1 +0.27 +- 0.25; scrambled -0.23 to +0.12 (`t3o.py`).
 - Did not help: training on the probable real links (`em1.py`, overfits); the residual after the first 40 ms (`r4.py`: large gain inside trials, none at real boundaries).
+
+### Order evidence on Task 2, and submission v10a
+
+- Held-out session 4 with ALL its characters unknown, order from the other 7 recordings (`t2o.py`, `full.py proxy`), OCF over the v9 blend: mice1 72.21 -> 79.04 (+6.82 +- 0.56), mice2 40.23 -> 42.24 (+2.01 +- 0.47);
+  scrambled order -0.19 +- 0.16 / -0.24 +- 0.14. If the neighbours' identities were known: +7.7 / +4.6. Scale 0.8 and the settings were chosen on these rows, so slightly optimistic.
+- Session 5 follows the same order: at v9's confident mice1 characters the order score is +1.13 / +1.44 nats (predecessor / successor), scrambled -0.01 / -0.04.
+- Different order estimators (pairs, turbo, five-round clustering) agree within 0.03 NLL; feeding identities back does not snowball. The full order is not recovered: roughly 10 of the ~15 nats per link needed (rough estimate).
+- 0-40 ms is the best window at real boundaries (50 and 60 ms worse), averaging with the network adds nothing (`r6.py`, mice2 only).
+- `v10_build/`: v10a = new Task 2 and Task 3 answers; grey images reused from v8 / the v9 render where they still fit, new grey images are rendering.
