@@ -321,3 +321,12 @@ This corrects the earlier conclusion that the order is not usable; the character
 - Loop of links and round assignments (`full8.py`): mice1 nll 1.127 -> 0.98-1.00 but OCF does not rise (85.2-86.1); mice2 falls to about 43. Not used.
 - Test sessions (`clk_s5.py`): mice1 session 5 has a weak clock (direction clear: order score 1.19 vs 0.26 reversed), mice2 session 5 none, so the Task 2 gain on the test data should be smaller than held out.
 - v13 = `real9.py` for Tasks 2 and 3; images reused where they still fit (exact scoring for all Task 2 rows, overlap rule for most Task 3 rows).
+
+### The previous character changes the response to the next one (new, works)
+
+- Map from the mean response of the previous character (40 PCs, other sessions) to the residual activity 40-110 ms after the next onset (what 0-40 ms explains removed), rank 5, learned on probable real links that were chosen with 0-40 ms links only. Strength 0.1 (`prev2.py`, `fitb.py`).
+- Neutral test (left-out recording, term added to its 0-40 ms links): mice1 8434 -> 8675 (+241 +- 29), mice2 3485 -> 3936 (+450 +- 41). Wrong previous character: -193 and -331. Strongest window for mice2: 60-80 ms (+367 +- 32).
+- `prev.py` also shows big gains before 40 ms; ignore them, the pairs were chosen with that window.
+- Held-out Task 2, one network, clock on: mice1 86.08 -> 86.24 (nll 1.127 -> 1.090), mice2 43.95 -> 44.79 (nll 3.400 -> 3.363). Strength .15 and relearning from the better order: no better (`ordsave2.py`).
+- Task 3 proxy, session 4 (`t3s.py`): mice1 30.70 -> 31.30, mice2 20.17 -> 20.45. The map was learned with the held-out repeat's session in the data (5 directions only), so a small optimistic bias is possible.
+- v14 = `real10.py`. Same image reuse as v13.

@@ -16,6 +16,16 @@ def late(c,mm):
     H=torch.linalg.solve(Cx,X); p=f@H; R=Cy-X.T@H; iR,iS=torch.linalg.inv(R),torch.linalg.inv(Cy); ld=.5*(torch.logdet(Cy)-torch.logdet(R)); 
     if SCR: q=torch.randperm(n,generator=torch.Generator().manual_seed(int(c[:200].sum())%100003)); y=y[q]
     Z=(p@iR)@y.T-.5*((p@iR)*p).sum(1)[:,None]-.5*((y@iR)*y).sum(1)+.5*((y@iS)*y).sum(1)+ld; print('    late term',mm,'sd over pairs %.2f'%Z[:500].std().item(),flush=True); return Z
+_mode=mode; PV=float(_os.environ.get('PV','0')); MEANS={}; CUR=None
+def prevterm(c,mm):   # effect of the previous character on the response 40-110 ms; character mean from the other sessions when known (CUR), else from the group itself
+    import fitb; m_=_mode; o=torch.load(f"PB_{mm}_{'123' if (m_=='proxy' and mm==pm) else '1234'}.pt"); e0,Y,M=fitb.parts(c); tr=[1,2,3] if (m_=='proxy' and mm==pm) else [1,2,3,4]
+    if CUR is not None and CUR[0]==mm and CUR[1] in tr:
+        for s_ in tr:
+            if (mm,s_) not in MEANS: MEANS[mm,s_]=fitb.parts(cum(load(mm,s_)[0]))[2]
+        M=sum(MEANS[mm,s_] for s_ in tr if s_!=CUR[1])/(len(tr)-1)
+    f=M@o['V']; f=(f-f.mean(0))/f.std(0); Z=0
+    for (B0,L,Bh),y in zip(o['win'],Y): w=torch.linalg.solve_triangular(L,(y-e0@B0).T,upper=False).T; p=PV*(f@Bh); Z=Z+p@w.T-.5*(p*p).sum(1)[:,None]
+    return Z.repeat_interleave(4,0)
 def links(c,mm,NET=None):
     z=np.load(f'MA_{mm}.npz'); w,iR,iS=z['w'],z['iR'],z['iS']; X,B=F(c,250,list(z['eh']),-1),F(c,0,list(z['ey']),1); X=(X-X.mean(0))/(X.std(0)+.05); B=(B-B.mean(0))/(B.std(0)+.05); n=len(X); Un=UN[mm]
     if NET:
@@ -24,6 +34,7 @@ def links(c,mm,NET=None):
         for f_ in L_: d=torch.load(f'{f_}_{mm}.pt'); p=X@d['w']; u=mlp('f',torch.cat([X,rt(X,nh),p],1)); v=mlp('g',torch.cat([B,rt(B,ny)],1)); q=.5*(((B@iS)*B).sum(1)-((B@iR)*B).sum(1)); Q=Q+(d['a']*((p@iR)@B.T-.5*((p@iR)*p).sum(1)[:,None]+q)+u[:,:-1]@v[:,:-1].T/4+v[:,-1])*(TS[mm]/len(L_))
     else: p=X@w; Q=(T(p@iR)@T(B).T+T(-.5*((p@iR)*p).sum(1))[:,None]+T(-.5*((B@iR)*B).sum(1)+.5*((B@iS)*B).sum(1)))*TS[mm]
     if RHO>0: Q[:4*N,:4*N]+=late(c,mm)*TS[mm]
+    if PV>0: Q[:4*N,:4*N]+=prevterm(c,mm)*TS[mm]/.8
     if _os.environ.get('MASK','1')=='1':   # a trial never follows itself, nor another repeat of its own character
         i_=torch.arange(n); Q[i_,i_]=-40.; o_=torch.arange(4); b_=torch.arange(min(n//4,N)); Q[(4*b_[:,None,None]+o_[None,:,None]),(4*b_[:,None,None]+o_[None,None,:])]=-40.
     r=torch.zeros(n)
