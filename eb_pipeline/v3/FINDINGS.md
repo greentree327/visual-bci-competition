@@ -186,3 +186,16 @@ Session-4 proxy, decoder included, cross-fitted weights, one-to-one top-1; v5 = 
 - Not used in any submission.
 - `exp_k/`: test of 32, 96 and 192 candidates in the gray image optimiser on held-out rows; no result yet.
 - Public open solution at 63.03739 (shipeixing, v10): not run and not copied.
+
+## Per-trial gaze, more grey-image candidates (Dec 23)
+
+Idea taken from the public v10 solution (shipeixing, Apache-2.0 code, LB 63.04): let every single trial have its own small image offset
+and average the likelihood over offsets with a Gaussian prior, instead of one glyph position per session.
+
+- `exp_gaze/g1.py`, Task 2 held-out session 4, one view (42-ms bins), one-to-one accuracy: mice1 0.4578 -> 0.4975 with offset SD 1.5 px
+  (+0.040 +- 0.005); mice2 0.1721 -> 0.1794 with offset SD 1.5 px and gain SD 0.2 (+0.007 +- 0.004). Gain alone: no clear change.
+  Not yet the full three-view + decoder blend (`g2.py`, `c2.py`).
+- `exp_gaze/g3.py`, Task 3 held-out repeat 3: per-row top-1 on mice1 session 4 0.0852 -> 0.0964 (+0.011 +- 0.003), NLL 5.667 -> 5.550,
+  but one-to-one accuracy unchanged (0.0873 vs 0.0866). Blend with the decoder not yet measured (`c3.py`).
+- `exp_k/`: grey image optimised over the top 192 glyphs (was 32), grey-or-crisp gate also scored over 192: Task 3 +0.93 +- 0.34
+  (750 held-out rows, four cells), Task 2 mice2 +0.97 +- 0.31; with gate margin 0 +1.03 / +1.47. Best of about ten variants, so slightly optimistic.
