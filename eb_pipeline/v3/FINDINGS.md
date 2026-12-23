@@ -282,3 +282,8 @@ This corrects the earlier conclusion that the order is not usable; the character
 
 - Five training variants (avg, xday, tmpl, bs, all; two seeds each) are all weaker alone than the base recipe at two seeds (top-1 mice1 0.27-0.33 vs 0.33, mice2 0.10-0.12 vs 0.13).
 - Added to the v9 blend on held-out session 4: mice1 +0.14 to +0.40 (+- ~0.2), mice2 -0.29 to +0.08 (+- ~0.2). Best of ten comparisons, so no reliable gain; the base recipe stays.
+
+### v11 full images; six larger link networks (GPU, teammate 2)
+
+- v11_full: all grey images rendered for the order-aware answers. Task 3 images were made for the v10a posterior; on 640 sampled rows, scored under the v11 posterior, they add +1.28 +- 0.10 over the reused images (this assumes the posterior is right).
+- `tm2/linknet_gpu.py`: links above 0.9 per design 578-611 (gru best), average of all six 542, scrambled 9-18. No design pins down more of the order than the linear model (629; scrambled 13-22), so bigger networks on the same inputs do not look like the way to the full order.
