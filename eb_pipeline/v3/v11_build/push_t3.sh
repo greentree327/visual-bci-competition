@@ -1,0 +1,2 @@
+# resend the Task-3 image job until Kaggle has a free GPU slot (it allows two at a time)
+cd /home/user/work/v11; for i in $(seq 1 40); do r=$(python3 -I build_t3.py main push); if echo "$r" | grep -q '"error":""'; then echo "$(date -u +%H:%M) accepted: $(echo "$r" | grep -o '"versionNumber":[0-9]*\|"invalidKernelSources":\[[^]]*\]')"; break; fi; echo "$(date -u +%H:%M) $(echo "$r" | grep -o '"error":"[^"]*"')"; sleep 180; done

@@ -268,3 +268,12 @@ This corrects the earlier conclusion that the order is not usable; the character
 - `v10_build/`: v10a = new Task 2 and Task 3 answers; grey images reused from v8 / the v9 render where they still fit, new grey images are rendering.
 
 **Leaderboard: v10a (order method, partly reused images) = 64.17374**, up 2.95 from v8 (61.22609); the estimate before upload was about 64.
+
+### Link networks and v11
+
+- Small network on top of the linear link model (`l3.py`, `l3s.py`; all recordings, unit dropout): information per link on held-out trials 2.64 -> 2.91-2.95 nats (mice1), 1.31 -> 1.58 (mice2).
+- Held-out Task 2 over the v9 blend: average of three networks mice1 80.37 (+8.16 +- 0.56), mice2 42.53-42.61 (+2.3 to +2.4 +- 0.5); linear links gave 79.04 / 42.24.
+- The networks do NOT pin down more of the order (links above 0.9: 583 vs 629 linear; scrambled 13) and do not change Task 3 (+0.2 to +1.9, `t3o.py`).
+- Refitting the linear model on probable real links, anchored to the surrogate (`em2.py`): mice1 worse (76.1-78.6), mice2 41.5-42.4 vs 42.24, no gain. Mean late response of the preceding character (`tp.py`): +0.09 / +0.07 nats inside trials, not used.
+- Two steps ahead (a->b->c) also carries evidence, too few pairs to use (`st.py`).
+- v11 = network links for Task 2; Task 3 = geometric mean of the linear and network runs (the mean itself was not validated separately).
