@@ -215,7 +215,7 @@ The real-trial decoder (`exp_syn`) gets weight 0 once the network is in and is d
 - Task 3 gaze (`exp_gaze/blend_t3.log`): mice1 +0.64 / +0.69 (sessions 4 / 1, SE 0.25); mice2 +0.07 / -0.02, so mice1 only.
 - Presentation order (`exp_prev/`): not recoverable from the spikes. Simulated Task 3 ceiling if the order were known: about +6.5 LB points.
   By-product: 0-40 ms activity repeats per character across days, probably because the daily order repeats. Session 5 shows it too: score at the v8
-  character 0.13-0.15 nats on confident mice1 rows, scrambled -0.09 to -0.15. **The host has not said whether using the order is allowed**, so it is kept in a separate file.
+  character 0.13-0.15 nats on confident mice1 rows, scrambled -0.09 to -0.15. At the time the host had not ruled; since then inferring the order from the recordings alone is permitted (see the next section).
 
 ### Is the 0-40 ms fingerprint the source of the 77-96 leaderboard scores? No.
 
@@ -240,3 +240,9 @@ NLL improves in all four cells (5.44 -> 5.32, 5.26 -> 4.98, 5.97 -> 5.84, 6.23 -
   (shift -0.03 to 0.04 sd, SE 0.021, `dr.py`). Limits: the clock is clearly detectable only in mice2 session 4 and weakly in mice1 sessions 1-2, and a round in the middle of a session would show no shift.
   A similarity test had looked positive (z 10-50); that was trial-wise excitability, not order (`tt*.py`; do not reuse those z values).
 - Learned re-ranker on the blend (`exp_nc3/rr.py`): +0.4 / -0.2 at best, not used. More copies of the same network: 1 -> 6 nets gives +1.4 / +0.9 OCF in the blend, flattening.
+
+### Blend is exhausted; where the headroom is
+
+- `exp_all/s1.py`, Task 2 held-out session 4, OCF over the v9 blend: learned matching +0.05 +- 0.18 / 0.00, real-trial decoder 0 / 0, no-gaze pipeline -0.39 +- 0.12 / 0.00 (mice1 / mice2).
+- Reminder from `exp_ceil_results.md` (simulated, not measured, +-5 points on Task 2): matching trials to PERFECT templates gives about 65 on the leaderboard, about 68 with 21-ms bins. It has no per-trial gaze, which may raise it.
+  On this estimate better templates alone do not reach 70.
