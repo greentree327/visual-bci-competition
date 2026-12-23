@@ -216,3 +216,8 @@ The real-trial decoder (`exp_syn`) gets weight 0 once the network is in and is d
 - Presentation order (`exp_prev/`): not recoverable from the spikes. Simulated Task 3 ceiling if the order were known: about +6.5 LB points.
   By-product: 0-40 ms activity repeats per character across days, probably because the daily order repeats. Session 5 shows it too: score at the v8
   character 0.13-0.15 nats on confident mice1 rows, scrambled -0.09 to -0.15. **The host has not said whether using the order is allowed**, so it is kept in a separate file.
+
+### Is the 0-40 ms fingerprint the source of the 77-96 leaderboard scores? No.
+
+Alone it ranks the right character first for 0-0.15% of rows (chance 0.04%); top 20: 0.8-1.6% (chance 0.7%). It adds about +1.1 OCF to one of six
+cells. Knowing the true order would be worth about +6.5 LB points in our Task 3 simulation, still far from 90. How the top teams score 77-96 is not known to us.
