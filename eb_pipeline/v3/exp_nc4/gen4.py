@@ -1,0 +1,6 @@
+"""builds the self-contained private Kaggle script. usage: gen4.py MODE(r3|real) NS USER   (needs t1.npz from t1img.py)"""
+import base64,json,os,sys
+mode,ns,user=sys.argv[1:4]; H=os.path.dirname(os.path.abspath(__file__))+'/'; n='siclink-enc-nct1-'+mode; fs={f:base64.b64encode(open(H+f,'rb').read()).decode() for f in ('v10parts.py','nc.py','nc2.py','t1.npz')}
+src='# SiClink: contrastive decoder run (private). Contains parts of shipeixing/siclink-v10 (Apache-2.0). Self-contained.\nimport base64,os,sys,subprocess\nFS='+repr(fs)+"\nD='/tmp/sicsrc/'; os.makedirs(D,exist_ok=True)\nfor k,v in FS.items(): open(D+k,'wb').write(base64.b64decode(v))\nr=subprocess.run([sys.executable,D+'nc2.py','main','/kaggle/working','"+mode+"'],env=dict(os.environ,NS2='"+ns+"'))\nif r.returncode: raise SystemExit(r.returncode)\n"
+p={"slug":user+"/"+n,"newTitle":n,"text":src,"language":"python","kernelType":"script","isPrivate":True,"enableGpu":True,"enableInternet":False,"datasetDataSources":[],"competitionDataSources":["siclink-mouse-visual-reconstruction-bci-challenge"],"kernelDataSources":[],"categoryIds":[]}
+os.makedirs(H+'build',exist_ok=True); open(H+f'build/{n}.py','w').write(src); json.dump(p,open(H+f'build/push_{mode}.json','w')); print(n,len(src))
