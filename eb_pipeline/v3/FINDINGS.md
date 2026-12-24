@@ -388,3 +388,11 @@ This corrects the earlier conclusion that the order is not usable; the character
 | v16 | v15 + three passes and tail term on Task 2 (596 rows) | 66.6 | 66.39393 |
 
 The v16 changes to Task 2 are dropped. Base for further work: v15. No new file until held-out tests predict a large gain.
+
+### Agents' tests of the order design (Dec 24; agents' numbers, not repeated by a second person)
+
+- Task 3 is a random repeat per character, not one round (share of the one-round effect: mice1 .01 +- .02, mice2 .07 +- .05). The missing round is not the same in every recording. Task 1 has its own shared order (all 28 recording pairs agree) in its own part of the session. No use for Tasks 2 and 3.
+- Planted order with real inside-trial link scores: without the rounds 10% of posterior mass on true links; with known rounds about 80% of successors right (oracle). So assigning trials to rounds is the main bottleneck.
+- Eye position carries over between neighbours (mice1): left-out evidence +220 +- 19 on 9026 (+2.4%), order permuted -98. Small; effect on Tasks 2 and 3 untested.
+- The previous character's response after 250 ms adds little (.05/.04 nats beyond the last 60 ms of its own trial).
+- Contrastive network with 340 Task-1 characters as extra classes: held-out single-trial nll .2 to .35 lower in both mice; effect in the full blend not yet tested.
