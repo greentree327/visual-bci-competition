@@ -377,3 +377,14 @@ This corrects the earlier conclusion that the order is not usable; the character
 - `edge.py`, `edge2.py`, `cut.py`: NEW FACT. In every file about 6% (mice1) / 9-10% (mice2) of the trials have an empty last ~80 samples (2.7 ms), all or nothing. Probably these presentations were one display frame short and were cut at the next onset. The marked trials are not the same characters in different recordings (|r| <= .06), so this gives no identity.
 - `spec.py`: no external rhythm (mains, monitor) in single-trial spectra up to 3 kHz, so no hidden clock.
 - About 10 of the ~15 nats per link needed for the exact order are available; the exact order would fix nearly every unknown trial of mice1.
+
+### Leaderboard, Dec 24
+
+| file | change | estimate | leaderboard |
+|---|---|---|---|
+| v13 | clock, network links | 66.2 | 66.04842 |
+| v14 | + previous-character term | 66.4 | 66.36121 |
+| v15 | v14 answers, exact choice of Task 3 images | 66.5 | **66.49854** |
+| v16 | v15 + three passes and tail term on Task 2 (596 rows) | 66.6 | 66.39393 |
+
+The v16 changes to Task 2 are dropped. Base for further work: v15. No new file until held-out tests predict a large gain.
