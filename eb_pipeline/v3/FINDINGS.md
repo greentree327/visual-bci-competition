@@ -416,3 +416,10 @@ Code: `swarm_bp/`. Changes against the first version: sharper round clocks (mean
 | Task 3 mice2 (clock without repeat 4) | 20.6 | 24.1 | 20.1 (visual only 19.8) |
 
 Known caveat: in the Task 2 rows the test session's new clock subtracts the character mean of other sessions, which needs the identity. The rerun with the old clock and with no clock decides.
+
+### Audit and fair-clock test of the new order (Dec 24)
+
+- Independent audit: no path hands over true identities. Groups and trials shuffled before the links are computed: result identical. Task 2 inflation 0 to 1; Task 3 (clock without repeat 4) up to about 2 too high on mice1 (same-group mask on the hidden trial, previous-character map that saw session 4). Dropping every doubtful input (7 recordings, old clocks) still gives mice1 87.5 against 72.2 visual (a floor).
+- Fair test clock, held-out Task 2 mice2: old clock 48.04, NO clock 50.89 (nll 3.015), permuted 40.23. The real session 5 of mice2 has no usable clock, so 50.9 is the relevant row. mice1 rerun pending.
+- Second read-out written separately (`BP3`, Task 3 session 4): mice1 38.89 against 37.71 for the first (+1.18 +- .40), permuted 27.37; mice2 23.60 against 23.69.
+- Real run: Task 2 mean top posterior mice1 .94 (v15 .83), mice2 .38 (v15 .30); order sum p2 10023 of 13740 with all ten recordings.
