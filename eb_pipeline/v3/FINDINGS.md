@@ -423,3 +423,11 @@ Known caveat: in the Task 2 rows the test session's new clock subtracts the char
 - Fair test clock, held-out Task 2 mice2: old clock 48.04, NO clock 50.89 (nll 3.015), permuted 40.23. The real session 5 of mice2 has no usable clock, so 50.9 is the relevant row. mice1 rerun pending.
 - Second read-out written separately (`BP3`, Task 3 session 4): mice1 38.89 against 37.71 for the first (+1.18 +- .40), permuted 27.37; mice2 23.60 against 23.69.
 - Real run: Task 2 mean top posterior mice1 .94 (v15 .83), mice2 .38 (v15 .30); order sum p2 10023 of 13740 with all ten recordings.
+
+### v18 (Dec 24)
+
+- v18 = v15 with new Task 2 and Task 3 answers from the belief-propagation order (`swarm_bp/`, `swarm_t3/`, `v18_build/`). Task 1 unchanged. mice2 Task 2 read without a clock.
+- Fair held-out numbers, session 4: Task 2 mice1 94.08 (old clock, pass 4), mice2 50.89 (no clock); Task 3 mice1 38.85 after removing both leaks the audit found (old terms 31.84, visual 27.80); mice2 about 23.6 (leak-free rerun pending).
+- By the new posterior the characters alone gain +3.4 on the leaderboard over v15. Real mice2 Task 3 gains less in sessions 1-3 (+1.5) than in session 4 (+4.2). Estimate for v18: about 69.5.
+- Images: old grey images help only where the new posterior is still flat (sharp rows: -3 to -7 at overlap < .65). 4,384 kept in Task 3, 552 in Task 2; no new images rendered yet.
+- Learned link term from real neighbour pairs (`swarm_links/`), same order, test-session links only: held-out Task 2 mice1 94.08 -> 95.17 (nll .602 -> .522), mice2 48.36 -> 49.04 (3.143 -> 3.069). Not in v18.

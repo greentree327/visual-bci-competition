@@ -1,0 +1,2 @@
+"""New score for raw session-5 groups. usage: app5.py HELD MOUSE NET.pt RAWOLD.npy RAWNEW.npy"""
+import sys; a=sys.argv[1:]; sys.argv=['upd.py',a[0],a[1],'','','']; exec(open('/home/user/work/swarm/i/upd.py').read().split("\nif __name__")[0]); import shutil; net=build(torch.load(a[2])); x,y=fx(a[1],5,'t2'); apply(net,torch.tensor(x),torch.tensor(y),a[3],a[4]); shutil.copy(a[3]+'.clk.npy',a[4]+'.clk.npy'); P('session 5',a[1],'written')

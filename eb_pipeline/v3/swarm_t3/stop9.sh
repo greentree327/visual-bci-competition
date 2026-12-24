@@ -1,0 +1,1 @@
+while pgrep -f "bash chain9.sh" >/dev/null; do if pgrep -f "bash mkorder.sh mice2 1" >/dev/null; then pkill -f "bash chain9.sh"; C=$(pgrep -f "bash mkorder.sh mice2 1"); for p in $C; do Q=$(pgrep -P $p); kill $p; for q in $Q; do pkill -P $q; kill $q; done; done; fi; sleep 3; done
