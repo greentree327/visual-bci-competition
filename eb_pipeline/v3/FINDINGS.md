@@ -431,3 +431,10 @@ Known caveat: in the Task 2 rows the test session's new clock subtracts the char
 - By the new posterior the characters alone gain +3.4 on the leaderboard over v15. Real mice2 Task 3 gains less in sessions 1-3 (+1.5) than in session 4 (+4.2). Estimate for v18: about 69.5.
 - Images: old grey images help only where the new posterior is still flat (sharp rows: -3 to -7 at overlap < .65). 4,384 kept in Task 3, 552 in Task 2; no new images rendered yet.
 - Learned link term from real neighbour pairs (`swarm_links/`), same order, test-session links only: held-out Task 2 mice1 94.08 -> 95.17 (nll .602 -> .522), mice2 48.36 -> 49.04 (3.143 -> 3.069). Not in v18.
+
+### v18 on the leaderboard: 70.32099 (Dec 24)
+
+- v15 66.49854 -> v18 70.32099 (+3.82). Predicted +3.50 +- 0.36 by scoring the v15 and v18 images under the new posterior (`v18_build/cmp18.py`), so the new posterior is honest, if anything a little cautious.
+- Leak-free Task 3 proxy, session 4: mice1 38.85, mice2 23.55 (BP read-out, Task-1 noise base). Permuted order +0.08 +- .17 (mice2). Clocks that cannot have seen session-4 labels: Task 2 mice1 93.3.
+- Simulation (agent): mice1 Task 3 reaches 45 with .38 of the order mass on the true links, 60 with .6, about 69 with the exact order; mice2 32.5 with the exact order.
+- Next: learned links in the whole order, second outer loop, visual decoder cleaned with the known order, fresh images. Base is now v18.
