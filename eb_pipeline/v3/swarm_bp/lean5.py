@@ -1,0 +1,6 @@
+"""Session 5 as an extra recording: groups renamed to characters by the current Task-2 posterior; link LR shrunk by the confidence of both names. usage: lean5.py MOUSE POSTERIOR.npz(P groups x chars) OUT [PM]"""
+import sys; m5,pf,out=sys.argv[1:4]; PX_=sys.argv[4] if len(sys.argv)>4 else ''; sys.argv=['lean.py','full',PX_,'']; __name__='lean'; exec(open('/home/user/work/swarm/b/lean.py').read()); from scipy.optimize import linear_sum_assignment
+P=np.load(pf)['P'].astype(np.float64); g,ch=linear_sum_assignment(-np.log(P+1e-6)); go=np.empty(N,int); go[ch]=g; cf_=torch.tensor(P[go,np.arange(N)].astype(np.float32)); print(m5,'mean confidence %.3f'%cf_.mean(),flush=True)
+CUR=None; k=(m5,5); c=cum(load(*k,'t2')[0]); Q,rr,kk=mat(c,m5); o=torch.tensor((4*go[:,None]+np.arange(4)).ravel()); w=cf_.repeat_interleave(4); O=np.lib.format.open_memmap(out,'w+',np.int8,(5*N,5*N))
+for i in range(0,n4,916): r_=o[i:i+916]; x=(Q[r_].float()+rr[r_,None]+kk)[:,o].clamp(max=12).exp(); O[i:i+916,:n4]=(torch.log(1+w[i:i+916,None]*w*(x-1)+1e-4)*10).round().clamp(-127,127).to(torch.int8).numpy()
+O.flush(); q=np.load(f'clk1/clk_{m5}_5.npy').reshape(N,4,5,3).sum(3)[go].astype(np.float32); q=q/q.sum(-1,keepdims=True); np.save(out+'.clk.npy',np.log(q+1e-3)); np.save(out+'.go.npy',go)

@@ -403,3 +403,16 @@ The v16 changes to Task 2 are dropped. Base for further work: v15. No new file u
 - The Task-1 network in the full blend, held-out Task 3 with order: mice1 31.45 -> 31.86 (nll 4.711 -> 4.659), mice2 20.62 -> 20.55 (6.010 -> 5.960). Most of the single-network gain was calibration.
 - Round clocks (agent, `fin.py`, `rb.py`): drift gives 0 to .6 nats per trial about the round (maximum 1.61); about .8 to 1.1 would be needed for the full order in simulation. A blend of old and new clocks raises left-out order evidence (mice1 s4) from 2603 to 2992 (best of four variants). Smoothing over links mostly adds overconfidence.
 - mice2 session 4, unit 56 is silent in one block inside a single round (apparently the last ~74% of round 5): 1,623 characters have one silent training trial, none has two. So a silent Task 3 trial must be a character without a silent training trial, and the reverse. Checked on held-out repeat 4 (`sil.py`): nll 5.982 -> 5.886, OCF 20.60 -> 20.76 (+.16 +- .18; silent rows +.91); flags shuffled -.40. A sure fact, but worth little by itself.
+
+### Joint order by belief propagation, second version (Dec 24, preliminary: audit and fair-clock rerun pending)
+
+Code: `swarm_bp/`. Changes against the first version: sharper round clocks (mean of old and new), sync-pair term, Task-3 rows, session 5 of both mice added to the order through its inferred identities, exact sum over trial-to-round assignments when reading identities.
+
+| held-out session 4 | v15 method | new order | characters of the order permuted |
+|---|---|---|---|
+| Task 2 mice1 | 86.8 | 94.4 | 72.2 (visual only 72.2) |
+| Task 2 mice2 | 45.3 | 50.5 | 40.2 (visual only 40.2) |
+| Task 3 mice1 (clock without repeat 4) | 31.5 | 37.4 | 27.8 (visual only 27.8) |
+| Task 3 mice2 (clock without repeat 4) | 20.6 | 24.1 | 20.1 (visual only 19.8) |
+
+Known caveat: in the Task 2 rows the test session's new clock subtracts the character mean of other sessions, which needs the identity. The rerun with the old clock and with no clock decides.
