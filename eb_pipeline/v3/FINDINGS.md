@@ -366,3 +366,14 @@ This corrects the earlier conclusion that the order is not usable; the character
 - `t1mix.py`: Task-1 trials (6,800 per recording) are NOT interleaved with the training trials (cross links at the lowest rate in all 3 recordings tested). The order model misses no neighbours.
 - `g3t.py`, `blt1.py`: noise covariance of the Task-3 pipeline from training residuals + Task-1 group residuals (no labels needed), and less shrinkage (.5 -> .2). In the full v9 blend, session 4: mice1 nll 4.977 -> 4.957, OCF 27.34 -> 27.80 (+.46 +- .22); mice2 (arm 'none') nll 6.140 -> 6.112, OCF 19.72 -> 19.78 (+.06 +- .16). Shrinkage was compared on the same rows, so slightly optimistic. Not in a submission yet.
 - `exp_nc4/`: contrastive network trained with the 340 unseen characters as extra classes (pictures from our own Task-1 answers; 27,200 extra trials per mouse). The numbering agrees 340/340 across all 8 recordings. Smoke test passes; GPU run pending. The Task-1 pictures (`t1.npz`) are deliberately not in this public repository.
+- Task-1 noise + order terms together, Task 3 held-out session 4 (`t3v.py`, `blt2.py`): mice1 31.45 -> 31.86 (+.40 +- .23, nll 4.711 -> 4.691); mice2 20.62 -> 20.60 (nll 6.010 -> 5.982). Used in v17 (`real17.py`, `v17_build/comb17.py`).
+- Task 2, one view (b5), noise covariance pooled over all sessions with less shrinkage (`covt2.py`): nll mice1 2.386 -> 2.337, mice2 4.184 -> 4.176; adding Task-1 trials there does not help. Not in the full blend yet.
+
+### Search for a simple leak (Dec 24)
+
+- Files hold spike times, unit numbers and labels only. Same rows in different files do not share labels.
+- `ostruct.py`: the recovered order looks random: no blocks (singular values equal to shuffled), no label steps, no repeated successors. The excess of a->b together with b->a (62 vs 25) most likely shows that similar-looking trials are confused in direction.
+- `ovl.py`: probable neighbours share no spikes, so trials do not overlap.
+- `edge.py`, `edge2.py`, `cut.py`: NEW FACT. In every file about 6% (mice1) / 9-10% (mice2) of the trials have an empty last ~80 samples (2.7 ms), all or nothing. Probably these presentations were one display frame short and were cut at the next onset. The marked trials are not the same characters in different recordings (|r| <= .06), so this gives no identity.
+- `spec.py`: no external rhythm (mains, monitor) in single-trial spectra up to 3 kHz, so no hidden clock.
+- About 10 of the ~15 nats per link needed for the exact order are available; the exact order would fix nearly every unknown trial of mice1.
